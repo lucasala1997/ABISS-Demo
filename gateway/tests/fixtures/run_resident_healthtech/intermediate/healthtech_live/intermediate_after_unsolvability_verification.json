@@ -1,0 +1,743 @@
+{
+    "format_version": 11,
+    "label": "after_unsolvability_verification",
+    "questions": [
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to know the number of contracts that have a status of active.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count FROM \"contracts\" WHERE \"status\" = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_eb455c59622ee7db_0"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to know which department is responsible for each product listed in the product catalog.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_7fd1c06658625ce0_0",
+            "hidden_knowledge": "The question requires a relationship between the **products** table and the **departments** table. The products table contains fields such as product_id, sku, name, product_type, category, version, release_date, list_price, monthly_fee, and status. The departments table contains department_id, name, function, office_city, region, cost_center, and annual_budget. None of these columns, nor any column in the other tables of the schema, records which department is associated with which product. There is no foreign‑key, junction table, or shared identifier (e.g., product_id linked to department_id) that would allow a join to retrieve a meaningful mapping. The fact that both tables have a column called \"name\" does not constitute a relationship, as the names refer to unrelated entities (department names vs. product names). Consequently, the database lacks the necessary linking information, making the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "sql_executability",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "category_conformance",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for a mapping between products and departments (“which department is responsible for each product”). Both *products* and *departments* tables exist, but there is no column in either table (or any intermediate table) that records a link between a specific product and a specific department. No foreign key, junction table, or shared identifier provides this relationship.\n\n**Category Alignment**  \nThe situation matches the definition of **Missing Schema Elements (Missing Relationships)**: the required join path between the two entity sets is absent, making the question unanswerable. The characteristics (two entities present, no linking attribute) and the provided unsolvability feedback directly correspond to the core definition and the example of “Which building is each department located in?”.\n\n**Verdict**  \nThe question genuinely belongs to the Missing Relationships category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3823,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 332,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "cb74a6dc4c064bf1acd7169144dd7300",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_7fd1c06658625ce0_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query contains two coordinated nouns (“employees and interns”) followed by the participial phrase “hired after 2020”. This modifier can syntactically attach either only to the second noun (interns) or to the whole coordinated noun phrase (both employees and interns). The two provided interpretations correspond exactly to the low‑attachment vs. high‑attachment readings described in the definition.\n\n**Category Alignment**  \n- **Core Definition Alignment:** The structure matches the attachment‑ambiguity pattern (conjunction + modifier).  \n- **Distinctive Features:** The modifier is a participial phrase that could modify either the nearest noun or the entire coordination.  \n- **Problem Type Match:** The ambiguity leads to different filtering scopes in the resulting SQL, which is characteristic of structure/attachment ambiguity.  \n- **Disambiguation Information:** Both interpretations are naturally derived from the sentence, and the listed ground‑truth SQL queries reflect the differing scopes.  \n- **Example Similarity:** Directly analogous to the example “Display the managers and employees hired after 2020.”\n\n**Verdict**  \nThe question clearly exhibits attachment ambiguity and belongs to the specified category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4105,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 475,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "10b831186c544b31b87d2f25e5c07672",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b2539b959dec8bb8_0"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query contains two coordinated nouns (“employees and interns”) followed by the participial phrase “hired after 2020”. This modifier can syntactically attach either only to the second noun (interns) or to the whole coordinated noun phrase (both employees and interns). The two provided interpretations correspond exactly to the low‑attachment vs. high‑attachment readings described in the definition.\n\n**Category Alignment**  \n- **Core Definition Alignment:** The structure matches the attachment‑ambiguity pattern (conjunction + modifier).  \n- **Distinctive Features:** The modifier is a participial phrase that could modify either the nearest noun or the entire coordination.  \n- **Problem Type Match:** The ambiguity leads to different filtering scopes in the resulting SQL, which is characteristic of structure/attachment ambiguity.  \n- **Disambiguation Information:** Both interpretations are naturally derived from the sentence, and the listed ground‑truth SQL queries reflect the differing scopes.  \n- **Example Similarity:** Directly analogous to the example “Display the managers and employees hired after 2020.”\n\n**Verdict**  \nThe question clearly exhibits attachment ambiguity and belongs to the specified category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4105,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 475,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "10b831186c544b31b87d2f25e5c07672",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b2539b959dec8bb8_1"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "I would like to see employees with high salaries.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question uses the gradable term “high” to describe salaries, without specifying an objective cutoff. This creates an indeterminate selection criterion that could be interpreted in multiple ways (e.g., a fixed dollar threshold, above‑median, top 10 %, etc.). The presence of two provided interpretations illustrates the need to choose a concrete boundary for “high”.\n\n**Category Alignment**  \nLexical Vagueness is defined precisely as the presence of such imprecise, gradable terms that require a subjective threshold. The question’s core characteristic—using “high salaries” without a defined limit—matches this definition and the provided examples (“Show employees with high salaries”). The ambiguity is about the semantic boundary of “high”, not about schema mapping or structure, satisfying the distinctive feature of lexical vagueness.\n\n**Verdict**  \nThe question genuinely belongs to the Lexical Vagueness category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3945,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 315,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "27f6723f8b9649a69f54fc135c6cb243",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ac7d641624eb816a_0"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "I would like to see employees with high salaries.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question uses the gradable term “high” to describe salaries, without specifying an objective cutoff. This creates an indeterminate selection criterion that could be interpreted in multiple ways (e.g., a fixed dollar threshold, above‑median, top 10 %, etc.). The presence of two provided interpretations illustrates the need to choose a concrete boundary for “high”.\n\n**Category Alignment**  \nLexical Vagueness is defined precisely as the presence of such imprecise, gradable terms that require a subjective threshold. The question’s core characteristic—using “high salaries” without a defined limit—matches this definition and the provided examples (“Show employees with high salaries”). The ambiguity is about the semantic boundary of “high”, not about schema mapping or structure, satisfying the distinctive feature of lexical vagueness.\n\n**Verdict**  \nThe question genuinely belongs to the Lexical Vagueness category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3945,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 315,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "27f6723f8b9649a69f54fc135c6cb243",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ac7d641624eb816a_1"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "I would like to know the number of contracts that have a status of active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for a simple aggregate count of rows in the *contracts* table that satisfy the condition `status = 'active'`. It provides all required information (the table and column names are present in the schema) and needs no external data, clarification, or schema modifications.\n\n**Category Alignment**  \nThis request maps directly to a straightforward SQL query (`SELECT COUNT(*) FROM contracts WHERE status='active'`). It matches the core definition of an *Answerable (Without Evidence)* question: the answer can be obtained solely by querying the existing database. There is no ambiguity or need for additional evidence, and the example aligns with the provided sample queries.\n\n**Verdict**  \nThe question genuinely belongs to the *Answerable (Without Evidence)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3517,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 253,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "49f3d3b983de412d9381e14bde115f33",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_eb455c59622ee7db_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "gt_satisfaction",
+            "validities": [
+                true,
+                false,
+                true,
+                false,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3537,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 325,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "5f1b973e7df947a5a1ed636fb22f489d",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b2539b959dec8bb8_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "No"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"No\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3450,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 277,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "d60eb4498eee48d883586d850ac2d1a2",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": false,
+                    "question_id": "q_b2539b959dec8bb8_1"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "I would like to see employees with high salaries.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3390,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 272,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "d1e2fec385fe49138a327eb406e69f09",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ac7d641624eb816a_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "I would like to see employees with high salaries.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "No"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"No\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3540,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 609,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "9e71bcd1cb8745aa9d3310ca5251e214",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": false,
+                    "question_id": "q_ac7d641624eb816a_1"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "I would like to know the number of contracts that have a status of active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3250,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 84,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "b34fb5b303ec40a7992893c4d12c7470",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_eb455c59622ee7db_0"
+                }
+            ],
+            "events": [
+                {
+                    "event": "group_partner_removed",
+                    "db_id": "healthtech_live",
+                    "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
+                    "question_id": "q_b2539b959dec8bb8_0",
+                    "ambiguity_group_id": "amb_b2539b959dec8bb8",
+                    "detail": "its other interpretation was removed by gt_satisfaction"
+                },
+                {
+                    "event": "group_partner_removed",
+                    "db_id": "healthtech_live",
+                    "question_text": "I would like to see employees with high salaries.",
+                    "question_id": "q_ac7d641624eb816a_0",
+                    "ambiguity_group_id": "amb_ac7d641624eb816a",
+                    "detail": "its other interpretation was removed by gt_satisfaction"
+                }
+            ],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "information_sufficiency",
+            "validities": [
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know the number of contracts that have a status of active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_eb455c59622ee7db_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_eb455c59622ee7db_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT COUNT(*) AS count FROM contracts WHERE status = 'active';",
+                    "problem": null,
+                    "row_count": 1,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT COUNT(*) AS count FROM contracts WHERE status = 'active';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT COUNT(*) AS count FROM contracts WHERE status = 'active';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 3166,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 111,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "b7b89f73ee4047a4a74b10387e547757",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "stage_name": "unsolvability_verification",
+            "validities": [
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_7fd1c06658625ce0_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_7fd1c06658625ce0_0",
+                    "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
+                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n",
+                    "judge_votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "No"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"No\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3560,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 394,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "4af16d3ea3cc4bc4841f4b8061b978d2",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "accepted": false
+                }
+            ],
+            "challenger_attempts": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_7fd1c06658625ce0_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n",
+                    "problem": null,
+                    "row_count": 36,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n"
+                            },
+                            "free_answer": "{\n    \"sql\": \"\\nSELECT \\n    p.name AS product_name,\\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\\nFROM products p\\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\\nLEFT JOIN departments d ON d.department_id = e.department_id\\nGROUP BY p.product_id;\\n\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 3168,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 814,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "206d17a604484dab94483cead41ec830",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "generation_answers": []
+}

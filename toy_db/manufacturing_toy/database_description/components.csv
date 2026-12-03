@@ -1,0 +1,12 @@
+original_column_name,column_name,column_description,data_format,value_description
+component_id,component id,unique identifier of the component,integer,
+part_number,part number,internal part number,text,format: CP-NNNN
+name,component name,name of the component,text,
+category,category,kind of component,text,"pcb, semiconductor, sensor, display, battery, enclosure, connector_cable, packaging, mechanical"
+unit_of_measure,unit of measure,unit in which quantities of this component are counted,text,"pcs, set, m"
+standard_cost,standard cost,"planning cost per unit in EUR, set at the start of 2025",real,not updated during the year
+last_purchase_price,last purchase price,unit price in EUR of the most recent non-cancelled purchase order,real,NULL when the component was never ordered in 2025
+preferred_supplier_id,preferred supplier id,supplier normally used for this component,integer,purchase_orders.supplier_id can differ
+lead_time_days,lead time,usual days between order and delivery,integer,
+min_order_quantity,minimum order quantity,smallest quantity the supplier accepts per order,integer,
+status,status,lifecycle status (status at the snapshot date 2025-12-15),text,"active, phase_out, obsolete"

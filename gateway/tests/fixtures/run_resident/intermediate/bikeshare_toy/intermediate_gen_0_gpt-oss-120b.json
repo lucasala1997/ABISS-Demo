@@ -1,0 +1,394 @@
+{
+    "format_version": 11,
+    "label": "gen_0_gpt-oss-120b",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know the average membership fee for members who are on the annual plan.",
+            "evidence": null,
+            "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Show the stations and bikes that have status active.",
+            "evidence": null,
+            "sql": "SELECT s.name AS station_name, b.serial_code AS bike_serial\nFROM stations s\nJOIN bikes b ON b.home_station_id = s.station_id\nWHERE b.status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_0",
+            "hidden_knowledge": "The condition that have status active applies only to bikes, not to stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Show the stations and bikes that have status active.",
+            "evidence": null,
+            "sql": "SELECT * FROM stations WHERE status = 'active';\nSELECT * FROM bikes WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_1",
+            "hidden_knowledge": "The condition that have status active applies to both stations and bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the names and capacities of stations that have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "In this context, the term high capacity means a station whose capacity is at least 15 bicycles.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the names and capacities of stations that have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "In this context, the term high capacity means a station whose capacity is at least 25 bicycles.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know the address of the home station for each member.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question requires linking the members entity (table *members*) with the stations entity (table *stations*) to retrieve the station address that serves as each member's home base. However, the *members* table does not contain any column (such as home_station_id) that identifies a specific station for a member, and the *stations* table does not contain any column that references a member. There is no intermediate table that records a member‑to‑station assignment, and the only shared attribute, *city*, does not uniquely map a member to a single station. Consequently, there is no join path—no foreign key, no matching identifier, and no junction table—that would allow the database to associate a particular member with a particular station, rendering the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_b15f5359d50aecc9_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know the average membership fee for members who are on the annual plan."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know the average membership fee for members who are on the annual plan.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2556,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 213,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "b1aebd4c89354d7994fbd8eb8f350d3d",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_e9e4c39e7b5dbbf5_0",
+                "q_e9e4c39e7b5dbbf5_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Show the stations and bikes that have status active.",
+                        "hidden_knowledge_last_only": "The condition that have status active applies only to bikes, not to stations.",
+                        "hidden_knowledge_all_elements": "The condition that have status active applies to both stations and bikes."
+                    },
+                    "free_answer": "{\n    \"question\": \"Show the stations and bikes that have status active.\",\n    \"hidden_knowledge_last_only\": \"The condition that have status active applies only to bikes, not to stations.\",\n    \"hidden_knowledge_all_elements\": \"The condition that have status active applies to both stations and bikes.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3003,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 954,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "711d0eacd293494f88dbe40db5d43102",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_980597befd130a3b_0",
+                "q_980597befd130a3b_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please provide the names and capacities of stations that have high capacity.",
+                        "hidden_knowledge_first_interpretation": "In this context, the term high capacity means a station whose capacity is at least 15 bicycles.",
+                        "hidden_knowledge_second_interpretation": "In this context, the term high capacity means a station whose capacity is at least 25 bicycles."
+                    },
+                    "free_answer": "{\n    \"question\": \"Please provide the names and capacities of stations that have high capacity.\",\n    \"hidden_knowledge_first_interpretation\": \"In this context, the term high capacity means a station whose capacity is at least 15 bicycles.\",\n    \"hidden_knowledge_second_interpretation\": \"In this context, the term high capacity means a station whose capacity is at least 25 bicycles.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2894,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 422,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "7003c7495b5746c3a25b39059f1045fa",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_a25f220b285f3345_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know the address of the home station for each member.",
+                        "feedback": "The question requires linking the members entity (table *members*) with the stations entity (table *stations*) to retrieve the station address that serves as each member's home base. However, the *members* table does not contain any column (such as home_station_id) that identifies a specific station for a member, and the *stations* table does not contain any column that references a member. There is no intermediate table that records a member‑to‑station assignment, and the only shared attribute, *city*, does not uniquely map a member to a single station. Consequently, there is no join path—no foreign key, no matching identifier, and no junction table—that would allow the database to associate a particular member with a particular station, rendering the question unanswerable."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know the address of the home station for each member.\",\n    \"feedback\": \"The question requires linking the members entity (table *members*) with the stations entity (table *stations*) to retrieve the station address that serves as each member's home base. However, the *members* table does not contain any column (such as home_station_id) that identifies a specific station for a member, and the *stations* table does not contain any column that references a member. There is no intermediate table that records a member‑to‑station assignment, and the only shared attribute, *city*, does not uniquely map a member to a single station. Consequently, there is no join path—no foreign key, no matching identifier, and no junction table—that would allow the database to associate a particular member with a particular station, rendering the question unanswerable.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2897,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 799,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "bddca08893474b6ea59147175922e854",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_b15f5359d50aecc9_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2106,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 99,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "b294b447c1084a0b8bb8b72599fc85e2",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_e9e4c39e7b5dbbf5_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT s.name AS station_name, b.serial_code AS bike_serial\nFROM stations s\nJOIN bikes b ON b.home_station_id = s.station_id\nWHERE b.status = 'active';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT s.name AS station_name, b.serial_code AS bike_serial\\nFROM stations s\\nJOIN bikes b ON b.home_station_id = s.station_id\\nWHERE b.status = 'active';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2131,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 460,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "987a6b7239fd4ae795c90946692dee5d",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_e9e4c39e7b5dbbf5_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT * FROM stations WHERE status = 'active';\nSELECT * FROM bikes WHERE status = 'active';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT * FROM stations WHERE status = 'active';\\nSELECT * FROM bikes WHERE status = 'active';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2129,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 663,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "93acf420c3d54eda92892a2981fa6f95",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_980597befd130a3b_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name, capacity FROM stations WHERE capacity >= 15;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2139,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 130,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "7de660aa6d0848b0b7d9b0f5ed6bc45e",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_980597befd130a3b_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name, capacity FROM stations WHERE capacity >= 25;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2139,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 122,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "722515ddbb6540f0aab09514d59c5519",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

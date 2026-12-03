@@ -1,0 +1,8 @@
+original_column_name,column_name,column_description,data_format,value_description
+bom_id,bom line id,unique identifier of one bill-of-materials line,integer,
+product_sku,product sku,sku of the finished device,text,same codes as the device skus HW-201 to HW-216 in the healthtech database; no foreign key
+product_name,product name,name of the finished device,text,same names as the healthtech products
+component_id,component id,component used by the device,integer,
+quantity_per_unit,quantity per unit,quantity of the component needed for one device,real,in the unit of components.unit_of_measure
+revision,revision,revision of the bill of materials the line belongs to,text,"A, B, C"
+status,status,line status (status at the snapshot date 2025-12-15),text,"released, superseded"

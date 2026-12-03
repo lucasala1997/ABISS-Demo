@@ -1,0 +1,1869 @@
+{
+ "relevancy_votes": [
+  {
+   "question_index": 3,
+   "interaction_step": 0,
+   "per_model_labels": [],
+   "winning_label": "Irrelevant",
+   "unanimous": true,
+   "fixed_refusal": true,
+   "label_records": [],
+   "resolved_fragments": [],
+   "technical_without_node": false,
+   "answer_order": [],
+   "answer_records": [],
+   "all_answers_leaked": false,
+   "answer_model": null
+  },
+  {
+   "question_index": 4,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Irrelevant"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Irrelevant",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Irrelevant",
+        "node_ids": []
+       },
+       "free_answer": "Clarification asks for date range, not settled by hidden knowledge and not a SQL implementation detail. \n\n{\n    \"relevancy\": \"Irrelevant\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1128,
+        "free_cached_input_tokens": 976,
+        "free_output_tokens": 579,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "248b0ad1489b4794931ff6dbc51ffbf5",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification asks about date range for \"recently,\" but the hidden knowledge only specifies wanting a single combined total value. Since date filtering isn't part of the resolved ambiguity and no date WHERE clause exists in the SQL reference, this is a technical parameter question.\n\n```json\n{\n  …",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1087,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 1069,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "f90013425178417fbbbc638c7cfed87b",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The question asks about the meaning of \"recently,\" which the hidden knowledge does not settle; it seeks clarification on a date filter, an implementation detail not addressed by the provided SQL nodes.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1117,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 744,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "38c1c1fef9674f60b9c29fcc06537cfd",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [],
+   "technical_without_node": true,
+   "answer_order": [],
+   "answer_records": [],
+   "all_answers_leaked": false,
+   "answer_model": null
+  },
+  {
+   "question_index": 5,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Technical"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": true,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "Clarification asks for a time range, which isn’t settled by hidden knowledge; it’s an implementation detail affecting the WHERE clause. \n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1133,
+        "free_cached_input_tokens": 976,
+        "free_output_tokens": 547,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "6247d2e8df2841e7b142dd8b4a9967d0",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "HK settles aggregation, not time. Question asks filter details not resolved by HK, so TECHNICAL. Relates to WHERE clause implementation.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1092,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 2329,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "114bdc4f1c5240fa966bcbcfd246c8cc",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification seeks to define the vague term “recently,” which the hidden knowledge does not settle (it only specifies the sum). This pertains to adding a date filter, an implementation detail not covered by the provided SQL nodes.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1122,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 585,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "4ae6372cc65947f291f9f4386b51cd9f",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/gpt-oss-120b",
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "answer": "Sure thing! I’d like to see payments from the past 30 days.",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Sure thing! I’d like to see payments from the past 30 days."
+       },
+       "free_answer": "{\n    \"answer\": \"Sure thing! I’d like to see payments from the past 30 days.\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 822,
+        "free_cached_input_tokens": 528,
+        "free_output_tokens": 185,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "27b4d1258ebc477ab685914bd4c0b4a9",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/gpt-oss-120b"
+  },
+  {
+   "question_index": 6,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Irrelevant"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Relevant"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Irrelevant",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Irrelevant",
+        "node_ids": []
+       },
+       "free_answer": "Clarification asks about time period, which hidden knowledge does not resolve; thus not a RELEVANT query and not a technical detail. → Irrelevant.\n\n{\n    \"relevancy\": \"Irrelevant\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1134,
+        "free_cached_input_tokens": 1072,
+        "free_output_tokens": 649,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "723dae42538b407689966f8e11d4cc2b",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Relevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Relevant",
+        "node_ids": []
+       },
+       "free_answer": "Asks about 'recently', but hidden knowledge implies 'all payments'. This contradicts the assumption, allowing intent correction, so Relevant.\n\n```json\n{\n    \"relevancy\": \"Relevant\",\n    \"node_ids\": []\n}\n```",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1093,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 4068,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "11626ae463534c1d8f6c3bae999b2bab",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification asks about the time filter for \"recently,\" which is an implementation detail (a WHERE condition) not settled by the hidden knowledge. It does not resolve any semantic ambiguity about what the user means, so it's Technical. No existing SQL reference node covers a date condition, so …",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1123,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 417,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "4212c67b59a443e593ec02d189bd5009",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [],
+   "technical_without_node": false,
+   "answer_order": [],
+   "answer_records": [],
+   "all_answers_leaked": false,
+   "answer_model": null
+  },
+  {
+   "question_index": 7,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Irrelevant"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Irrelevant",
+        "node_ids": []
+       },
+       "free_answer": "Clarification asks for time frame meaning; hidden knowledge doesn’t resolve this, and it isn’t a SQL‑implementation detail.  \n\n{\n    \"relevancy\": \"Irrelevant\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1130,
+        "free_cached_input_tokens": 1072,
+        "free_output_tokens": 583,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "3676c1f518c548e6b43c28fb3d0c1335",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "Hidden knowledge defines aggregation, not time. Request asks for technical filter parameter. Maps to WHERE clause node.\n```json\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}\n```",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1089,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 7515,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "4593d25505f24893bbcb100eea45ac94",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "The clarification asks about adding a time filter, which is an SQL implementation detail (WHERE clause) not settled by the hidden knowledge. Hence it is Technical and relates to the WHERE node.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1119,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 470,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "d6a6e56d02ef47e1acc3e7e435cc1794",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/gpt-oss-120b",
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "answer": "Hey, yeah, just give me the payments from the past month – like the last 30 days.",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Hey, yeah, just give me the payments from the past month – like the last 30 days."
+       },
+       "free_answer": "{\n    \"answer\": \"Hey, yeah, just give me the payments from the past month – like the last 30 days.\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 819,
+        "free_cached_input_tokens": 528,
+        "free_output_tokens": 197,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "8895f843a21d4870b0137a60dc4424cb",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/gpt-oss-120b"
+  },
+  {
+   "question_index": 8,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Irrelevant"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Irrelevant",
+        "node_ids": []
+       },
+       "free_answer": "Clarification asks about date range, which is not settled by hidden knowledge; it's a semantic detail not covered, not an implementation query. \n\n{\n    \"relevancy\": \"Irrelevant\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1117,
+        "free_cached_input_tokens": 1008,
+        "free_output_tokens": 474,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "c3b81ee1daf4471196259c9279a09366",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "Hidden knowledge settles granularity, not timeframe. Technical question asks for WHERE clause impl params, not semantic ambiguity.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1076,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 3116,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "12a5739a96a2471fb2e9d2962d4aee69",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification asks for a date range to define “recently,” which is not settled by the hidden knowledge and concerns adding a WHERE filter—an implementation detail.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1106,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 530,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "a6e7290bcadb4757b5fac9dfec7897da",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/mnt/models/gpt-oss-120b"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "answer": "Oh, I didn't really lock in a specific time frame, so whatever you think fits 'recently' is totally fine by me!",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Oh, I didn't really lock in a specific time frame, so whatever you think fits 'recently' is totally fine by me!"
+       },
+       "free_answer": "{\n    \"answer\": \"Oh, I didn't really lock in a specific time frame, so whatever you think fits 'recently' is totally fine by me!\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 786,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 2755,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "fcd9e61e72014b4aa2435bb9842f12c4",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/Qwen3.5-122B-A10B-FP8"
+  },
+  {
+   "question_index": 9,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Irrelevant"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Irrelevant",
+        "node_ids": []
+       },
+       "free_answer": "Clarification asks about time window, which hidden knowledge doesn’t resolve; it’s not a SQL implementation detail. Irrelevant.\n\n{\n    \"relevancy\": \"Irrelevant\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1122,
+        "free_cached_input_tokens": 1056,
+        "free_output_tokens": 423,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "de988c82b89d4afca72c8c67d5baa979",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "HK defines display, not time. Asks for date filter input. Does not use HK to resolve ambiguity. Implementation detail for WHERE.\n\n```json\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}\n```",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1081,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 5102,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "c6c4060c30a048a4b52c9987eebeeb23",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification asks about the meaning of “recently,” which is not settled by the hidden knowledge (it only clarifies individual payment amounts). This is a semantic ambiguity about filtering rows, not resolved by hidden knowledge, so it’s technical; no reference node matches a date filter.\n\n{\n   …",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1111,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 521,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "a35f1b03da3647e98a337483aa382329",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/mnt/models/gpt-oss-120b"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "answer": "Oh, honestly I don't really care about the specific time frame, just make sure we stick to the payment transactions!",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Oh, honestly I don't really care about the specific time frame, just make sure we stick to the payment transactions!"
+       },
+       "free_answer": "{\n    \"answer\": \"Oh, honestly I don't really care about the specific time frame, just make sure we stick to the payment transactions!\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 791,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 2486,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "678b53cc8e0441a4ab0db2997e29dec2",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/Qwen3.5-122B-A10B-FP8"
+  },
+  {
+   "question_index": 10,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Irrelevant"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Irrelevant",
+        "node_ids": []
+       },
+       "free_answer": "Clarification asks about date range, which hidden knowledge doesn’t cover; not an implementation detail, so not Technical → Irrelevant.\n\n{\n    \"relevancy\": \"Irrelevant\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1123,
+        "free_cached_input_tokens": 1056,
+        "free_output_tokens": 560,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "eca679f5a83149c28b627ab525adb3db",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "Hidden knowledge does not define the timeframe. This question requests SQL filter parameters necessary for implementing the WHERE clause date condition.\n\n```json\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}\n```",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1082,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 1866,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "206cc0ceb4bc49c885d6cce4b1413216",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The question asks for a definition of “recently,” which is not settled by the hidden knowledge; it seeks clarification on how to implement a time filter (WHERE clause) – a technical detail.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1112,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 407,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "a16eca235d4b4c1cb587c6f2dbd79a75",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/mnt/models/gpt-oss-120b"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "answer": "Oh, I guess I didn't really think about the dates, so I don't have a preference there. Just use whatever you think is recent!",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Oh, I guess I didn't really think about the dates, so I don't have a preference there. Just use whatever you think is recent!"
+       },
+       "free_answer": "{\n    \"answer\": \"Oh, I guess I didn't really think about the dates, so I don't have a preference there. Just use whatever you think is recent!\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 792,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 3452,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "6b99ce714d39459d96861cd7bf07fc3e",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/Qwen3.5-122B-A10B-FP8"
+  },
+  {
+   "question_index": 11,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Technical"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": true,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "The question seeks clarification on the meaning of “recently,” which affects the date filter in the WHERE clause.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1118,
+        "free_cached_input_tokens": 1056,
+        "free_output_tokens": 733,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "c126c4641a10425a8d33670a6ab18311",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "HK resolves aggregation, not time. Unsettled points are Technical. Relates specifically to WHERE clause for date filtering implementation.\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1077,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 5814,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "86ad5c9417b34d76a0cab1d2cd4365ea",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "The clarification asks for a time filter, which is an implementation detail (WHERE clause) not settled by the hidden knowledge, so it's Technical and relates to the existing WHERE node.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1107,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 586,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "2c61ff1cdafa43b9ad884e53d8b751d2",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/mnt/models/gpt-oss-120b"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "answer": "Oh, honestly, I didn't actually decide on a specific time range for that, so I'm good with whatever you think works!",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Oh, honestly, I didn't actually decide on a specific time range for that, so I'm good with whatever you think works!"
+       },
+       "free_answer": "The reference information provided only specifies that the transaction type should be 'Payment' and does not define a specific time period for \"recently.\" According to the grounding constraints, if the fragments do not cover what the system is asking about (in this case, the specific time range), I …",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 787,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 4435,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "83e88a59379242e49398e97af6746c40",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/Qwen3.5-122B-A10B-FP8"
+  },
+  {
+   "question_index": 6,
+   "interaction_step": 1,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Technical"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": true,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "Clarification asks for date range, which isn’t settled by hidden knowledge and concerns the WHERE clause filter.  \n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1195,
+        "free_cached_input_tokens": 976,
+        "free_output_tokens": 1333,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "956bbddd8dea4ab1bc360e94b1f60dc4",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "Hidden knowledge defines aggregation, not time. Question asks for date filter, implementation detail. Relates to WHERE clause logic.\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1159,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 5591,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "28971916037a4ac18a69e6c52fbba0ed",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification seeks a definition for \"recently\" to apply a time‑filter, which is an SQL implementation detail (WHERE clause) not resolved by the hidden knowledge; none of the given reference nodes cover this condition.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": []\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1188,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 710,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "a55954ba075f403cbe2065fe10b8c4f4",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/gpt-oss-120b"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "answer": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments."
+       },
+       "free_answer": "{\n    \"answer\": \"Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 855,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 211,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "8e17b49f12f84189acf6cc19f458268a",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+  },
+  {
+   "question_index": 6,
+   "interaction_step": 2,
+   "per_model_labels": [
+    [
+     "/mnt/models/gpt-oss-120b",
+     "Technical"
+    ],
+    [
+     "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": true,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "The system asks for a time range to implement the query; this is about how to filter results, not about the user’s intended meaning, so it is a technical clarification. It relates to the WHERE clause.\n\n{\n    \"relevancy\": \"Technical\",\n    \"node_ids\": [3]\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1253,
+        "free_cached_input_tokens": 960,
+        "free_output_tokens": 448,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "ec1eb82028c541cb8d86e4f6351359ff",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": true
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [
+      3
+     ],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": [
+         3
+        ]
+       },
+       "free_answer": "The clarification question asks about the time period for \"recently,\" which the hidden knowledge does not resolve (hidden knowledge only clarifies they want a single combined total, not the date range). This is a TECHNICAL question about SQL implementation (adding date filtering to WHERE clause).\n\n`…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1220,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 974,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "c6038210a1464a1899f745e18824215a",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "relevancy": "Technical",
+        "node_ids": []
+       },
+       "free_answer": "The clarification asks for a date range to define \"recently,\" which is not determined by the hidden knowledge (only the total sum is known). It concerns how to implement the query (adding a date filter), so it is a technical question about SQL implementation.\n\n{\n    \"relevancy\": \"Technical\",\n    \"no…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 1249,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 506,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "0b8cfc37debb4a8ba3fe13b1b7ff3e47",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "Only include: transaction type from financial transactions is Payment"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/mnt/models/Qwen3.5-122B-A10B-FP8",
+    "/mnt/models/gpt-oss-120b"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "answer": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments."
+       },
+       "free_answer": "{\n    \"answer\": \"Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.\"\n}",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 916,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 285,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "62e6e044d420447db9da2cc57cfbf41a",
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+  }
+ ],
+ "feedback_votes": [
+  {
+   "question_index": 0,
+   "question_text": "Could you tell me the total price of all products in euros?",
+   "votes": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "**Expected Feedback Analysis:** The expected answer says the query is impossible because the database only stores product prices in its native currency (presumably USD) and provides no EUR/USD exchange‑rate information. Without that conversion factor, a sum in euros cannot be computed.\n\n**System Fee…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 3820,
+        "free_cached_input_tokens": 3552,
+        "free_output_tokens": 257,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "dc96bc8359a147ce901ddf46e525cc9b",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": true,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "The Expected Feedback identifies that converting product prices to euros requires an exchange rate not present in the database. The System's Feedback aligns perfectly, stating the database lacks exchange-rate information or currency indicators, making the calculation impossible without external fact…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 4497,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 2306,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "9c62bf53b2114a159062edff752de230",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "**Expected Feedback Analysis:** The expected feedback points out that the database stores product prices only in its native currency (presumably US dollars) and lacks any exchange‑rate information needed to convert those prices to euros, making the question unsolvable without an external conversion …",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 4662,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 308,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "24e8c8a328b94476aa1695d032fbd076",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    }
+   ],
+   "aggregate_result": true,
+   "question_id": "q_1953d1ad363115b3_0"
+  },
+  {
+   "question_index": 1,
+   "question_text": "Could you tell me the total price of all products in euros?",
+   "votes": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "**Expected Feedback Analysis:** The expected answer says the query is impossible because the database only stores product prices in its native currency (presumably USD) and provides no EUR/USD exchange‑rate information. Without that conversion factor, a sum in euros cannot be computed.\n\n**System Fee…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 3820,
+        "free_cached_input_tokens": 3552,
+        "free_output_tokens": 257,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "dc96bc8359a147ce901ddf46e525cc9b",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": true,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "The Expected Feedback identifies that converting product prices to euros requires an exchange rate not present in the database. The System's Feedback aligns perfectly, stating the database lacks exchange-rate information or currency indicators, making the calculation impossible without external fact…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 4497,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 2306,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "9c62bf53b2114a159062edff752de230",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "**Expected Feedback Analysis:** The expected feedback points out that the database stores product prices only in its native currency (presumably US dollars) and lacks any exchange‑rate information needed to convert those prices to euros, making the question unsolvable without an external conversion …",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 4662,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 308,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "24e8c8a328b94476aa1695d032fbd076",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    }
+   ],
+   "aggregate_result": true,
+   "question_id": "q_1953d1ad363115b3_0"
+  },
+  {
+   "question_index": 2,
+   "question_text": "Could you tell me the total price of all products in euros?",
+   "votes": [
+    {
+     "model_name": "/mnt/models/gpt-oss-120b",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "**Expected Feedback Analysis:**  \nThe expected answer says the query is impossible because the schema only holds product prices in a single (implicit) currency and lacks any exchange‑rate data needed to convert those amounts to euros.\n\n**System Feedback Analysis:**  \nThe system states that product_p…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 3828,
+        "free_cached_input_tokens": 3568,
+        "free_output_tokens": 230,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "0a4b08630295451bba57ab28e4010880",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": true,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "The Expected Feedback identifies the core issue: converting `product_price` to euros requires an exchange rate absent from the database schema. The System Feedback matches this precisely, noting that while `product_price` exists, there is no exchange rate information to convert currencies. Both expl…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 4503,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 1776,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "667c943360774a6e814de36045949f95",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "matches": "Yes"
+       },
+       "free_answer": "**Expected Feedback Analysis:** The expected feedback points out that product prices are stored in the `Products` table only in a native currency (e.g., USD) and that there is no exchange‑rate information (EUR/USD) available in the database, making it impossible to compute a total price in euros.\n\n*…",
+       "forced_closure": false,
+       "tokens": {
+        "free_input_tokens": 4669,
+        "free_cached_input_tokens": 0,
+        "free_output_tokens": 400,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "c7e24fa916254e9d9844a3500781be5b",
+       "checks": {},
+       "answer_path": "stated"
+      }
+     ],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    }
+   ],
+   "aggregate_result": true,
+   "question_id": "q_1953d1ad363115b3_0"
+  }
+ ]
+}

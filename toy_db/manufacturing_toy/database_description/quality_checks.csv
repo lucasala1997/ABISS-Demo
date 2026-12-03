@@ -1,0 +1,10 @@
+original_column_name,column_name,column_description,data_format,value_description
+check_id,check id,unique identifier of the quality check,integer,
+batch_id,batch id,production batch inspected,integer,NULL for incoming checks
+purchase_order_id,purchase order id,purchase order inspected on arrival,integer,NULL for checks on production batches
+check_type,check type,kind of inspection,text,"incoming, in_process, final_test, electrical_safety, packaging_audit"
+check_date,check date,date of the inspection,date,format: YYYY-MM-DD
+units_sampled,units sampled,units inspected,integer,
+units_failed,units failed,inspected units found out of specification,integer,can be above 0 even when result is pass (within tolerance)
+result,result,outcome of the inspection,text,"pass, conditional, fail"
+inspector_code,inspector code,code of the quality inspector,text,format: QC-NN; no names

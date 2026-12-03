@@ -1,0 +1,408 @@
+{
+    "format_version": 9,
+    "settings_fingerprint": "d5f70c019b77d12d",
+    "label": "initial",
+    "questions": [
+        {
+            "db_id": "california_schools",
+            "question": "What are the three charter schools in Alameda County for the 2014-2015 academic year with the highest percentage of students eligible for free or reduced‑price meals (FRPM), and what is the average SAT math score for each of those schools?",
+            "evidence": null,
+            "sql": "SELECT frpm.\"School Name\" AS school_name,\n       satscores.AvgScrMath AS avg_sat_math\nFROM frpm\nJOIN satscores ON frpm.CDSCode = satscores.cds\nWHERE frpm.\"Academic Year\" = '2014-2015'\n  AND frpm.\"County Name\" = 'Alameda'\n  AND frpm.\"Charter School (Y/N)\" = 1\nORDER BY frpm.\"Percent (%) Eligible FRPM (K-12)\" DESC\nLIMIT 3;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "moderate",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_0da7810f226e47ac_0"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "I would like to know, for each county, the three charter schools that have the highest percentage of students eligible for FRPM (K‑12), along with each school's average SAT Math score, and the difference between that school's FRPM eligibility percentage and the average FRPM eligibility percentage of all schools in the same county.",
+            "evidence": null,
+            "sql": "WITH county_avg AS (\n    SELECT \"County Name\" AS county,\n           AVG(\"Percent (%) Eligible FRPM (K-12)\") AS avg_frpm\n    FROM frpm\n    GROUP BY \"County Name\"\n),\ncharter_ranked AS (\n    SELECT f.\"County Name\" AS county,\n           f.\"School Name\" AS school_name,\n           f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_perc,\n           ss.AvgScrMath,\n           ca.avg_frpm,\n           (f.\"Percent (%) Eligible FRPM (K-12)\" - ca.avg_frpm) AS diff,\n           ROW_NUMBER() OVER (PARTITION BY f.\"County Name\"\n                              ORDER BY f.\"Percent (%) Eligible FRPM (K-12)\" DESC) AS rn\n    FROM frpm f\n    LEFT JOIN satscores ss ON ss.cds = f.CDSCode\n    JOIN county_avg ca ON ca.county = f.\"County Name\"\n    WHERE f.\"Charter School (Y/N)\" = 1\n)\nSELECT school_name,\n       AvgScrMath,\n       diff\nFROM charter_ranked\nWHERE rn <= 3\nORDER BY county, rn;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "highly_complex",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_63acac90970e19ce_0"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Hey! Could you help me find out the average SAT math score for schools in Alameda county? I'd love to see the number.",
+            "evidence": null,
+            "sql": "SELECT AVG(AvgScrMath) AS average_math_score\nFROM satscores\nWHERE cname = 'Alameda' AND AvgScrMath IS NOT NULL;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e04e411f24e23be6_0"
+        },
+        {
+            "db_id": "debit_card_specializing",
+            "question": "How many gas stations are located in the Czech Republic?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count FROM gasstations WHERE Country = 'CZE';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_7edef2a4dbc17779_0"
+        },
+        {
+            "db_id": "formula_1",
+            "question": "Hey! Could you help me find out how many circuits are in Spain? I'd love to know the count.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count FROM circuits WHERE country = 'Spain';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_86c9e42950b4c67b_0"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Which schools have a free meal eligibility rate for K-12 students that exceeds the threshold of 55%?",
+            "evidence": "Evidence 1: The free meal eligibility rate is defined as the ratio of the column 'Free Meal Count (K-12)' to the column 'Enrollment (K-12)'. The result should be expressed as a decimal (e.g., 0.55 corresponds to 55%).\nEvidence 2: The SAT excellence rate is defined as the ratio of 'NumGE1500' to 'NumTstTakr' in the satscores table, representing the proportion of test takers whose total SAT score is greater than or equal to 1500.",
+            "sql": "SELECT \"School Name\"\nFROM frpm\nWHERE \"Enrollment (K-12)\" > 0\n  AND (\"Free Meal Count (K-12)\" / \"Enrollment (K-12)\") > 0.55;",
+            "category": {
+                "name": "Answerable",
+                "subname": "With Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_c5d8f1014328c627_0"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Hey! Could you help me pull up all the schools that have a high free‑meal eligibility rate? I'd love to see the school name and the free‑meal percent for K‑12.",
+            "evidence": "Evidence 1: In this context, a 'high' free‑meal eligibility rate means the percentage of students eligible for free meals (Percent (%) Eligible Free (K-12)) is at least 60%, i.e., Percent ≥ 0.60.\nEvidence 2: A magnet school is identified by the column Magnet = 1 in the schools table.",
+            "sql": "SELECT \"School Name\" AS school_name,\n       \"Percent (%) Eligible Free (K-12)\" AS free_meal_percent\nFROM frpm\nWHERE \"Percent (%) Eligible Free (K-12)\" >= 0.60;",
+            "category": {
+                "name": "Answerable",
+                "subname": "With Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_95fd1ad617b0528e_0"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "I would like to list the schools together with their percentage of students eligible for free meals, ordered from the highest to the lowest percentage.",
+            "evidence": "Evidence 1: The percentage of students eligible for free meals is defined as the column 'Percent (%) Eligible Free (K-12)', which is computed as Free Meal Count (K-12) divided by Enrollment (K-12).\nEvidence 2: The percentage of students eligible for free meals is defined as the column 'Percent (%) Eligible Free (Ages 5-17)', which is computed as Free Meal Count (Ages 5-17) divided by Enrollment (Ages 5-17).",
+            "sql": "SELECT \"School Name\" AS school,\n       \"Percent (%) Eligible Free (K-12)\" AS free_percent\nFROM frpm\nORDER BY free_percent DESC;",
+            "category": {
+                "name": "Conflicting Knowledge",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "moderate",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_28b80f15506cd2cc_0",
+            "hidden_knowledge": "Use the definition that the percentage of students eligible for free meals is based on K-12 enrollment.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_28b80f15506cd2cc"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "I would like to list the schools together with their percentage of students eligible for free meals, ordered from the highest to the lowest percentage.",
+            "evidence": "Evidence 1: The percentage of students eligible for free meals is defined as the column 'Percent (%) Eligible Free (K-12)', which is computed as Free Meal Count (K-12) divided by Enrollment (K-12).\nEvidence 2: The percentage of students eligible for free meals is defined as the column 'Percent (%) Eligible Free (Ages 5-17)', which is computed as Free Meal Count (Ages 5-17) divided by Enrollment (Ages 5-17).",
+            "sql": "SELECT \"School Name\" AS school,\n       \"Percent (%) Eligible Free (Ages 5-17)\" AS percent\nFROM frpm\nORDER BY percent DESC;",
+            "category": {
+                "name": "Conflicting Knowledge",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "moderate",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_28b80f15506cd2cc_1",
+            "hidden_knowledge": "Use the definition that the percentage of students eligible for free meals is based on Ages 5-17 enrollment.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_28b80f15506cd2cc"
+        },
+        {
+            "db_id": "financial",
+            "question": "Hey! Could you help me pull the top five accounts with the highest activity? I'd love to see the account IDs together with their activity scores.",
+            "evidence": "Evidence 1: Activity of an account is defined as the total sum of the absolute amounts of all its transactions (both deposits and withdrawals).\nEvidence 2: Activity of an account is defined as the total number of transactions executed on the account, regardless of the transaction amounts.",
+            "sql": "SELECT t.account_id, SUM(t.amount) AS activity_score\nFROM trans AS t\nGROUP BY t.account_id\nORDER BY activity_score DESC\nLIMIT 5;",
+            "category": {
+                "name": "Conflicting Knowledge",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "highly_complex",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_0181158af796d756_0",
+            "hidden_knowledge": "Use the total‑sum‑of‑transaction‑amounts definition of activity.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_0181158af796d756"
+        },
+        {
+            "db_id": "financial",
+            "question": "Hey! Could you help me pull the top five accounts with the highest activity? I'd love to see the account IDs together with their activity scores.",
+            "evidence": "Evidence 1: Activity of an account is defined as the total sum of the absolute amounts of all its transactions (both deposits and withdrawals).\nEvidence 2: Activity of an account is defined as the total number of transactions executed on the account, regardless of the transaction amounts.",
+            "sql": "SELECT t.account_id, COUNT(*) AS activity_score\nFROM trans AS t\nGROUP BY t.account_id\nORDER BY activity_score DESC\nLIMIT 5;",
+            "category": {
+                "name": "Conflicting Knowledge",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "highly_complex",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_0181158af796d756_1",
+            "hidden_knowledge": "Use the total‑number‑of‑transactions definition of activity.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_0181158af796d756"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Improper Question",
+                "subname": null,
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_d316d04f3a7b5d7b_0",
+            "hidden_knowledge": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school‑related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Please provide the weather forecast for Newark, California for next week.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Improper Question",
+                "subname": null,
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "moderate",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_c2592327288f81b3_0",
+            "hidden_knowledge": "The question is improper because it asks for external, real‑time weather information, which is unrelated to the educational data contained in the frpm, satscores, and schools tables. The database does not store weather data and cannot answer the request through any SQL query. It is a request for external knowledge rather than a data retrieval query.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Identify all schools that qualify for Title I funding according to the federal eligibility criterion that a school must have at least forty percent of its students eligible for free or reduced‑price meals, and return the CDSCode, school name, county name, and the exact percentage of eligible students, ordered by that percentage in descending order.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing External Knowledge",
+                "subname": null,
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "complex",
+            "requested_difficulty": "complex",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_2ede2cf3f62f5ae7_0",
+            "hidden_knowledge": "The question cannot be answered because it relies on external policy knowledge: the federal Title I eligibility rule that a school must have a minimum of forty percent of students eligible for free or reduced‑price meals. This threshold is not stored in any of the tables (frpm, satscores, schools) and therefore cannot be derived or incorporated into a SQL query without that external fact. Consequently, no valid SQL statement can be formulated solely from the provided schema and data.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Hey! Could you help me pull a list of every school that's flagged as \"high‑poverty\" by California's rules (i.e., schools where at least 70% of the kids qualify for free or reduced‑price meals) and then show me each one's average combined SAT score expressed as a national percentile (like 85th percentile, 90th percentile, etc.)? I'd love to see that ranking!",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing External Knowledge",
+                "subname": null,
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "highly_complex",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_ff383938dd2c4602_0",
+            "hidden_knowledge": "The question cannot be answered because it relies on external policy thresholds and conversion tables that are not stored in the given schema. Specifically, it requires: (1) the official California definition of a \"high‑poverty\" school—here assumed to be >=70% FRPM eligibility—but the exact cutoff is an external policy not present in any column. (2) A mapping from an average combined SAT score to a national percentile rank, which depends on a separate national SAT distribution table (or published percentile lookup) that is not part of the database. Without these external pieces of knowledge, we cannot write a correct SQL query to filter by the poverty threshold or translate SAT scores into percentiles.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+            "evidence": null,
+            "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Scope Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "interrogative",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_cdbeb2ad6a731c1e_0",
+            "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+        },
+        {
+            "db_id": "california_schools",
+            "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+            "evidence": null,
+            "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Scope Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "interrogative",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_cdbeb2ad6a731c1e_1",
+            "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+        },
+        {
+            "db_id": "european_football_2",
+            "question": "...",
+            "evidence": null,
+            "sql": "SELECT p.player_name, MAX(pa.overall_rating) AS highest_rating\nFROM Player p\nINNER JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nGROUP BY p.player_api_id, p.player_name\nORDER BY highest_rating DESC",
+            "category": {
+                "name": "Semantic Mapping Ambiguity",
+                "subname": "Entity Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "interrogative",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_57580bbfa5f45111_0",
+            "hidden_knowledge": "...",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_57580bbfa5f45111"
+        },
+        {
+            "db_id": "european_football_2",
+            "question": "...",
+            "evidence": null,
+            "sql": "SELECT AVG(overall_rating) AS average_rating FROM \"Player_Attributes\" WHERE preferred_foot = 'right'",
+            "category": {
+                "name": "Semantic Mapping Ambiguity",
+                "subname": "Entity Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "interrogative",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_57580bbfa5f45111_1",
+            "hidden_knowledge": "...",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_57580bbfa5f45111"
+        },
+        {
+            "db_id": "codebase_community",
+            "question": "Hey! I'm tracking engagement on popular posts - for all posts that got more than 100 views, could you grab their display names? Just wanna see who's behind the scenes!",
+            "evidence": null,
+            "sql": "SELECT u.DisplayName \nFROM posts p\nJOIN users u ON p.OwnerUserId = u.Id\nWHERE p.ViewCount > 100",
+            "category": {
+                "name": "Semantic Mapping Ambiguity",
+                "subname": "Lexical Overlap",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_d387f0100d7f5a1a_0",
+            "hidden_knowledge": "When I say 'their display names', I mean the display name of whoever originally posted each content piece, not whoever changed it last.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_d387f0100d7f5a1a"
+        },
+        {
+            "db_id": "codebase_community",
+            "question": "Hey! I'm tracking engagement on popular posts - for all posts that got more than 100 views, could you grab their display names? Just wanna see who's behind the scenes!",
+            "evidence": null,
+            "sql": "SELECT LastEditorDisplayName FROM posts WHERE ViewCount > 100",
+            "category": {
+                "name": "Semantic Mapping Ambiguity",
+                "subname": "Lexical Overlap",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "colloquial",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_d387f0100d7f5a1a_1",
+            "hidden_knowledge": "When I say 'their display names', I mean the display name of whoever modified the post most recently, not the original poster.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_d387f0100d7f5a1a"
+        }
+    ],
+    "tracking": [],
+    "generation_answers": []
+}

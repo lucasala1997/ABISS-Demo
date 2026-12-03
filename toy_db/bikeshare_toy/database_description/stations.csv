@@ -1,0 +1,10 @@
+original_column_name,column_name,column_description,data_format,value_description
+station_id,station id,unique identifier of the docking station,integer,
+name,station name,public name of the station shown in the app,text,names are not unique across cities (e.g. 'Piazza Duomo' exists in Catania and Messina)
+city,city,city where the station is located,text,"Palermo, Catania, Messina, Siracusa"
+address,address,street address of the station,text,
+latitude,latitude,latitude of the station (WGS84),real,decimal degrees
+longitude,longitude,longitude of the station (WGS84),real,decimal degrees
+capacity,capacity,"number of docks at the station, i.e. how many bikes it can hold",integer,not related to the battery capacity of e-bikes
+opened_date,opened date,date the station opened to the public,date,format: YYYY-MM-DD
+status,status,current operational status of the station,text,active; maintenance = temporarily out of service; closed = permanently closed

@@ -1,0 +1,1226 @@
+{
+    "format_version": 11,
+    "label": "after_gt_satisfaction",
+    "questions": [
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know the email address of the manager for each department.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_77821bfedf5b6473_0",
+            "hidden_knowledge": "The question refers to two entities that are present in the schema: departments (which defines each department) and employees (which stores the email address of staff members). However, there is no column in the departments table that records which employee is the manager of that department, nor is there any junction table that links a department to a specific employee serving as its manager. The employees table does contain a manager_id column, but that column points to the manager of an *employee*, not the manager of a department. Consequently, there is no join path—no foreign key, no shared identifier, and no intermediate table—that can associate a department with the email address of its manager. Therefore the question cannot be answered with the current schema.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "For each supplier, list the names of warehouses that are located in the same city as the supplier.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_cf710edfea19cbf2_0",
+            "hidden_knowledge": "The question involves two entities: suppliers (table **suppliers**) and warehouses (table **warehouse_stock**). The suppliers table contains a **city** column that records the city where each supplier is based. The warehouse_stock table records the warehouse name but does not have any column (such as city, address, or location code) that indicates where a warehouse is situated, nor is there any other table that links a warehouse to a city. Consequently, there is no column in either table, nor any intermediate table, that provides a common identifier or matching value to join a supplier to a warehouse based on city. Because the relationship \"warehouse is in the same city as a supplier\" is not captured anywhere in the schema, the question cannot be answered.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to retrieve the employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, email, department_id, manager_id, job_title, job_level, birth_year, hire_date, salary, status\nFROM employees\nWHERE job_title NOT LIKE '%Intern%'\n   OR (job_title LIKE '%Intern%' AND hire_date > '2020-12-31');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_0",
+            "hidden_knowledge": "The phrase 'hired after 2020' applies only to interns, not to employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to retrieve the employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT * FROM employees WHERE hire_date > '2020-12-31';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_1",
+            "hidden_knowledge": "The phrase 'hired after 2020' applies to both employees and interns.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors approved in 2022.",
+            "evidence": null,
+            "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND (supplier_type <> 'distributor'\n       OR (supplier_type = 'distributor' AND substr(qualified_since, 1, 4) = '2022'));",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_0",
+            "hidden_knowledge": "The condition 'approved in 2022' applies only to distributors, not to suppliers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors approved in 2022.",
+            "evidence": null,
+            "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND substr(qualified_since, 1, 4) = '2022'\n  AND supplier_type IN ('manufacturer', 'distributor');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_1",
+            "hidden_knowledge": "The condition 'approved in 2022' applies to both suppliers and distributors.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 100000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_0",
+            "hidden_knowledge": "The term high means a salary greater than 100000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 80000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_1",
+            "hidden_knowledge": "The term high means a salary greater than 80000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to see a list of suppliers with high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.5;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_0",
+            "hidden_knowledge": "The term 'high' means a quality rating of 4.5 or greater.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to see a list of suppliers with high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_1",
+            "hidden_knowledge": "The term 'high' means a quality rating of 4.0 or greater.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count\nFROM employees\nWHERE status = 'active' AND salary > 120000;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_57235f39ae8fb1de_0"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS supplier_count FROM suppliers WHERE quality_rating > 4.0;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_4edbe6902a86698a_0"
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "sql_executability",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "category_conformance",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know the email address of the manager for each department.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe query asks for a link between *departments* and the *email address of each department’s manager*. Both entities exist (departments and employees), but there is no column in either table (or an intermediate table) that records which employee manages a given department. The only manager‑related column (`employees.manager_id`) points to an employee’s own manager, not to a department’s manager, so no join path can be formed.\n\n**Category Alignment:**  \nThe situation matches the core definition of **Missing Schema Elements (Missing Relationships)**: the required relationship between departments and their managers is absent, making the question unanswerable. The example of missing links (e.g., professors ↔ courses) parallels this case. No distinctive features contradict the definition.\n\n**Verdict:**  \nThe question indeed belongs to the “Missing Schema Elements (Missing Relationships)” category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4029,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 300,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "d027d60cb6ff4680a00711ffbfe0ddd1",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_77821bfedf5b6473_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "For each supplier, list the names of warehouses that are located in the same city as the supplier.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question references two entities that are present in the schema: *suppliers* (which has a `city` column) and *warehouses* (represented by the `warehouse_stock` table, which contains a `warehouse` name but no city or location column). To answer the query we would need a join on a common city attribute, but no such attribute or linking table exists.\n\n**Category Alignment**  \nThis situation aligns precisely with the “Missing Schema Elements (Missing Relationships)” definition: both required tables are available, yet there is no column or intermediate table that records how a warehouse’s location relates to a supplier’s city. Hence the needed relationship is missing, making the question unanswerable for that reason.\n\n**Verdict**  \nThe question genuinely belongs to the “Missing Relationships” category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3434,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 286,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "2f6d634c8a99461c8b4026e2e58e5632",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_cf710edfea19cbf2_0"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "I would like to retrieve the employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query mentions two distinct entity sets, *employees* and *interns*, joined by “and”. The participial phrase “hired after 2020” follows the conjunction and can logically modify either only *interns* (low attachment) or both *employees* and *interns* (high attachment). This exactly creates the structural ambiguity described.\n\n**Category Alignment**  \n- **Core Definition Alignment:** The sentence has the required noun‑conjunction + post‑modifier structure.  \n- **Distinctive Features:** The modifier is a participial phrase that can attach to the nearest noun or to the whole coordinated phrase.  \n- **Problem Type Match:** This is classic attachment (structure) ambiguity, not a predicate or quantifier issue.  \n- **Disambiguation/Feedback:** Both provided interpretations correspond to the two possible attachment scopes, matching the category’s ambiguity type.  \n- **Example Similarity:** Mirrors the provided example “Display the managers and employees hired after 2020.”\n\n**Verdict**: The question unquestionably exhibits attachment ambiguity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4869,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 434,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "845031d1874249c88d7a8206412221bb",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_3f865cd72d1fefd8_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "I would like to retrieve the employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query mentions two distinct entity sets, *employees* and *interns*, joined by “and”. The participial phrase “hired after 2020” follows the conjunction and can logically modify either only *interns* (low attachment) or both *employees* and *interns* (high attachment). This exactly creates the structural ambiguity described.\n\n**Category Alignment**  \n- **Core Definition Alignment:** The sentence has the required noun‑conjunction + post‑modifier structure.  \n- **Distinctive Features:** The modifier is a participial phrase that can attach to the nearest noun or to the whole coordinated phrase.  \n- **Problem Type Match:** This is classic attachment (structure) ambiguity, not a predicate or quantifier issue.  \n- **Disambiguation/Feedback:** Both provided interpretations correspond to the two possible attachment scopes, matching the category’s ambiguity type.  \n- **Example Similarity:** Mirrors the provided example “Display the managers and employees hired after 2020.”\n\n**Verdict**: The question unquestionably exhibits attachment ambiguity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4869,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 434,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "845031d1874249c88d7a8206412221bb",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_3f865cd72d1fefd8_1"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "I would like to list the suppliers and distributors approved in 2022.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**\nThe query mentions two distinct entity types, *suppliers* and *distributors*, joined by “and”. The phrase “approved in 2022” follows the conjunction and can modify either only *distributors* (low attachment) or both *suppliers* and *distributors* (high attachment). This creates two plausible SQL scopes, exactly matching the described attachment ambiguity.\n\n**Category Alignment**\n- **Core Definition Alignment:** The sentence fits the definition of attachment ambiguity—a modifier after a conjunction of two nouns with ambiguous scope.\n- **Distinctive Features:** The modifier is a prepositional‑like condition (“approved in 2022”) that can attach to the nearest noun or to both nouns.\n- **Problem Type Match:** The ambiguity leads to different filtering scopes in the generated SQL, as illustrated by the two provided interpretations.\n- **Example Similarity:** Mirrors the example “suppliers and manufacturers who are certified organic.”\n\n**Verdict**: The question genuinely belongs to the *Structure Ambiguity (Attachment Ambiguity)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3698,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 461,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "c6e40bc0f1d044ad9561ac9e4980139b",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15d442544407198_0"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "I would like to list the suppliers and distributors approved in 2022.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**\nThe query mentions two distinct entity types, *suppliers* and *distributors*, joined by “and”. The phrase “approved in 2022” follows the conjunction and can modify either only *distributors* (low attachment) or both *suppliers* and *distributors* (high attachment). This creates two plausible SQL scopes, exactly matching the described attachment ambiguity.\n\n**Category Alignment**\n- **Core Definition Alignment:** The sentence fits the definition of attachment ambiguity—a modifier after a conjunction of two nouns with ambiguous scope.\n- **Distinctive Features:** The modifier is a prepositional‑like condition (“approved in 2022”) that can attach to the nearest noun or to both nouns.\n- **Problem Type Match:** The ambiguity leads to different filtering scopes in the generated SQL, as illustrated by the two provided interpretations.\n- **Example Similarity:** Mirrors the example “suppliers and manufacturers who are certified organic.”\n\n**Verdict**: The question genuinely belongs to the *Structure Ambiguity (Attachment Ambiguity)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3698,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 461,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "c6e40bc0f1d044ad9561ac9e4980139b",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15d442544407198_1"
+                },
+                {
+                    "question_index": 6,
+                    "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe query asks for “active employees whose salaries are considered high.” The adjective *high* is a gradable, quantitative term without an objectively defined cutoff in the schema. Determining what salary qualifies as “high” requires an arbitrary threshold (e.g., > 100 000 or > 80 000), which is exactly the kind of lexical vagueness described.\n\n**Category Alignment:**  \n- **Core Definition Alignment:** The core issue is the indeterminate boundary of the term *high*, matching the definition of lexical vagueness.  \n- **Distinctive Features:** It is a quantitative, evaluative term that needs a subjective threshold.  \n- **Problem Type Match:** The problem is about choosing a concrete numerical cut‑off for an inherently vague descriptor, not about schema selection or syntactic ambiguity.  \n- **Disambiguation Information:** The provided two interpretations each set a different numeric threshold, illustrating the need to resolve the vague term—consistent with lexical vagueness.  \n- **Example Similarity:** Directly parallels the example “Show employees with high salaries.”\n\n**Verdict:** The question clearly exemplifies lexical vagueness.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4189,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 428,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "62aceb1be4674ba0b25e8cbea19b4ec7",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_085e9be5187bc645_0"
+                },
+                {
+                    "question_index": 7,
+                    "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe query asks for “active employees whose salaries are considered high.” The adjective *high* is a gradable, quantitative term without an objectively defined cutoff in the schema. Determining what salary qualifies as “high” requires an arbitrary threshold (e.g., > 100 000 or > 80 000), which is exactly the kind of lexical vagueness described.\n\n**Category Alignment:**  \n- **Core Definition Alignment:** The core issue is the indeterminate boundary of the term *high*, matching the definition of lexical vagueness.  \n- **Distinctive Features:** It is a quantitative, evaluative term that needs a subjective threshold.  \n- **Problem Type Match:** The problem is about choosing a concrete numerical cut‑off for an inherently vague descriptor, not about schema selection or syntactic ambiguity.  \n- **Disambiguation Information:** The provided two interpretations each set a different numeric threshold, illustrating the need to resolve the vague term—consistent with lexical vagueness.  \n- **Example Similarity:** Directly parallels the example “Show employees with high salaries.”\n\n**Verdict:** The question clearly exemplifies lexical vagueness.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4189,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 428,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "62aceb1be4674ba0b25e8cbea19b4ec7",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_085e9be5187bc645_1"
+                },
+                {
+                    "question_index": 8,
+                    "question_text": "I would like to see a list of suppliers with high quality ratings.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for “suppliers with high quality ratings.” The adjective *high* is a gradable, evaluative term without an objectively defined threshold in the schema. Determining whether a rating is “high” requires choosing a cutoff (e.g., ≥ 4.0 vs. ≥ 4.5), which is precisely the kind of uncertainty described by lexical vagueness.\n\n**Category Alignment**  \n- **Core Definition**: The query contains a vague quantitative descriptor (“high”).  \n- **Distinctive Features**: No schema element is ambiguous; the only ambiguity is the boundary for “high.”  \n- **Problem Type**: The issue is selecting a threshold for a gradable metric, matching lexical vagueness.  \n- **Disambiguation**: The two provided interpretations each specify a concrete cutoff, reflecting the need to resolve the vague term.  \n- **Example Similarity**: Mirrors example “Show employees with high salaries.”\n\n**Verdict**: The question genuinely exhibits lexical vagueness.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3537,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 387,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "a0b445f9c9714b82af258169ec7266e7",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a936d0a63a075e87_0"
+                },
+                {
+                    "question_index": 9,
+                    "question_text": "I would like to see a list of suppliers with high quality ratings.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for “suppliers with high quality ratings.” The adjective *high* is a gradable, evaluative term without an objectively defined threshold in the schema. Determining whether a rating is “high” requires choosing a cutoff (e.g., ≥ 4.0 vs. ≥ 4.5), which is precisely the kind of uncertainty described by lexical vagueness.\n\n**Category Alignment**  \n- **Core Definition**: The query contains a vague quantitative descriptor (“high”).  \n- **Distinctive Features**: No schema element is ambiguous; the only ambiguity is the boundary for “high.”  \n- **Problem Type**: The issue is selecting a threshold for a gradable metric, matching lexical vagueness.  \n- **Disambiguation**: The two provided interpretations each specify a concrete cutoff, reflecting the need to resolve the vague term.  \n- **Example Similarity**: Mirrors example “Show employees with high salaries.”\n\n**Verdict**: The question genuinely exhibits lexical vagueness.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3537,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 387,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "a0b445f9c9714b82af258169ec7266e7",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a936d0a63a075e87_1"
+                },
+                {
+                    "question_index": 10,
+                    "question_text": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for a simple count of rows in the *employees* table that satisfy two clear predicates: `status = 'active'` and `salary > 120000`. All referenced columns (`status`, `salary`) exist in the schema, and no external context, clarification, or additional tables are required.\n\n**Category Alignment**  \nThe task aligns perfectly with the definition of *Answerable (Without Evidence)*: it maps directly to a single straightforward SQL query, uses only existing schema information, and the provided ground‑truth SQL confirms that the answer can be obtained without further evidence or disambiguation. It mirrors the example “How many students are enrolled?” in structure and simplicity.\n\n**Verdict**  \nThe question genuinely belongs to the *Answerable (Without Evidence)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3776,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 265,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "b523c9a67a304e7688fffb52343434dc",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_57235f39ae8fb1de_0"
+                },
+                {
+                    "question_index": 11,
+                    "question_text": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for a simple count of rows in the suppliers table that satisfy a clear numeric condition (`quality_rating > 4.0`). All required columns exist, and the condition is unambiguous.\n\n**Category Alignment**  \nThe question maps directly to a single, well‑defined SQL statement. No external knowledge, clarification, or additional evidence is needed. It matches the core definition and examples of “Answerable (Without Evidence).”\n\n**Verdict**  \nThe question genuinely belongs to the Answerable (Without Evidence) category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3164,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 208,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1354e26c824f4af3a0c94b7e37f93e7d",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_4edbe6902a86698a_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "gt_satisfaction",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to retrieve the employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4020,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 271,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "7cfb50fa3d814810b02954133503f685",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_3f865cd72d1fefd8_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "I would like to retrieve the employees and interns hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3978,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 559,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "7d524c09bf5e42219c83a04ea0266190",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_3f865cd72d1fefd8_1"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "I would like to list the suppliers and distributors approved in 2022.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3129,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 491,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "02ef556ec7e34b0f8f7ac7b047e8beba",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15d442544407198_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "I would like to list the suppliers and distributors approved in 2022.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3093,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 419,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "870f97dd1a0b4acd837efba438bf9bcb",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15d442544407198_1"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3681,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 152,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "c070e04c15c6449f967b7ca46fceb57f",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_085e9be5187bc645_0"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3756,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 143,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "9cb05a8f49f64a009b75a21622cac93a",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_085e9be5187bc645_1"
+                },
+                {
+                    "question_index": 6,
+                    "question_text": "I would like to see a list of suppliers with high quality ratings.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3085,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 139,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "8cbd1f4fbc76401dae9b61fc4a9a513b",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a936d0a63a075e87_0"
+                },
+                {
+                    "question_index": 7,
+                    "question_text": "I would like to see a list of suppliers with high quality ratings.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3085,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 174,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "41beb84ee45749b7ba2a7def9affd4b9",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a936d0a63a075e87_1"
+                },
+                {
+                    "question_index": 8,
+                    "question_text": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3509,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 117,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "d19c626c754047f0a539291cd1035e41",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_57235f39ae8fb1de_0"
+                },
+                {
+                    "question_index": 9,
+                    "question_text": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2897,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 104,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "db195c71254f41aaab5c89b006348112",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_4edbe6902a86698a_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

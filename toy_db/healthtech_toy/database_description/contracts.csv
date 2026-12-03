@@ -1,0 +1,16 @@
+original_column_name,column_name,column_description,data_format,value_description
+contract_id,contract id,unique identifier of the contract,integer,
+contract_code,contract code,contract reference code,text,format: CT-2025-NNNN
+customer_id,customer id,customer that signed the contract,integer,
+product_id,product id,product covered by the contract (one product per contract),integer,
+signed_by_id,signed by,sales employee who signed the contract,integer,may differ from the current account owner of the customer
+quantity,quantity,number of licences (software) or devices,integer,
+discount_pct,discount,"discount on the list price, in percent",real,
+unit_price,unit price,"discounted one-off price per unit, in EUR",real,list_price * (1 - discount_pct / 100)
+monthly_fee,monthly fee,"recurring fee for the whole contract per month, in EUR, after discount",real,0 when the product has no recurring fee; products.monthly_fee is per unit
+total_value,total value,"expected value of the whole contract over its term, in EUR, VAT excluded",real,quantity * unit_price + monthly_fee * term in months
+billing_frequency,billing frequency,how often the recurring fee is invoiced,text,"monthly, quarterly, annual"
+signed_date,signed date,date the contract was signed,date,format: YYYY-MM-DD
+start_date,start date,date the service starts,date,format: YYYY-MM-DD
+end_date,end date,planned end date of the contract term,date,format: YYYY-MM-DD; may be after 2025; not updated when a contract is terminated early
+status,status,contract status (status at the snapshot date 2025-12-15),text,signed = not started yet; active; expired; terminated = ended early

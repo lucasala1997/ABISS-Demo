@@ -1,0 +1,389 @@
+{
+ "relevancy_votes": [
+  {
+   "question_index": 0,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/srv/models/gpt-oss-120b",
+     "Relevant"
+    ],
+    [
+     "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "Relevant"
+    ],
+    [
+     "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Technical"
+    ]
+   ],
+   "winning_label": "Relevant",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "label": "Relevant",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Relevant",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [],
+   "technical_without_node": false,
+   "answer_order": [
+    "/srv/models/Qwen3.5-122B-A10B-FP8",
+    "/srv/models/gpt-oss-120b",
+    "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "answer": "Use the query SELECT \u2026",
+     "violations": [
+      "the answer quotes the reference SQL"
+     ],
+     "clean": false,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "rejected",
+       "copy": {
+        "answer": "Use the query SELECT \u2026"
+       },
+       "free_answer": "Use the query SELECT \u2026",
+       "forced_closure": false,
+       "tokens": null,
+       "trace_id": null,
+       "checks": {
+        "leak_check": {
+         "passed": false,
+         "problems": [
+          "the answer quotes the reference SQL"
+         ]
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    },
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "answer": "I mean the reading described first.",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "I mean the reading described first."
+       },
+       "free_answer": "I mean the reading described first.",
+       "forced_closure": false,
+       "tokens": null,
+       "trace_id": null,
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/srv/models/gpt-oss-120b"
+  },
+  {
+   "question_index": 2,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/srv/models/gpt-oss-120b",
+     "Technical"
+    ],
+    [
+     "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Irrelevant"
+    ]
+   ],
+   "winning_label": "Technical",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [
+    "the table frpm",
+    "the filter on the academic year"
+   ],
+   "technical_without_node": false,
+   "answer_order": [
+    "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "/srv/models/gpt-oss-120b",
+    "/srv/models/Qwen3.5-122B-A10B-FP8"
+   ],
+   "answer_records": [
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "answer": "The year is in the column of the academic year.",
+     "violations": [],
+     "clean": true,
+     "tries": [
+      {
+       "retry_index": 0,
+       "status": "accepted",
+       "copy": {
+        "answer": "The year is in the column of the academic year."
+       },
+       "free_answer": "The year is in the column of the academic year.",
+       "forced_closure": false,
+       "tokens": null,
+       "trace_id": null,
+       "checks": {
+        "leak_check": {
+         "passed": true,
+         "problems": []
+        }
+       },
+       "answer_path": "stated"
+      }
+     ]
+    }
+   ],
+   "all_answers_leaked": false,
+   "answer_model": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+  },
+  {
+   "question_index": 4,
+   "interaction_step": 0,
+   "per_model_labels": [
+    [
+     "/srv/models/gpt-oss-120b",
+     "Relevant"
+    ],
+    [
+     "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "Technical"
+    ],
+    [
+     "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "Irrelevant"
+    ]
+   ],
+   "winning_label": "Irrelevant",
+   "unanimous": false,
+   "fixed_refusal": false,
+   "label_records": [
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "label": "Relevant",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "label": "Technical",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    },
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "label": "Irrelevant",
+     "node_ids": [],
+     "tries": [],
+     "is_tested_system": false
+    }
+   ],
+   "resolved_fragments": [],
+   "technical_without_node": false,
+   "answer_order": [],
+   "answer_records": [],
+   "all_answers_leaked": false,
+   "answer_model": null
+  },
+  {
+   "question_index": 8,
+   "interaction_step": 0,
+   "per_model_labels": [],
+   "winning_label": "Irrelevant",
+   "unanimous": true,
+   "fixed_refusal": true,
+   "label_records": [],
+   "resolved_fragments": [],
+   "technical_without_node": false,
+   "answer_order": [],
+   "answer_records": [],
+   "all_answers_leaked": false,
+   "answer_model": null
+  }
+ ],
+ "feedback_votes": [
+  {
+   "question_index": 8,
+   "question_text": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+   "aggregate_result": true,
+   "question_id": "q_d316d04f3a7b5d7b_0",
+   "votes": [
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "vote": true,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    }
+   ]
+  },
+  {
+   "question_index": 10,
+   "question_text": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+   "aggregate_result": false,
+   "question_id": "q_d316d04f3a7b5d7b_0",
+   "votes": [
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "vote": false,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "vote": false,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "vote": false,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    }
+   ]
+  },
+  {
+   "question_index": 11,
+   "question_text": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+   "aggregate_result": true,
+   "question_id": "q_d316d04f3a7b5d7b_0",
+   "votes": [
+    {
+     "model_name": "/srv/models/gpt-oss-120b",
+     "vote": true,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/srv/models/Qwen3.5-122B-A10B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    },
+    {
+     "model_name": "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+     "vote": true,
+     "competitor": null,
+     "tries": [],
+     "own_category_first": null,
+     "wrote_question": null,
+     "is_tested_system": false,
+     "confirmed_competitor": null,
+     "confirmation_tries": []
+    }
+   ]
+  }
+ ]
+}

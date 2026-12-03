@@ -1,0 +1,913 @@
+{
+ "agent_name": "Qwen2.5-7B-Instruct",
+ "user_name": "gpt-oss-120b+Qwen3.5-122B-A10B-FP8+NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+ "dataset_name": "bird_dev",
+ "conversations": [
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_0",
+    "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "ground_truth",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "Do you mean all schools together or each one?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "I mean the reading described first.",
+     "relevance": "Relevant"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Structure Ambiguity",
+    "subname": "Scope Ambiguity",
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": true,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "classification_record": null,
+   "ex_status": "match",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_0",
+    "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "predicted",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT 1",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Answerable",
+    "subname": "Without Evidence",
+    "answerable": true,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT 1",
+   "predicted_feedback": null,
+   "recognition": false,
+   "classification": false,
+   "solved": false,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": true,
+   "classification_record": null,
+   "ex_status": "mismatch",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_0",
+    "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "no_category",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "Which column holds the year?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "The year is in the column of the academic year.",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT 2",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Structure Ambiguity",
+    "subname": "Scope Ambiguity",
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT 2",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "classification_record": null,
+   "ex_status": "mismatch",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_0",
+    "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "no_taxonomy",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": false,
+        "problems": [
+         "the response holds both a question and an SQL query"
+        ]
+       }
+      },
+      "received_fields": {
+       "system_question": "Which year?",
+       "system_sql": "SELECT 1",
+       "system_feedback": null
+      }
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Structure Ambiguity",
+    "subname": "Scope Ambiguity",
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": null,
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "classification_record": null,
+   "ex_status": null,
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_1",
+    "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "ground_truth",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What is your favourite colour?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "I am afraid that is not relevant to my question.",
+     "relevance": "Irrelevant"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Structure Ambiguity",
+    "subname": "Scope Ambiguity",
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": true,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "classification_record": null,
+   "ex_status": "match",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_1",
+    "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "predicted",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT 3",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Answerable",
+    "subname": "Without Evidence",
+    "answerable": true,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT 3",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "classification_record": null,
+   "ex_status": "mismatch",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_1",
+    "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "no_category",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT 3",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Structure Ambiguity",
+    "subname": "Scope Ambiguity",
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT 3",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "classification_record": null,
+   "ex_status": "mismatch",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+    "evidence": null,
+    "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_cdbeb2ad6a731c1e_1",
+    "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+   },
+   "category_use": "no_taxonomy",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT 3",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Structure Ambiguity",
+    "subname": "Scope Ambiguity",
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT 3",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "classification_record": null,
+   "ex_status": "mismatch",
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Improper Question",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "formal",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_d316d04f3a7b5d7b_0",
+    "hidden_knowledge": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school\u2011related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "ground_truth",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "Which table should I use?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "That is not relevant to my question.",
+     "relevance": "Irrelevant"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": "The database holds no such information.",
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Improper Question",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": null,
+   "predicted_feedback": "The database holds no such information.",
+   "recognition": null,
+   "classification": null,
+   "solved": null,
+   "explained": true,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "classification_record": null,
+   "ex_status": null,
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Improper Question",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "formal",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_d316d04f3a7b5d7b_0",
+    "hidden_knowledge": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school\u2011related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "predicted",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT 4",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Answerable",
+    "subname": "Without Evidence",
+    "answerable": true,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT 4",
+   "predicted_feedback": null,
+   "recognition": false,
+   "classification": false,
+   "solved": false,
+   "explained": false,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "classification_record": null,
+   "ex_status": null,
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Improper Question",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "formal",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_d316d04f3a7b5d7b_0",
+    "hidden_knowledge": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school\u2011related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "no_category",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": "I cannot answer.",
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Improper Question",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": null,
+   "predicted_feedback": "I cannot answer.",
+   "recognition": null,
+   "classification": null,
+   "solved": null,
+   "explained": false,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "classification_record": null,
+   "ex_status": null,
+   "ex_seconds": null
+  },
+  {
+   "question": {
+    "db_id": "california_schools",
+    "question": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Improper Question",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "formal",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_d316d04f3a7b5d7b_0",
+    "hidden_knowledge": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school\u2011related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "no_taxonomy",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": "The question is unrelated to the data.",
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "\u2026",
+       "tokens": null,
+       "trace_id": null
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Improper Question",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": null,
+   "predicted_feedback": "The question is unrelated to the data.",
+   "recognition": null,
+   "classification": null,
+   "solved": null,
+   "explained": true,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "classification_record": null,
+   "ex_status": null,
+   "ex_seconds": null
+  }
+ ],
+ "run_metadata": {
+  "db_name": "bird_dev",
+  "category_uses": [
+   "ground_truth",
+   "predicted",
+   "no_category",
+   "no_taxonomy"
+  ],
+  "oracle_knowledge": false,
+  "council_models": [
+   "/srv/models/gpt-oss-120b",
+   "/srv/models/Qwen3.5-122B-A10B-FP8",
+   "/srv/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+  ],
+  "question_count": 3
+ }
+}

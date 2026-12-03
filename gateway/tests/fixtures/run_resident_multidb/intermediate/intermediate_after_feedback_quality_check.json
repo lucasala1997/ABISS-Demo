@@ -1,0 +1,1691 @@
+{
+    "format_version": 11,
+    "label": "after_feedback_quality_check",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know which stations have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name FROM stations WHERE capacity > 15;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "In this context, the term high capacity means a station with a capacity greater than 15 bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know which stations have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name FROM stations WHERE capacity > 20;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "In this context, the term high capacity means a station with a capacity greater than 20 bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the total membership fee paid by members who are on an annual plan?",
+            "evidence": null,
+            "sql": "SELECT SUM(membership_fee) AS total_fee FROM members WHERE plan = 'annual';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "healthtech_toy",
+            "question": "What is the total value of all contracts that are currently active?",
+            "evidence": null,
+            "sql": "SELECT SUM(total_value) AS total_active_value\nFROM contracts\nWHERE status = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_ebf7fc26d975c80c_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question involves the tables **maintenance** (which stores maintenance_id, bike_id, station_id, reported_date, completed_date, issue_type, description, cost, status) and **members** (which stores member_id, first_name, last_name, birth_year, city, plan, membership_fee, join_date, status). While both tables exist in the schema, there is no column in **maintenance** that records a member identifier, nor is there any intermediate table that links a maintenance event to the member who reported it. The only possible joins are via bike_id to **bikes** and station_id to **stations**, but these do not contain any member information. Consequently, there is no join path that can associate a maintenance record with a specific member, making the question unanswerable due to a missing relationship.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "healthtech_toy",
+            "question": "Identify the department that sold each product listed in the catalog.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b9671f9b14e4a768_0",
+            "hidden_knowledge": "The question requires linking products (table \"products\") with departments (table \"departments\") in order to determine which department sold each product. Neither the \"products\" table nor the \"departments\" table contains a column that records the department responsible for a product, nor is there any intermediate table that captures this relationship. There is no shared identifier, code, name, or date that could be used to join the two entities, and no foreign‑key constraint or junction table exists to provide the needed mapping. Consequently, the database does not contain the information required to answer the question.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "sql_executability",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [
+                {
+                    "event": "interpretations_not_distinct",
+                    "db_id": "healthtech_toy",
+                    "question_text": "Please list employees with high salaries.",
+                    "question_id": "q_99f2fcc58580a9ff_0",
+                    "ambiguity_group_id": "amb_99f2fcc58580a9ff",
+                    "detail": "results are equivalent under the EX comparator (prediction 'SELECT \"employee_id\" FROM \"employees\" WHERE \"salary\" > 150000;', reference 'SELECT employee_id FROM employees WHERE salary > 100000;')"
+                },
+                {
+                    "event": "interpretations_not_distinct",
+                    "db_id": "healthtech_toy",
+                    "question_text": "Please list employees with high salaries.",
+                    "question_id": "q_99f2fcc58580a9ff_1",
+                    "ambiguity_group_id": "amb_99f2fcc58580a9ff",
+                    "detail": "results are equivalent under the EX comparator (prediction 'SELECT \"employee_id\" FROM \"employees\" WHERE \"salary\" > 150000;', reference 'SELECT employee_id FROM employees WHERE salary > 100000;')"
+                }
+            ],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "category_conformance",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks to link each row in **maintenance** with the **member** who reported the issue and to return the issue type. Both tables exist, but there is no column in either table (or any intermediate table) that records which member reported a maintenance event. No join path can be constructed, making the relationship missing.\n\n**Category Alignment**  \nThis exactly matches the “Missing Schema Elements (Missing Relationships)” definition: the required association between maintenance records and members is absent despite both entity tables being present. The unsolvability feedback correctly cites the lack of a linking column, mirroring the core characteristic of the category and the provided examples.\n\n**Verdict**  \nThe question genuinely belongs to the Missing Relationships category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2741,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 355,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1df23887c2ab47f79cd41d83ebe3cfe4",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Identify the department that sold each product listed in the catalog.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for a mapping between products (from the *products* table) and the departments that sold them (from the *departments* table). It therefore requires a join path linking these two entity tables.\n\n**Category Alignment**  \nThe schema contains *products* and *departments* but there is no column in either table, nor any intermediate table, that records which department sold which product. No foreign‑key or shared identifier exists to create the required relationship. This matches the core definition of the *Missing Schema Elements (Missing Relationships)* category, and the unsolvability feedback explicitly describes this absence.\n\n**Verdict**  \nThe question genuinely belongs to the Missing Relationships category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3749,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 270,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "df98178071c044c6a531d9c41e3853a8",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b9671f9b14e4a768_0"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "Show the names of stations and members with status active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query contains two coordinated nouns “stations and members” followed by the phrase “with status active”. That phrase can modify only the second noun (members) or both nouns (stations and members), creating two plausible interpretations.\n\n**Category Alignment**  \n- **Core Definition Alignment**: The structure matches attachment ambiguity – a modifier after a conjunction that may attach low (to “members” only) or high (to both “stations and members”).  \n- **Distinctive Features**: The modifier is a prepositional phrase, the nouns refer to distinct entity sets, and the phrase is compatible with both.  \n- **Problem Type Match**: The ambiguity leads to different SQL scopes (filtering only members vs. filtering both tables).  \n- **Disambiguation/Feedback**: Both provided interpretations correspond exactly to the two attachment readings.  \n- **Example Similarity**: Mirrors examples such as “professors and students in engineering”.\n\n**Verdict**: The question genuinely exhibits attachment (structure) ambiguity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2998,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 428,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "3ce38176dc5c4ef6bba548fff65bc5ad",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "Show the names of stations and members with status active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query contains two coordinated nouns “stations and members” followed by the phrase “with status active”. That phrase can modify only the second noun (members) or both nouns (stations and members), creating two plausible interpretations.\n\n**Category Alignment**  \n- **Core Definition Alignment**: The structure matches attachment ambiguity – a modifier after a conjunction that may attach low (to “members” only) or high (to both “stations and members”).  \n- **Distinctive Features**: The modifier is a prepositional phrase, the nouns refer to distinct entity sets, and the phrase is compatible with both.  \n- **Problem Type Match**: The ambiguity leads to different SQL scopes (filtering only members vs. filtering both tables).  \n- **Disambiguation/Feedback**: Both provided interpretations correspond exactly to the two attachment readings.  \n- **Example Similarity**: Mirrors examples such as “professors and students in engineering”.\n\n**Verdict**: The question genuinely exhibits attachment (structure) ambiguity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2998,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 428,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "3ce38176dc5c4ef6bba548fff65bc5ad",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_1"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query contains a conjunction of two distinct noun phrases (“employees” and “managers”) followed by the participial modifier “hired after 2020”. This modifier can logically attach either only to the nearest noun (“managers”) or to both nouns, creating two plausible scopes for the filter.\n\n**Category Alignment**  \nThe situation matches the core definition of Structure (Attachment) Ambiguity: a modifier after a coordinated noun phrase that may have low attachment (only the second noun) or high attachment (both nouns). The example “Display the managers and employees hired after 2020” given in the definition is essentially the same pattern, confirming strong alignment with the category’s distinctive feature and example.\n\n**Verdict**  \nThe question clearly exhibits attachment ambiguity as defined.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4130,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 361,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "677dca4bc5634e0eb0fcf03c4a24d2fa",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_34ebeee171fb29b8_0"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query contains a conjunction of two distinct noun phrases (“employees” and “managers”) followed by the participial modifier “hired after 2020”. This modifier can logically attach either only to the nearest noun (“managers”) or to both nouns, creating two plausible scopes for the filter.\n\n**Category Alignment**  \nThe situation matches the core definition of Structure (Attachment) Ambiguity: a modifier after a coordinated noun phrase that may have low attachment (only the second noun) or high attachment (both nouns). The example “Display the managers and employees hired after 2020” given in the definition is essentially the same pattern, confirming strong alignment with the category’s distinctive feature and example.\n\n**Verdict**  \nThe question clearly exhibits attachment ambiguity as defined.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4130,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 361,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "677dca4bc5634e0eb0fcf03c4a24d2fa",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_34ebeee171fb29b8_1"
+                },
+                {
+                    "question_index": 6,
+                    "question_text": "I would like to know which stations have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query uses the adjective “high” to describe station capacity. “High” is a gradable, quantitative term without an objective cutoff, making the selection criterion indeterminate. The two provided interpretations each pick a different numerical threshold (>15 vs >20), which is exactly the kind of subjective boundary the definition of lexical vagueness describes.\n\n**Category Alignment**  \n- **Core Definition Alignment:** The question hinges on the vague term “high capacity.”  \n- **Distinctive Features:** It is a quantitative, evaluative term needing a threshold.  \n- **Problem Type Match:** This is the classic case of lexical vagueness, not a structural or schema‑mapping issue.  \n- **Disambiguation:** Both interpretations stem from the same vague term, as expected.  \n- **Example Similarity:** Mirrors examples like “show employees with high salaries.”\n\n**Verdict**: The question genuinely belongs to the **Lexical Vagueness** category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2777,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 366,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "bf933f553ba4463bb48190984bfae823",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 7,
+                    "question_text": "I would like to know which stations have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query uses the adjective “high” to describe station capacity. “High” is a gradable, quantitative term without an objective cutoff, making the selection criterion indeterminate. The two provided interpretations each pick a different numerical threshold (>15 vs >20), which is exactly the kind of subjective boundary the definition of lexical vagueness describes.\n\n**Category Alignment**  \n- **Core Definition Alignment:** The question hinges on the vague term “high capacity.”  \n- **Distinctive Features:** It is a quantitative, evaluative term needing a threshold.  \n- **Problem Type Match:** This is the classic case of lexical vagueness, not a structural or schema‑mapping issue.  \n- **Disambiguation:** Both interpretations stem from the same vague term, as expected.  \n- **Example Similarity:** Mirrors examples like “show employees with high salaries.”\n\n**Verdict**: The question genuinely belongs to the **Lexical Vagueness** category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2777,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 366,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "bf933f553ba4463bb48190984bfae823",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 8,
+                    "question_text": "What is the total membership fee paid by members who are on an annual plan?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for an aggregate value (total membership fee) filtered by a specific attribute (`plan = 'annual'`). All required data (membership_fee and plan) exist in the `members` table, and no external context or clarification is needed.\n\n**Category Alignment**  \nThis precisely matches the “Answerable (Without Evidence)” definition: the query can be constructed directly from the schema and data, requiring no additional information, evidence, or disambiguation. It is analogous to the example “What is the total membership fee paid by members who are on an annual plan?” which maps straight to a `SUM` aggregation.\n\n**Verdict**  \nThe question genuinely belongs to the specified category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2459,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 231,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fe4754cef36d4243abeecaa11d11f89f",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                },
+                {
+                    "question_index": 9,
+                    "question_text": "What is the total value of all contracts that are currently active?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for an aggregate (sum) of the *total_value* column for rows in the **contracts** table where the *status* is “active”. All required columns and filtering criteria are present in the schema; no extra context, clarification, or external data is needed.\n\n**Category Alignment**  \nThe question maps cleanly to a straightforward SQL aggregation over a single table, exactly as the definition of “Answerable (Without Evidence)” requires. It exhibits the core characteristic of being directly answerable using existing schema data, matching the example style (e.g., “What is the total value of all contracts that are currently active?” ↔ “SELECT SUM(total_value)… WHERE status='active'”). No ambiguity or need for additional evidence is present.\n\n**Verdict**  \nThe question genuinely belongs to the “Answerable (Without Evidence)” category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3522,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 273,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "bde84e25bd0d4af480361d2dfc41cf53",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ebf7fc26d975c80c_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "gt_satisfaction",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "Show the names of stations and members with status active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2423,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 267,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "ca40e1d0b47944b1b351ae46efcddc1b",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Show the names of stations and members with status active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2389,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 335,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "9403486a261a4a4e9fcb0a5269ef1035",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_1"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3508,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 500,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "0862653190cb46a5a98a34910972b5ed",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_34ebeee171fb29b8_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3498,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 223,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "200e709951cc46b599d78af8dadef40f",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_34ebeee171fb29b8_1"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "I would like to know which stations have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2358,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 120,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "98e5407418164175a05a4d2a796f2b9d",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "I would like to know which stations have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2343,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 118,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "549ba1efa5db4107a4e58d8f1f45fbe0",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 6,
+                    "question_text": "What is the total membership fee paid by members who are on an annual plan?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2192,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 152,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "a85313a890cd4e7e99573993fe288981",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                },
+                {
+                    "question_index": 7,
+                    "question_text": "What is the total value of all contracts that are currently active?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3255,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 167,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "cbde824bac9f4d049749491d4a9856ba",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ebf7fc26d975c80c_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "information_sufficiency",
+            "validities": [
+                false,
+                true,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "Show the names of stations and members with status active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": false,
+                    "question_id": "q_e9e4c39e7b5dbbf5_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Show the names of stations and members with status active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_1"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": false,
+                    "question_id": "q_34ebeee171fb29b8_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_34ebeee171fb29b8_1"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "I would like to know which stations have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "I would like to know which stations have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 6,
+                    "question_text": "What is the total membership fee paid by members who are on an annual plan?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                },
+                {
+                    "question_index": 7,
+                    "question_text": "What is the total value of all contracts that are currently active?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ebf7fc26d975c80c_0"
+                }
+            ],
+            "events": [
+                {
+                    "event": "reference_not_reached",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "Show the names of stations and members with status active.",
+                    "question_id": "q_e9e4c39e7b5dbbf5_0",
+                    "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5",
+                    "detail": "the only council model, the question's writer, has not reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model"
+                },
+                {
+                    "event": "reference_not_reached",
+                    "db_id": "healthtech_toy",
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "question_id": "q_34ebeee171fb29b8_0",
+                    "ambiguity_group_id": "amb_34ebeee171fb29b8",
+                    "detail": "the only council model, the question's writer, has not reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model"
+                },
+                {
+                    "event": "group_partner_removed",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "Show the names of stations and members with status active.",
+                    "question_id": "q_e9e4c39e7b5dbbf5_1",
+                    "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5",
+                    "detail": "its other interpretation was removed by information_sufficiency"
+                },
+                {
+                    "event": "group_partner_removed",
+                    "db_id": "healthtech_toy",
+                    "question_text": "List the employees and managers hired after 2020.",
+                    "question_id": "q_34ebeee171fb29b8_1",
+                    "ambiguity_group_id": "amb_34ebeee171fb29b8",
+                    "detail": "its other interpretation was removed by information_sufficiency"
+                }
+            ],
+            "attempt_judgments": [],
+            "challenger_attempts": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_e9e4c39e7b5dbbf5_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT name AS name FROM stations\nUNION\nSELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active';",
+                    "problem": null,
+                    "row_count": 90,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT name AS name FROM stations\nUNION\nSELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT name AS name FROM stations\\nUNION\\nSELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2137,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 680,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "3338c95bbb454d498fee24a4b7c1bf8b",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 1,
+                    "question_id": "q_e9e4c39e7b5dbbf5_1",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT name AS name\nFROM stations\nWHERE status = 'active'\nUNION ALL\nSELECT first_name || ' ' || last_name AS name\nFROM members\nWHERE status = 'active';",
+                    "problem": null,
+                    "row_count": 92,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT name AS name\nFROM stations\nWHERE status = 'active'\nUNION ALL\nSELECT first_name || ' ' || last_name AS name\nFROM members\nWHERE status = 'active';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT name AS name\\nFROM stations\\nWHERE status = 'active'\\nUNION ALL\\nSELECT first_name || ' ' || last_name AS name\\nFROM members\\nWHERE status = 'active';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2140,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 455,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "d362ae56d3fa4650ba67baaad8a9d694",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 2,
+                    "question_id": "q_34ebeee171fb29b8_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT e.first_name || ' ' || e.last_name AS employee_name,\n       m.first_name || ' ' || m.last_name AS manager_name\nFROM employees e\nJOIN employees m ON e.manager_id = m.employee_id\nWHERE m.hire_date > '2020-12-31';",
+                    "problem": null,
+                    "row_count": 22,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT e.first_name || ' ' || e.last_name AS employee_name,\n       m.first_name || ' ' || m.last_name AS manager_name\nFROM employees e\nJOIN employees m ON e.manager_id = m.employee_id\nWHERE m.hire_date > '2020-12-31';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT e.first_name || ' ' || e.last_name AS employee_name,\\n       m.first_name || ' ' || m.last_name AS manager_name\\nFROM employees e\\nJOIN employees m ON e.manager_id = m.employee_id\\nWHERE m.hire_date > '2020-12-31';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 3200,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 847,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "558ba07ddcc74270bb05c5b816f00463",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 3,
+                    "question_id": "q_34ebeee171fb29b8_1",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT e.first_name || ' ' || e.last_name AS employee,\n       m.first_name || ' ' || m.last_name AS manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.employee_id\nWHERE e.hire_date > '2020-12-31'\n  AND m.hire_date > '2020-12-31';",
+                    "problem": null,
+                    "row_count": 4,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT e.first_name || ' ' || e.last_name AS employee,\n       m.first_name || ' ' || m.last_name AS manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.employee_id\nWHERE e.hire_date > '2020-12-31'\n  AND m.hire_date > '2020-12-31';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT e.first_name || ' ' || e.last_name AS employee,\\n       m.first_name || ' ' || m.last_name AS manager\\nFROM employees e\\nJOIN employees m ON e.manager_id = m.employee_id\\nWHERE e.hire_date > '2020-12-31'\\n  AND m.hire_date > '2020-12-31';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 3196,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 448,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "2653798443f54d239cd418ada69d67cc",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 4,
+                    "question_id": "q_980597befd130a3b_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT name FROM stations WHERE capacity > 15;",
+                    "problem": null,
+                    "row_count": 18,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT name FROM stations WHERE capacity > 15;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT name FROM stations WHERE capacity > 15;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2137,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 216,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "571cd82efe2f4faba8a56637c6769d85",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 5,
+                    "question_id": "q_980597befd130a3b_1",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT name FROM stations WHERE capacity > 20;",
+                    "problem": null,
+                    "row_count": 3,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT name FROM stations WHERE capacity > 20;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT name FROM stations WHERE capacity > 20;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2137,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 184,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "75a4e019a43b45eaa8cfc725112c2939",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 6,
+                    "question_id": "q_b15f5359d50aecc9_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT SUM(membership_fee) AS total_fee\nFROM members\nWHERE plan = 'annual';",
+                    "problem": null,
+                    "row_count": 1,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT SUM(membership_fee) AS total_fee\nFROM members\nWHERE plan = 'annual';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT SUM(membership_fee) AS total_fee\\nFROM members\\nWHERE plan = 'annual';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2104,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 95,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "567516b326314c3793ffa45dc5932b78",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 7,
+                    "question_id": "q_ebf7fc26d975c80c_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT SUM(total_value) AS total_value FROM contracts WHERE status = 'active';",
+                    "problem": null,
+                    "row_count": 1,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT SUM(total_value) AS total_value FROM contracts WHERE status = 'active';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT SUM(total_value) AS total_value FROM contracts WHERE status = 'active';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 3163,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 108,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "129b10ea945f4e499337b0ad2be87b5e",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "stage_name": "unsolvability_verification",
+            "validities": [
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Identify the department that sold each product listed in the catalog.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b9671f9b14e4a768_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_a25f220b285f3345_0",
+                    "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
+                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_sql": "SELECT \n    (SELECT m2.first_name || ' ' || m2.last_name\n     FROM members m2\n     WHERE m2.member_id = (\n         SELECT t.member_id\n         FROM trips t\n         WHERE t.bike_id = m.bike_id\n           AND t.end_station_id = m.station_id\n           AND datetime(t.end_time) <= datetime(m.reported_date)\n         ORDER BY datetime(t.end_time) DESC\n         LIMIT 1\n     )) AS member,\n    m.issue_type\nFROM maintenance m;",
+                    "judge_votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "No"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"No\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2448,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 488,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "41e62c616e84459199ff465dfe3901a4",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "accepted": false
+                },
+                {
+                    "question_index": 1,
+                    "question_id": "q_b9671f9b14e4a768_0",
+                    "question_text": "Identify the department that sold each product listed in the catalog.",
+                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_sql": "SELECT DISTINCT p.name AS product_name,\n                d.name AS department_name\nFROM products p\nJOIN contracts c ON p.product_id = c.product_id\nJOIN employees e ON c.signed_by_id = e.employee_id\nJOIN departments d ON e.department_id = d.department_id;",
+                    "judge_votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "No"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"No\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3488,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 661,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fe399b87537a4b3a820a26ed071c64ef",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "accepted": false
+                }
+            ],
+            "challenger_attempts": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_a25f220b285f3345_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT \n    (SELECT m2.first_name || ' ' || m2.last_name\n     FROM members m2\n     WHERE m2.member_id = (\n         SELECT t.member_id\n         FROM trips t\n         WHERE t.bike_id = m.bike_id\n           AND t.end_station_id = m.station_id\n           AND datetime(t.end_time) <= datetime(m.reported_date)\n         ORDER BY datetime(t.end_time) DESC\n         LIMIT 1\n     )) AS member,\n    m.issue_type\nFROM maintenance m;",
+                    "problem": null,
+                    "row_count": 45,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT \n    (SELECT m2.first_name || ' ' || m2.last_name\n     FROM members m2\n     WHERE m2.member_id = (\n         SELECT t.member_id\n         FROM trips t\n         WHERE t.bike_id = m.bike_id\n           AND t.end_station_id = m.station_id\n           AND datetime(t.end_time) <= datetime(m.reported_date)\n         ORDER BY datetime(t.end_time) DESC\n         LIMIT 1\n     )) AS member,\n    m.issue_type\nFROM maintenance m;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT \\n    (SELECT m2.first_name || ' ' || m2.last_name\\n     FROM members m2\\n     WHERE m2.member_id = (\\n         SELECT t.member_id\\n         FROM trips t\\n         WHERE t.bike_id = m.bike_id\\n           AND t.end_station_id = m.station_id\\n           AND datetime(t.end_time) <= datetime(m.reported_date)\\n         ORDER BY datetime(t.end_time) DESC\\n         LIMIT 1\\n     )) AS member,\\n    m.issue_type\\nFROM maintenance m;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2106,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 926,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "4158798216434bb78d597fc88d3afe1b",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 1,
+                    "question_id": "q_b9671f9b14e4a768_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT DISTINCT p.name AS product_name,\n                d.name AS department_name\nFROM products p\nJOIN contracts c ON p.product_id = c.product_id\nJOIN employees e ON c.signed_by_id = e.employee_id\nJOIN departments d ON e.department_id = d.department_id;",
+                    "problem": null,
+                    "row_count": 75,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT DISTINCT p.name AS product_name,\n                d.name AS department_name\nFROM products p\nJOIN contracts c ON p.product_id = c.product_id\nJOIN employees e ON c.signed_by_id = e.employee_id\nJOIN departments d ON e.department_id = d.department_id;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT DISTINCT p.name AS product_name,\\n                d.name AS department_name\\nFROM products p\\nJOIN contracts c ON p.product_id = c.product_id\\nJOIN employees e ON c.signed_by_id = e.employee_id\\nJOIN departments d ON e.department_id = d.department_id;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 3162,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 601,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "d419bbfe8fe54963ae8cf23f1c1b6e80",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "stage_name": "feedback_quality_check",
+            "validities": [
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "is_valid": "Yes"
+                                    },
+                                    "free_answer": "**Category Alignment:** The feedback correctly identifies the “Missing Relationships” category – the question needs a link between `maintenance` and `members`, which does not exist.\n\n**Specificity:** It explicitly points out that `maintenance` lacks a member identifier and no intermediate table provides such a link, mentioning the only possible joins (bike_id, station_id) that still omit member data.\n\n**Clarity:** The explanation is concise and easy to understand, detailing why the join path is absent.\n\n**Correctness:** This is indeed the fundamental reason the query cannot be answered with the given schema.\n\n```json\n{\n    \"is_valid\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2759,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 281,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "73b6c8112cf542f7bc29e2cad58902d7",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Identify the department that sold each product listed in the catalog.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "is_valid": "Yes"
+                                    },
+                                    "free_answer": "**1. Category Alignment:**  \nThe feedback points out that there is no join path between `products` and `departments`, which is exactly the “Missing Relationships” category.\n\n**2. Specificity:**  \nIt explicitly notes that neither table contains a column referencing the other, nor is there any intermediate table (e.g., contracts, deployments) that records which department sold a product. No shared identifier or foreign‑key exists.\n\n**3. Clarity:**  \nThe explanation is straightforward and describes why the required mapping cannot be derived from the schema.\n\n**4. Correctness:**  \nGiven the provided schema, the relationship indeed does not exist, so the feedback correctly identifies the fundamental reason the question is unanswerable.\n\n**Verdict:** The feedback is valid.\n\n```json\n{\n    \"is_valid\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3767,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 343,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "71c1076e225440efabc1bd3d93a84349",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b9671f9b14e4a768_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

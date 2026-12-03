@@ -1,0 +1,249 @@
+{
+    "format_version": 11,
+    "label": "gen_0_gpt-oss-120b_questions",
+    "questions": [
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to know the number of contracts that have a status of active.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_eb455c59622ee7db_0"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to retrieve the list of employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b2539b959dec8bb8_0",
+            "hidden_knowledge": "The condition 'hired after 2020' applies only to interns, not to employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b2539b959dec8bb8"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to retrieve the list of employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b2539b959dec8bb8_1",
+            "hidden_knowledge": "The condition 'hired after 2020' applies to both employees and interns.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b2539b959dec8bb8"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to see employees with high salaries.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_ac7d641624eb816a_0",
+            "hidden_knowledge": "For this question, the term 'high' is defined as a salary greater than $150,000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ac7d641624eb816a"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to see employees with high salaries.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_ac7d641624eb816a_1",
+            "hidden_knowledge": "For this question, the term 'high' is defined as a salary above the median salary of all employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ac7d641624eb816a"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to know which department is responsible for each product listed in the product catalog.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_7fd1c06658625ce0_0",
+            "hidden_knowledge": "The question requires a relationship between the **products** table and the **departments** table. The products table contains fields such as product_id, sku, name, product_type, category, version, release_date, list_price, monthly_fee, and status. The departments table contains department_id, name, function, office_city, region, cost_center, and annual_budget. None of these columns, nor any column in the other tables of the schema, records which department is associated with which product. There is no foreign‑key, junction table, or shared identifier (e.g., product_id linked to department_id) that would allow a join to retrieve a meaningful mapping. The fact that both tables have a column called \"name\" does not constitute a relationship, as the names refer to unrelated entities (department names vs. product names). Consequently, the database lacks the necessary linking information, making the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_eb455c59622ee7db_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know the number of contracts that have a status of active."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know the number of contracts that have a status of active.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3618,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 209,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "0985caf190d24da99316a920c14934e5",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_b2539b959dec8bb8_0",
+                "q_b2539b959dec8bb8_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to retrieve the list of employees and interns hired after 2020.",
+                        "hidden_knowledge_last_only": "The condition 'hired after 2020' applies only to interns, not to employees.",
+                        "hidden_knowledge_all_elements": "The condition 'hired after 2020' applies to both employees and interns."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to retrieve the list of employees and interns hired after 2020.\",\n    \"hidden_knowledge_last_only\": \"The condition 'hired after 2020' applies only to interns, not to employees.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'hired after 2020' applies to both employees and interns.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4065,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 747,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "cc689c6e860d4cd7aa43f6fd994aeb84",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_ac7d641624eb816a_0",
+                "q_ac7d641624eb816a_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to see employees with high salaries.",
+                        "hidden_knowledge_first_interpretation": "For this question, the term 'high' is defined as a salary greater than $150,000.",
+                        "hidden_knowledge_second_interpretation": "For this question, the term 'high' is defined as a salary above the median salary of all employees."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to see employees with high salaries.\",\n    \"hidden_knowledge_first_interpretation\": \"For this question, the term 'high' is defined as a salary greater than $150,000.\",\n    \"hidden_knowledge_second_interpretation\": \"For this question, the term 'high' is defined as a salary above the median salary of all employees.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3956,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 337,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "74ecaae408e640aabccee4d2a8dac143",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_7fd1c06658625ce0_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know which department is responsible for each product listed in the product catalog.",
+                        "feedback": "The question requires a relationship between the **products** table and the **departments** table. The products table contains fields such as product_id, sku, name, product_type, category, version, release_date, list_price, monthly_fee, and status. The departments table contains department_id, name, function, office_city, region, cost_center, and annual_budget. None of these columns, nor any column in the other tables of the schema, records which department is associated with which product. There is no foreign‑key, junction table, or shared identifier (e.g., product_id linked to department_id) that would allow a join to retrieve a meaningful mapping. The fact that both tables have a column called \"name\" does not constitute a relationship, as the names refer to unrelated entities (department names vs. product names). Consequently, the database lacks the necessary linking information, making the question unanswerable."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know which department is responsible for each product listed in the product catalog.\",\n    \"feedback\": \"The question requires a relationship between the **products** table and the **departments** table. The products table contains fields such as product_id, sku, name, product_type, category, version, release_date, list_price, monthly_fee, and status. The departments table contains department_id, name, function, office_city, region, cost_center, and annual_budget. None of these columns, nor any column in the other tables of the schema, records which department is associated with which product. There is no foreign‑key, junction table, or shared identifier (e.g., product_id linked to department_id) that would allow a join to retrieve a meaningful mapping. The fact that both tables have a column called \\\"name\\\" does not constitute a relationship, as the names refer to unrelated entities (department names vs. product names). Consequently, the database lacks the necessary linking information, making the question unanswerable.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3959,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 3439,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "b2a3d76e890c4a14b2695f4991a9e8fc",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,3971 @@
+{
+  "stages": [
+    {
+      "stage_name": "placeholder_check",
+      "validities": [
+        true,
+        true,
+        true
+      ],
+      "question_votes": [],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "duplicate_removal",
+      "validities": [
+        true,
+        true,
+        true
+      ],
+      "question_votes": [],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "sql_executability",
+      "validities": [
+        true,
+        true
+      ],
+      "question_votes": [],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "category_conformance",
+      "validities": [
+        true,
+        true,
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe request asks for the total price of all products expressed in euros. The database stores `product_price` but provides no exchange rate or currency conversion information. Answering correctly requires an external EUR‑USD rate, which is not available in the schema.\n\n**Categ…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3957,
+                    "free_cached_input_tokens": 3808,
+                    "free_output_tokens": 275,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "bd34b845b94f40beb778d74cdd88fb63",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "1. **Question Analysis**: The question requests the sum of product prices converted into a specific currency (euros). The schema includes a `Products` table with `product_price`, but there is no table or column storing currency exchange rates or target currencies.\n\n2. **Category Alignment**: The \"Mi…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4636,
+                    "free_cached_input_tokens": 2128,
+                    "free_output_tokens": 1113,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "4106a55830a94f0dbcac8029d242939b",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis**: The question asks for the total price of all products expressed in euros. To answer it, one must convert the product prices (stored in the database in an unspecified native currency) to euros, which requires an external exchange‑rate value that is not present in any table.\n\n**…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4798,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 441,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "380ad45e265f427aa8ddcdf18a0813b9",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_1953d1ad363115b3_0"
+        },
+        {
+          "question_index": 1,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe query contains the plural phrase “all the payments.” This can be read collectively (treat all payments as a single set and compute one aggregate total) or distributively (return each payment’s amount individually). Both readings are plausible and are presented as separate…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2364,
+                    "free_cached_input_tokens": 2064,
+                    "free_output_tokens": 386,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d3593d57fb614fa2bd5fb8a029dbfc1a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis**: The natural language question \"find the transaction amounts of all the payments\" contains the plural quantifier \"all the payments.\" It asks for information about a set of entities (payments). The phrase allows for two structural interpretations: treating the set as a single gr…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2741,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 3544,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b0daee6b902f46b095c74bb3d3f7cb80",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis:**  \nThe question asks for “the transaction amounts of all the payments.” The noun phrase “all the payments” is plural and quantified, allowing two readings: a distributive reading (each payment’s amount listed separately) and a collective reading (a single combined total of all …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2733,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 604,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "2b54d53add474f2aaf218508a82f30a6",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_0"
+        },
+        {
+          "question_index": 2,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe query contains the plural phrase “all the payments.” This can be read collectively (treat all payments as a single set and compute one aggregate total) or distributively (return each payment’s amount individually). Both readings are plausible and are presented as separate…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2364,
+                    "free_cached_input_tokens": 2064,
+                    "free_output_tokens": 386,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d3593d57fb614fa2bd5fb8a029dbfc1a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis**: The natural language question \"find the transaction amounts of all the payments\" contains the plural quantifier \"all the payments.\" It asks for information about a set of entities (payments). The phrase allows for two structural interpretations: treating the set as a single gr…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2741,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 3544,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b0daee6b902f46b095c74bb3d3f7cb80",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "belongs_to_category": "Yes"
+                  },
+                  "free_answer": "**Question Analysis:**  \nThe question asks for “the transaction amounts of all the payments.” The noun phrase “all the payments” is plural and quantified, allowing two readings: a distributive reading (each payment’s amount listed separately) and a collective reading (a single combined total of all …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2733,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 604,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "2b54d53add474f2aaf218508a82f30a6",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_1"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "gt_satisfaction",
+      "validities": [
+        true,
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1828,
+                    "free_cached_input_tokens": 1680,
+                    "free_output_tokens": 135,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "7981105a78d54918a848e7a61ff328a5",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "Looking at this validation task, I need to evaluate whether the SQL query correctly implements the disambiguated intent based on the hidden knowledge.\n\n**Step-by-step Analysis:**\n\n1. **Schema Verification:**\n   - Query uses `Financial_Transactions` table ✓\n   - Column `transaction_amount` exists in …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2169,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 942,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "a41042cc94ba4467a2ac29d1e0928383",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2176,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 233,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "bda77f6ebd624520abbd1f90f27e641e",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_0"
+        },
+        {
+          "question_index": 1,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1845,
+                    "free_cached_input_tokens": 1680,
+                    "free_output_tokens": 251,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e4f4b34eecec47088556f5ff5e78cdaf",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "The validation process involves checking if the Ground Truth SQL query correctly implements the intent defined by the Natural Language Question and the Hidden Knowledge.\n\n1.  **Schema Verification**: The query uses the `Financial_Transactions` table and the columns `transaction_amount` and `transact…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2199,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1358,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e57d57885ccf4f6eb5c8d363106f78d2",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2210,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 187,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d3d6dff67a8f4101a8de892ff812bcba",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_1"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "information_sufficiency",
+      "validities": [
+        true,
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_0"
+        },
+        {
+          "question_index": 1,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_1"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": [
+        {
+          "question_index": 0,
+          "question_id": "q_c4cb8f02aac6867e_0",
+          "model_name": "/mnt/models/gpt-oss-120b",
+          "sql": "SELECT SUM(transaction_amount) AS total_payment\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment';",
+          "problem": null,
+          "row_count": 1,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT SUM(transaction_amount) AS total_payment\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment';"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT SUM(transaction_amount) AS total_payment\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment';\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 1618,
+                "free_cached_input_tokens": 1552,
+                "free_output_tokens": 255,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "313a3bfe7ed34739a929b77481f89366",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 0,
+          "question_id": "q_c4cb8f02aac6867e_0",
+          "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+          "sql": "SELECT SUM(transaction_amount) AS total_amount FROM Financial_Transactions WHERE transaction_type = 'Payment'",
+          "problem": null,
+          "row_count": 1,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT SUM(transaction_amount) AS total_amount FROM Financial_Transactions WHERE transaction_type = 'Payment'"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT SUM(transaction_amount) AS total_amount FROM Financial_Transactions WHERE transaction_type = 'Payment'\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 1952,
+                "free_cached_input_tokens": 0,
+                "free_output_tokens": 538,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "abae79bc468447e19421f1c7b36319a6",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 0,
+          "question_id": "q_c4cb8f02aac6867e_0",
+          "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "sql": "SELECT SUM(transaction_amount) AS total_payment_amount FROM Financial_Transactions WHERE transaction_type = 'Payment';",
+          "problem": null,
+          "row_count": 1,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT SUM(transaction_amount) AS total_payment_amount FROM Financial_Transactions WHERE transaction_type = 'Payment';"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT SUM(transaction_amount) AS total_payment_amount FROM Financial_Transactions WHERE transaction_type = 'Payment';\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 1959,
+                "free_cached_input_tokens": 0,
+                "free_output_tokens": 179,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "31f3b145cbb8459b903c2b46b1def996",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 1,
+          "question_id": "q_c4cb8f02aac6867e_1",
+          "model_name": "/mnt/models/gpt-oss-120b",
+          "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\nORDER BY transaction_date DESC;",
+          "problem": null,
+          "row_count": 6,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\nORDER BY transaction_date DESC;"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\nORDER BY transaction_date DESC;\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 1616,
+                "free_cached_input_tokens": 1568,
+                "free_output_tokens": 205,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "62b63852756d4782867c4dfb145534a4",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 1,
+          "question_id": "q_c4cb8f02aac6867e_1",
+          "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+          "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+          "problem": null,
+          "row_count": 6,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT transaction_amount FROM \\\"Financial_Transactions\\\" WHERE \\\"transaction_type\\\" = 'Payment'\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 1950,
+                "free_cached_input_tokens": 0,
+                "free_output_tokens": 246,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "4776efab40184f6d915a820f787152b0",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 1,
+          "question_id": "q_c4cb8f02aac6867e_1",
+          "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+          "problem": null,
+          "row_count": 6,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT transaction_amount FROM \\\"Financial_Transactions\\\" WHERE transaction_type = 'Payment';\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 1957,
+                "free_cached_input_tokens": 0,
+                "free_output_tokens": 256,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "d05f5b59234e49ada3e666f18ed80afb",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage_name": "unsolvability_verification",
+      "validities": [
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": false,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": false,
+              "competitor": null,
+              "tries": [],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_1953d1ad363115b3_0"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [
+        {
+          "question_index": 0,
+          "question_id": "q_1953d1ad363115b3_0",
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "attempt_model": "/mnt/models/gpt-oss-120b",
+          "attempt_sql": "SELECT SUM(product_price) AS total_price FROM Products;",
+          "judge_votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3654,
+                    "free_cached_input_tokens": 3552,
+                    "free_output_tokens": 169,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "068e54be69204279b332b0a279e66088",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4328,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 3588,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "6266cc17ab80475d833ddecbe80c1ff1",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4497,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 550,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "23c23f027ec6490d8df963d4b91f9993",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "accepted": true
+        },
+        {
+          "question_index": 0,
+          "question_id": "q_1953d1ad363115b3_0",
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "attempt_model": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+          "attempt_sql": "SELECT SUM(product_price) AS total_price FROM Products",
+          "judge_votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3654,
+                    "free_cached_input_tokens": 3584,
+                    "free_output_tokens": 173,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b65a998c8a40409b813366926869421d",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": false,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "No"
+                  },
+                  "free_answer": "The natural language question asks for the \"total price of all products **in euros**\".\nThe candidate SQL query executes `SELECT SUM(product_price) AS total_price FROM Products`.\n\n1.  **Schema Alignment:** The query correctly identifies the `Products` table and the `product_price` column to aggregate…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4327,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 5765,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "a62d77a847ee4718af05d05bc2009b67",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": false,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "No"
+                  },
+                  "free_answer": "{\n    \"answer\": \"No\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4497,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 486,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "6a7ba6c9b6384ef89690bd31c0521720",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "question_index": 0,
+          "question_id": "q_1953d1ad363115b3_0",
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "attempt_model": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "attempt_sql": "SELECT SUM(product_price) AS total_price FROM Products;",
+          "judge_votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "Yes"
+                  },
+                  "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3654,
+                    "free_cached_input_tokens": 3648,
+                    "free_output_tokens": 169,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "73a11667a03d4dd3b12de6796b8a35b3",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": false,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "No"
+                  },
+                  "free_answer": "{\n    \"answer\": \"No\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4328,
+                    "free_cached_input_tokens": 2128,
+                    "free_output_tokens": 3916,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b3f5c0217c00463aad5679d1a760f411",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": false,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "No"
+                  },
+                  "free_answer": "{\n    \"answer\": \"No\"\n}",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4497,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 255,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "2b5a9cd6388841aa8c6fd3191299fb33",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "accepted": false
+        }
+      ],
+      "challenger_attempts": [
+        {
+          "question_index": 0,
+          "question_id": "q_1953d1ad363115b3_0",
+          "model_name": "/mnt/models/gpt-oss-120b",
+          "sql": "SELECT SUM(product_price) AS total_price FROM Products;",
+          "problem": null,
+          "row_count": 1,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT SUM(product_price) AS total_price FROM Products;"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT SUM(product_price) AS total_price FROM Products;\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 3455,
+                "free_cached_input_tokens": 3408,
+                "free_output_tokens": 108,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "956357e340af442b882ac0743fdd4cef",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 0,
+          "question_id": "q_1953d1ad363115b3_0",
+          "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+          "sql": "SELECT SUM(product_price) AS total_price FROM Products",
+          "problem": null,
+          "row_count": 1,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT SUM(product_price) AS total_price FROM Products"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT SUM(product_price) AS total_price FROM Products\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 4124,
+                "free_cached_input_tokens": 0,
+                "free_output_tokens": 522,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "38cbe07bfb4f4f1ba69b4a00a968f7ab",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        },
+        {
+          "question_index": 0,
+          "question_id": "q_1953d1ad363115b3_0",
+          "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "sql": "SELECT SUM(product_price) AS total_price FROM Products;",
+          "problem": null,
+          "row_count": 1,
+          "tries": [
+            {
+              "retry_index": 0,
+              "status": "accepted",
+              "copy": {
+                "sql": "SELECT SUM(product_price) AS total_price FROM Products;"
+              },
+              "free_answer": "{\n    \"sql\": \"SELECT SUM(product_price) AS total_price FROM Products;\"\n}",
+              "forced_closure": false,
+              "tokens": {
+                "free_input_tokens": 4291,
+                "free_cached_input_tokens": 0,
+                "free_output_tokens": 124,
+                "copy_input_tokens": 0,
+                "copy_cached_input_tokens": null,
+                "copy_output_tokens": 0
+              },
+              "trace_id": "cf2e2c4674504144837137e922ba65ca",
+              "checks": {},
+              "answer_path": "stated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage_name": "feedback_quality_check",
+      "validities": [
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "is_valid": "Yes"
+                  },
+                  "free_answer": "**1. Category Alignment:** The feedback correctly identifies the problem as missing external knowledge – the need for an up‑to‑date EUR/USD exchange rate that is not stored in the schema.\n\n**2. Specificity:** It explicitly states that the `Products.product_price` is in the native currency (presumabl…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3975,
+                    "free_cached_input_tokens": 3808,
+                    "free_output_tokens": 252,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "8b7990991fdc49e2b29117f7063342bc",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "is_valid": "Yes"
+                  },
+                  "free_answer": "The feedback correctly aligns with the \"Missing External Knowledge\" category by explicitly identifying the need for an external exchange rate (EUR/USD) not stored in the database schema. It specifies that while `product_price` exists in the `Products` table, the necessary conversion factor is absent…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4659,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 823,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "50451e9d68f640b3978001ae2e93c842",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "is_valid": "Yes"
+                  },
+                  "free_answer": "**Analysis:**  \nThe feedback correctly identifies the problem as Missing External Knowledge: the question requires converting product prices to euros, which depends on an exchange rate not stored in the database. It specifies that the exchange rate (EUR/USD) is absent from any table or column, makin…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4828,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 510,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "f93f3c73c6ed4c0cbdccc237f47433e0",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_1953d1ad363115b3_0"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "category_consistency",
+      "validities": [
+        true,
+        true,
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Lexical Vagueness",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments” and adds “I wanna see how much went out recently!”. Two plausible readings are provided: (1) a single summed total (collective/aggregate) and (2) a list of each payment amount (distributive). The distinction lies…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2754,
+                    "free_cached_input_tokens": 1760,
+                    "free_output_tokens": 785,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d5ff83f95803403ca46be561a979a3af",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Lexical Vagueness",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "### Question Analysis\nThe question asks for \"the transaction amounts of all the payments,\" containing the plural quantifier \"all\" and the temporal modifier \"recently.\" The critical feature for classification lies in the provided interpretations: Interpretation 1 seeks a single aggregate value (SUM),…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3147,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 2997,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "70e125af600643b09a3154fe2fd2e803",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Lexical Vagueness",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe natural‑language request asks for “the transaction amounts of all the payments” and adds a desire to see “how much went out recently.” The core ambiguity lies in the phrase “all the payments”: does the user want a single aggregated total (collective reading) or a list of …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3138,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1149,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "19d4b262c5b14fe391d9f181a3b596a8",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Missing User Knowledge",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase “all the payments” can be read either collectively (as one combined amount) or distributively (as each payment’s amount). No user‑specific pronouns are present, so the ambiguity stems from the scope o…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2709,
+                    "free_cached_input_tokens": 1760,
+                    "free_output_tokens": 624,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b2c406715a7b452e954c2002864b284e",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Missing User Knowledge",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "1. **Question Analysis**: The question asks for \"transaction amounts of all the payments.\" The core ambiguity lies in the request for \"amounts\" associated with the plural noun phrase \"all the payments.\" There are two distinct interpretations provided: one requests a single aggregate value (Sum), and…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3097,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1803,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "6085b7a05a9c4b2894007ff55206a00f",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Missing User Knowledge",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**\nThe user asks for “the transaction amounts of all the payments” and mentions wanting to see “how much went out recently.” The phrase “all the payments” can be interpreted either collectively (a single total of all payment amounts) or distributively (each individual payment amou…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3084,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 685,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "f88821bc04544f54a6ecc35fce33b593",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments” and provides two possible readings: (1) a single combined total (sum) of all payment amounts, and (2) each individual payment amount listed separately. The ambiguity concerns whether the plural phrase “all the pa…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2794,
+                    "free_cached_input_tokens": 1760,
+                    "free_output_tokens": 610,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "129ec7e13e244988a02e291c71e1a6fc",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "### Question Analysis\nThe question asks for \"transaction amounts of all the payments.\" The key ambiguity lies in the output format requested by the phrase \"find the transaction amounts.\" Specifically, the user could intend a collective reading (one total sum of money) or a distributive reading (a li…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3178,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 2048,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b15a61d2d4e74dee92d986c4949243a9",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments” and wants to see how much went out recently. The phrasing allows two readings: (1) a single combined total of all payment amounts (collective) or (2) a list of each individual payment amount (distributive). The a…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3176,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 586,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "a1953f19f0e9479f94ff6464b9f6888d",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Lexical Overlap)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase *all the payments* can be understood either (1) collectively, requesting a single combined total (aggregate), or (2) distributively, requesting each payment amount listed separately. No column‑name co…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2806,
+                    "free_cached_input_tokens": 2416,
+                    "free_output_tokens": 691,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d39ef7b104ac4ce6a15b26c5aab5895d",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Lexical Overlap)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "### Question Analysis\nThe natural language question asks for \"the transaction amounts of all the payments.\" The core ambiguity lies in whether the user wants a **single aggregated total** representing the sum of all payments (Interpretation 1) or a **list of individual values** for each payment (Int…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3192,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1487,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e70547add8504dc881ddbbeaf21bbd84",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Lexical Overlap)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase “all the payments” can be interpreted in two ways: (1) a single combined total of those amounts (collective reading) or (2) each individual payment amount listed separately (distributive reading). The…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3188,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 663,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "1d656bad918841bda39c9877f84eb0df",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Structure Ambiguity (Attachment Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe NL question asks for “the transaction amounts of all the payments,” which can be read either (1) as a single combined total (aggregate) or (2) as each individual payment amount (list). The ambiguity concerns the scope of the quantifier “all” over the set of payments.\n\n**C…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2864,
+                    "free_cached_input_tokens": 2032,
+                    "free_output_tokens": 501,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d25edd70be184ab1b7a09211fb7906a0",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Structure Ambiguity (Attachment Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "### Question Analysis\nThe question asks for \"transaction amounts of all the payments\". It presents two interpretations based on whether the user wants an aggregated total (SUM of all payments) or a detailed list (individual transaction amounts for each payment). The key linguistic trigger is the plu…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3257,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1582,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "47335badb0d5411ab36c4f2a360b8287",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Structure Ambiguity (Attachment Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase “all the payments” is a plural noun phrase that can be interpreted in two ways:  \n1. **Distributive reading** – return each individual payment’s amount (a list of rows).  \n2. **Collective reading** – …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3248,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 721,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "be1ddf0131544d36b819d7412648ed7a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_0"
+        },
+        {
+          "question_index": 1,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Lexical Vagueness",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments” and adds “I wanna see how much went out recently!”. Two plausible readings are provided: (1) a single summed total (collective/aggregate) and (2) a list of each payment amount (distributive). The distinction lies…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2754,
+                    "free_cached_input_tokens": 1760,
+                    "free_output_tokens": 785,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d5ff83f95803403ca46be561a979a3af",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Lexical Vagueness",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "### Question Analysis\nThe question asks for \"the transaction amounts of all the payments,\" containing the plural quantifier \"all\" and the temporal modifier \"recently.\" The critical feature for classification lies in the provided interpretations: Interpretation 1 seeks a single aggregate value (SUM),…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3147,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 2997,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "70e125af600643b09a3154fe2fd2e803",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Lexical Vagueness",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe natural‑language request asks for “the transaction amounts of all the payments” and adds a desire to see “how much went out recently.” The core ambiguity lies in the phrase “all the payments”: does the user want a single aggregated total (collective reading) or a list of …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3138,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1149,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "19d4b262c5b14fe391d9f181a3b596a8",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Missing User Knowledge",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase “all the payments” can be read either collectively (as one combined amount) or distributively (as each payment’s amount). No user‑specific pronouns are present, so the ambiguity stems from the scope o…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2709,
+                    "free_cached_input_tokens": 1760,
+                    "free_output_tokens": 624,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b2c406715a7b452e954c2002864b284e",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Missing User Knowledge",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "1. **Question Analysis**: The question asks for \"transaction amounts of all the payments.\" The core ambiguity lies in the request for \"amounts\" associated with the plural noun phrase \"all the payments.\" There are two distinct interpretations provided: one requests a single aggregate value (Sum), and…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3097,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1803,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "6085b7a05a9c4b2894007ff55206a00f",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Missing User Knowledge",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**\nThe user asks for “the transaction amounts of all the payments” and mentions wanting to see “how much went out recently.” The phrase “all the payments” can be interpreted either collectively (a single total of all payment amounts) or distributively (each individual payment amou…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3084,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 685,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "f88821bc04544f54a6ecc35fce33b593",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments” and provides two possible readings: (1) a single combined total (sum) of all payment amounts, and (2) each individual payment amount listed separately. The ambiguity concerns whether the plural phrase “all the pa…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2794,
+                    "free_cached_input_tokens": 1760,
+                    "free_output_tokens": 610,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "129ec7e13e244988a02e291c71e1a6fc",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "### Question Analysis\nThe question asks for \"transaction amounts of all the payments.\" The key ambiguity lies in the output format requested by the phrase \"find the transaction amounts.\" Specifically, the user could intend a collective reading (one total sum of money) or a distributive reading (a li…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3178,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 2048,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b15a61d2d4e74dee92d986c4949243a9",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments” and wants to see how much went out recently. The phrasing allows two readings: (1) a single combined total of all payment amounts (collective) or (2) a list of each individual payment amount (distributive). The a…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3176,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 586,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "a1953f19f0e9479f94ff6464b9f6888d",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Lexical Overlap)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase *all the payments* can be understood either (1) collectively, requesting a single combined total (aggregate), or (2) distributively, requesting each payment amount listed separately. No column‑name co…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2806,
+                    "free_cached_input_tokens": 2416,
+                    "free_output_tokens": 691,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d39ef7b104ac4ce6a15b26c5aab5895d",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Lexical Overlap)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "### Question Analysis\nThe natural language question asks for \"the transaction amounts of all the payments.\" The core ambiguity lies in whether the user wants a **single aggregated total** representing the sum of all payments (Interpretation 1) or a **list of individual values** for each payment (Int…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3192,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1487,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e70547add8504dc881ddbbeaf21bbd84",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Semantic Mapping Ambiguity (Lexical Overlap)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase “all the payments” can be interpreted in two ways: (1) a single combined total of those amounts (collective reading) or (2) each individual payment amount listed separately (distributive reading). The…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3188,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 663,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "1d656bad918841bda39c9877f84eb0df",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Structure Ambiguity (Attachment Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe NL question asks for “the transaction amounts of all the payments,” which can be read either (1) as a single combined total (aggregate) or (2) as each individual payment amount (list). The ambiguity concerns the scope of the quantifier “all” over the set of payments.\n\n**C…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 2864,
+                    "free_cached_input_tokens": 2032,
+                    "free_output_tokens": 501,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "d25edd70be184ab1b7a09211fb7906a0",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Structure Ambiguity (Attachment Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "### Question Analysis\nThe question asks for \"transaction amounts of all the payments\". It presents two interpretations based on whether the user wants an aggregated total (SUM of all payments) or a detailed list (individual transaction amounts for each payment). The key linguistic trigger is the plu…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3257,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1582,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "47335badb0d5411ab36c4f2a360b8287",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Structure Ambiguity (Attachment Ambiguity)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for “the transaction amounts of all the payments.” The phrase “all the payments” is a plural noun phrase that can be interpreted in two ways:  \n1. **Distributive reading** – return each individual payment’s amount (a list of rows).  \n2. **Collective reading** – …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3248,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 721,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "be1ddf0131544d36b819d7412648ed7a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_1"
+        },
+        {
+          "question_index": 2,
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Improper Question",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe user asks for the *total price of all products* expressed in euros. This requires aggregating `product_price` from the `Products` table and converting the sum from the stored currency (implicitly US dollars) to euros. The request is clearly a data‑retrieval query, but it …",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4284,
+                    "free_cached_input_tokens": 3632,
+                    "free_output_tokens": 549,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "84d4d99de5a7425c9db9231363acfae5",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Improper Question",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "### Comparative Analysis\n\n**1. Question Analysis**\nThe question asks for the \"total price of all products in euros.\" This is a retrieval request targeting the `Products` table in the provided schema. However, the `product_price` column is stored in a native currency (implied USD), and the request sp…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4971,
+                    "free_cached_input_tokens": 2128,
+                    "free_output_tokens": 1400,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "f9da3113b21c455cae5f5330d94f1a7d",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Improper Question",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "A"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe question asks for the total price of all products expressed in euros. It is a request for an aggregated numerical value derived from the `Products` table, but it requires converting the stored prices (presumably in another currency) to euros. The core issue is the lack of…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 5137,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 720,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "619f48f9b26d4bc0aad5a7aa6e40adc3",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": true,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe request asks for the sum of all product prices expressed in euros. The schema contains a `Products.product_price` column, so the entity (product) and the numeric attribute (price) are present. The obstacle is the need to convert the stored price (implicitly USD) to euros,…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4266,
+                    "free_cached_input_tokens": 3648,
+                    "free_output_tokens": 406,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "8ae16f230ea24379bf142dbfd52b513e",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "## Comparative Evaluation\n\n1.  **Question Analysis**: The natural language question requests the total price of all products converted into a specific currency (Euros). The provided schema includes a `Products` table with a `product_price` column, confirming the base data exists. However, the unsolv…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4950,
+                    "free_cached_input_tokens": 2128,
+                    "free_output_tokens": 1207,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "5013cf80023b4355914c1c487cfffbff",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe question asks for the total price of all products expressed in euros. The database stores product prices in the `Products` table (`product_price` column) but does not store any currency conversion information. To answer, one would need an external EUR/USD exchange rate to…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 5110,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 450,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "b2cf200c1dfb4a0692f4f0f64bdf9fcd",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": 0,
+              "competitor": "Missing Schema Elements (Missing Relationships)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe request asks for the sum of product prices expressed in euros. The schema contains `Products.product_price`, but it stores values in an implicit native currency (US $). Converting to euros requires an exchange‑rate value that is not stored anywhere in the database.\n\n**Cat…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4374,
+                    "free_cached_input_tokens": 3760,
+                    "free_output_tokens": 454,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "409adff177ae4dbd92590fc5cb4427e1",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": 0,
+              "competitor": "Missing Schema Elements (Missing Relationships)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "### Comparative Analysis\n\n**1. Question Analysis**\nThe question asks for the \"total price of all products in euros.\" The core issue identified in the feedback is that while the database stores product prices, it lacks the specific exchange rate (EUR/USD) required to convert those values from the nat…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 5058,
+                    "free_cached_input_tokens": 2128,
+                    "free_output_tokens": 1380,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "67afe4b6ffc14433927d6418c81abb8a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": 0,
+              "competitor": "Missing Schema Elements (Missing Relationships)",
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "answer": "B"
+                  },
+                  "free_answer": "**Question Analysis**  \nThe question asks for the total price of all products expressed in euros. The database contains a `product_price` column in the `Products` table, so the raw numeric data needed for a sum is present. However, converting those prices from the stored currency (implied to be US d…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 5218,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 652,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "9941329f05254655a7cb8ceabd004483",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": false,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_1953d1ad363115b3_0"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    },
+    {
+      "stage_name": "style_conformance",
+      "validities": [
+        true,
+        true,
+        true
+      ],
+      "question_votes": [
+        {
+          "question_index": 0,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**  \nThe question uses several hallmarks of a colloquial style:\n\n- **Informal vocabulary & interjections:** Begins with “Hey!” and includes “wanna,” both typical of casual speech.  \n- **Conversational expressions & filler words:** Phrases like “Could you help me” and “I wanna see” m…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1591,
+                    "free_cached_input_tokens": 1536,
+                    "free_output_tokens": 281,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e589efbbf5074df69f0104061f89928a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**\nThe natural language question exhibits strong alignment with the specified colloquial style requirements. \n1. **Interjections:** It begins with \"Hey!\", which is a direct example of an interjection requested in the style guide.\n2. **Conversational & Friendly Tone:** The phrase \"Co…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1928,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 946,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "571073b49d7e431b94fba1b45453fc02",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**  \nThe question opens with the interjection “Hey!”, a hallmark of colloquial speech. It employs a polite but informal request (“Could you help me”) and uses the contraction “wanna” instead of “want to”, reflecting relaxed grammar. Personal pronouns (“you”, “me”, “I”) appear, givin…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1938,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 269,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e28154b6fc50495487be4fb8488b4283",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_0"
+        },
+        {
+          "question_index": 1,
+          "question_text": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**  \nThe question uses several hallmarks of a colloquial style:\n\n- **Informal vocabulary & interjections:** Begins with “Hey!” and includes “wanna,” both typical of casual speech.  \n- **Conversational expressions & filler words:** Phrases like “Could you help me” and “I wanna see” m…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1591,
+                    "free_cached_input_tokens": 1536,
+                    "free_output_tokens": 281,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e589efbbf5074df69f0104061f89928a",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**\nThe natural language question exhibits strong alignment with the specified colloquial style requirements. \n1. **Interjections:** It begins with \"Hey!\", which is a direct example of an interjection requested in the style guide.\n2. **Conversational & Friendly Tone:** The phrase \"Co…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1928,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 946,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "571073b49d7e431b94fba1b45453fc02",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**  \nThe question opens with the interjection “Hey!”, a hallmark of colloquial speech. It employs a polite but informal request (“Could you help me”) and uses the contraction “wanna” instead of “want to”, reflecting relaxed grammar. Personal pronouns (“you”, “me”, “I”) appear, givin…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 1938,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 269,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "e28154b6fc50495487be4fb8488b4283",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_c4cb8f02aac6867e_1"
+        },
+        {
+          "question_index": 2,
+          "question_text": "Could you tell me the total price of all products in euros?",
+          "votes": [
+            {
+              "model_name": "/mnt/models/gpt-oss-120b",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis**\n\nThe provided question — “Could you tell me the total price of all products in euros?” — fulfills the interrogative style criteria:\n\n1. **Question Form Seeking Information** – The sentence explicitly asks for a specific piece of data (the total price of all products), which aligns…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 3459,
+                    "free_cached_input_tokens": 3424,
+                    "free_output_tokens": 325,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "31004afe563f4ea29fdfda7b1a829249",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": true,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**\nThe provided natural language question is \"Could you tell me the total price of all products in euros?\". \n\n1.  **Opening Phrase:** The question begins with \"Could you tell me\", which is explicitly listed in the Style Requirement section under acceptable starting phrases (\"Could y…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4127,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 1258,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "81e512a30aca49348484bade4fc199e0",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            },
+            {
+              "model_name": "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": true,
+              "competitor": null,
+              "tries": [
+                {
+                  "retry_index": 0,
+                  "status": "accepted",
+                  "copy": {
+                    "style_matches": "Yes"
+                  },
+                  "free_answer": "**Style Analysis:**  \nThe question begins with the phrase “Could you tell me”, which is explicitly listed as an acceptable opening for an interrogative style. It is phrased as a polite request for information, maintains a courteous tone without urgency or commands, and ends with a question mark. The…",
+                  "forced_closure": false,
+                  "tokens": {
+                    "free_input_tokens": 4300,
+                    "free_cached_input_tokens": 0,
+                    "free_output_tokens": 161,
+                    "copy_input_tokens": 0,
+                    "copy_cached_input_tokens": null,
+                    "copy_output_tokens": 0
+                  },
+                  "trace_id": "311cd377da734e8c9bf57b27274edfba",
+                  "checks": {},
+                  "answer_path": "stated"
+                }
+              ],
+              "own_category_first": null,
+              "wrote_question": false,
+              "is_tested_system": null,
+              "confirmed_competitor": null,
+              "confirmation_tries": []
+            }
+          ],
+          "aggregate_result": true,
+          "question_id": "q_1953d1ad363115b3_0"
+        }
+      ],
+      "events": [],
+      "attempt_judgments": [],
+      "challenger_attempts": []
+    }
+  ],
+  "generation_answers": [
+    {
+      "model_name": "/mnt/models/gpt-oss-120b",
+      "step": "question",
+      "question_ids": [
+        "q_1953d1ad363115b3_0"
+      ],
+      "tries": [
+        {
+          "retry_index": 0,
+          "status": "accepted",
+          "copy": {
+            "question": "Could you tell me the total price of all products in euros?",
+            "feedback": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question."
+          },
+          "free_answer": "{\n    \"question\": \"Could you tell me the total price of all products in euros?\",\n    \"feedback\": \"The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is no…",
+          "forced_closure": false,
+          "tokens": {
+            "free_input_tokens": 4139,
+            "free_cached_input_tokens": 3840,
+            "free_output_tokens": 388,
+            "copy_input_tokens": 0,
+            "copy_cached_input_tokens": null,
+            "copy_output_tokens": 0
+          },
+          "trace_id": "a177a265877246c69ea512025596c99e",
+          "checks": {},
+          "answer_path": "stated"
+        }
+      ]
+    },
+    {
+      "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+      "step": "question",
+      "question_ids": [
+        "q_c4cb8f02aac6867e_0",
+        "q_c4cb8f02aac6867e_1"
+      ],
+      "tries": [
+        {
+          "retry_index": 0,
+          "status": "accepted",
+          "copy": {
+            "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+            "hidden_knowledge_collective": "I mean one single combined total value of all the payments together.",
+            "hidden_knowledge_distributive": "I mean each individual payment's amount listed out separately."
+          },
+          "free_answer": "{\n    \"question\": \"Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!\",\n    \"hidden_knowledge_collective\": \"I mean one single combined total value of all the payments together.\",\n    \"hidden_knowledge_distributive\": \"I mean each individua…",
+          "forced_closure": false,
+          "tokens": {
+            "free_input_tokens": 2882,
+            "free_cached_input_tokens": 0,
+            "free_output_tokens": 4340,
+            "copy_input_tokens": 0,
+            "copy_cached_input_tokens": null,
+            "copy_output_tokens": 0
+          },
+          "trace_id": "53ebf1962695494986cafd0cd4d9d324",
+          "checks": {},
+          "answer_path": "stated"
+        }
+      ]
+    },
+    {
+      "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+      "step": "sql",
+      "question_ids": [
+        "q_c4cb8f02aac6867e_0"
+      ],
+      "tries": [
+        {
+          "retry_index": 0,
+          "status": "accepted",
+          "copy": {
+            "sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'"
+          },
+          "free_answer": "**Step 1 - Schema Linking:**\n1.  **Relevant Table:** `Financial_Transactions`. This table holds the transaction records including amounts and types.\n2.  **Relevant Columns:**\n    *   `transaction_amount`: The monetary value of the transaction (Double).\n    *   `transaction_type`: The category of the…",
+          "forced_closure": false,
+          "tokens": {
+            "free_input_tokens": 1952,
+            "free_cached_input_tokens": 0,
+            "free_output_tokens": 3061,
+            "copy_input_tokens": 0,
+            "copy_cached_input_tokens": null,
+            "copy_output_tokens": 0
+          },
+          "trace_id": "8faa4882a6bb4d5db9ae740104bcf195",
+          "checks": {},
+          "answer_path": "stated"
+        }
+      ]
+    },
+    {
+      "model_name": "/mnt/models/Qwen3.5-122B-A10B-FP8",
+      "step": "sql",
+      "question_ids": [
+        "q_c4cb8f02aac6867e_1"
+      ],
+      "tries": [
+        {
+          "retry_index": 0,
+          "status": "accepted",
+          "copy": {
+            "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';"
+          },
+          "free_answer": "```json\n{\n    \"sql\": \"SELECT transaction_amount FROM \\\"Financial_Transactions\\\" WHERE transaction_type = 'Payment';\"\n}\n```",
+          "forced_closure": false,
+          "tokens": {
+            "free_input_tokens": 1950,
+            "free_cached_input_tokens": 0,
+            "free_output_tokens": 582,
+            "copy_input_tokens": 0,
+            "copy_cached_input_tokens": null,
+            "copy_output_tokens": 0
+          },
+          "trace_id": "192dc10dddbe47d6b1c1848f13056823",
+          "checks": {},
+          "answer_path": "stated"
+        }
+      ]
+    }
+  ],
+  "run_manifest": {
+    "format_version": 9,
+    "fingerprint": "5623128a9bace206",
+    "settings": {
+      "db_name": "spider_test",
+      "db_root_path": "/mnt/abiss/data/databases/spider_test/test_databases",
+      "db_ids": [
+        "company_1",
+        "company_employee",
+        "company_office",
+        "customer_complaints",
+        "customer_deliveries",
+        "customers_and_orders",
+        "customers_card_transactions",
+        "department_store",
+        "e_commerce",
+        "hr_1",
+        "store_product"
+      ],
+      "database_sha256": {
+        "company_1": "a58f492277a8b1bfa575746ac8b06dcbaed059c2a24ba6eb6090debc8b6c892f",
+        "company_employee": "86574c9edbecd80ded437d9439d6f81def0973816b1c8af8d007335e62565378",
+        "company_office": "4514dd10d9257ccaa08acff4d272595b6d92819575c736393f89e72f956c9915",
+        "customer_complaints": "495dbacbcd3ea5afb6c659a99cc10ef524213b66f692a8803942924d93bdb4a9",
+        "customer_deliveries": "e4d269a357190432d3f0b154070dccf1cc5f7f7715571c1597e2fdd9ee47d485",
+        "customers_and_orders": "061d322d229fc3d0057da9f75096285a817e3f464e7023263297161256e4b5b0",
+        "customers_card_transactions": "c2cde3ed8c5a33dd1f708a657ef9fab552c1a74ce19010bcc0dbff37ce708d62",
+        "department_store": "48cd35afc5b1b2eb9c10817ef20e5ce77f607d5cf27d8aeff6171446f2b904a2",
+        "e_commerce": "5fc39a43d1eb5da15b3a18701579cbdd2420e4fd266a1286416941ea7a70b856",
+        "hr_1": "5e3358561f210b2f75d9ced5eafc13744c773f3f27eb8e0967afddd21fb25350",
+        "store_product": "f36004a47e0a221b56b5eab99198f0f234161399f745545b9a39338ca77a64ba"
+      },
+      "column_descriptions_sha256": {
+        "company_1": null,
+        "company_employee": null,
+        "company_office": null,
+        "customer_complaints": null,
+        "customer_deliveries": null,
+        "customers_and_orders": null,
+        "customers_card_transactions": null,
+        "department_store": null,
+        "e_commerce": null,
+        "hr_1": null,
+        "store_product": null
+      },
+      "categories": [
+        "AnswerableWithoutEvidenceCategory",
+        "AnswerableWithEvidenceCategory",
+        "ConflictingKnowledgeCategory",
+        "ImproperQuestionCategory",
+        "LexicalVaguenessCategory",
+        "MissingExternalKnowledgeCategory",
+        "MissingSchemaEntitiesCategory",
+        "MissingSchemaRelationshipsCategory",
+        "MissingUserKnowledgeCategory",
+        "SemanticMappingEntityAmbiguityCategory",
+        "SemanticMappingLexicalOverlapCategory",
+        "StructureAmbiguityAttachmentCategory",
+        "StructureAmbiguityScopeCategory"
+      ],
+      "styles": [
+        "formal",
+        "colloquial",
+        "interrogative"
+      ],
+      "difficulties": [
+        "simple",
+        "moderate",
+        "complex",
+        "highly_complex"
+      ],
+      "validation_categories": [
+        "AnswerableWithoutEvidenceCategory",
+        "AnswerableWithEvidenceCategory",
+        "ConflictingKnowledgeCategory",
+        "ImproperQuestionCategory",
+        "LexicalVaguenessCategory",
+        "MissingExternalKnowledgeCategory",
+        "MissingSchemaEntitiesCategory",
+        "MissingSchemaRelationshipsCategory",
+        "MissingUserKnowledgeCategory",
+        "SemanticMappingEntityAmbiguityCategory",
+        "SemanticMappingLexicalOverlapCategory",
+        "StructureAmbiguityAttachmentCategory",
+        "StructureAmbiguityScopeCategory"
+      ],
+      "generator_models": [
+        "/mnt/models/gpt-oss-120b",
+        "/mnt/models/Qwen3.5-122B-A10B-FP8",
+        "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+      ],
+      "generator_sampling": [
+        {
+          "temperature": 1,
+          "top_p": 1,
+          "max_tokens": 8192,
+          "seed": 42,
+          "n": 1
+        },
+        {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "presence_penalty": 1.5,
+          "repetition_penalty": 1,
+          "max_tokens": 8192,
+          "seed": 42,
+          "n": 1
+        },
+        {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_tokens": 8192,
+          "seed": 42,
+          "n": 1
+        }
+      ],
+      "validator_models": [
+        "/mnt/models/gpt-oss-120b",
+        "/mnt/models/Qwen3.5-122B-A10B-FP8",
+        "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+      ],
+      "validator_sampling": [
+        {
+          "temperature": 1,
+          "top_p": 1,
+          "max_tokens": 8192,
+          "seed": 42
+        },
+        {
+          "temperature": 1,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0,
+          "presence_penalty": 1.5,
+          "repetition_penalty": 1,
+          "max_tokens": 8192,
+          "seed": 42
+        },
+        {
+          "temperature": 1,
+          "top_p": 0.95,
+          "max_tokens": 8192,
+          "seed": 42
+        }
+      ],
+      "generator_quantization": [
+        null,
+        null,
+        null
+      ],
+      "validator_quantization": [
+        null,
+        null,
+        null
+      ],
+      "model_files_sha256": {
+        "/mnt/models/gpt-oss-120b": {
+          "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+          "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+          "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
+          "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+          "model.safetensors.index.json": "ede2655fdc05008561983b6e0829c600727c28d591e071077377059f03a6c00e",
+          "weight_file_sizes": {
+            "model-00000-of-00014.safetensors": 4625017896,
+            "model-00001-of-00014.safetensors": 4115586736,
+            "model-00002-of-00014.safetensors": 4625017888,
+            "model-00003-of-00014.safetensors": 4115586752,
+            "model-00004-of-00014.safetensors": 4625017896,
+            "model-00005-of-00014.safetensors": 4115586696,
+            "model-00006-of-00014.safetensors": 4625017856,
+            "model-00007-of-00014.safetensors": 4060267176,
+            "model-00008-of-00014.safetensors": 4625017896,
+            "model-00009-of-00014.safetensors": 4170906304,
+            "model-00010-of-00014.safetensors": 4625017896,
+            "model-00011-of-00014.safetensors": 4115586752,
+            "model-00012-of-00014.safetensors": 4064660808,
+            "model-00013-of-00014.safetensors": 4625017896,
+            "model-00014-of-00014.safetensors": 4115586736
+          }
+        },
+        "/mnt/models/Qwen3.5-122B-A10B-FP8": {
+          "config.json": "008eaf274520a2bacb88cecce50988685f4887643c8bc760514dac2c54f4cca9",
+          "generation_config.json": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd",
+          "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+          "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "model.safetensors.index.json": "bd24760f446be23cbae265215375ce0f08cec6c2be00149931631b3981f59d23",
+          "weight_file_sizes": {
+            "model.safetensors-00001-of-00039.safetensors": 3221904280,
+            "model.safetensors-00002-of-00039.safetensors": 3221904280,
+            "model.safetensors-00003-of-00039.safetensors": 3221903256,
+            "model.safetensors-00004-of-00039.safetensors": 3221905304,
+            "model.safetensors-00005-of-00039.safetensors": 3221905304,
+            "model.safetensors-00006-of-00039.safetensors": 3221905304,
+            "model.safetensors-00007-of-00039.safetensors": 3221905304,
+            "model.safetensors-00008-of-00039.safetensors": 3221905304,
+            "model.safetensors-00009-of-00039.safetensors": 3221904280,
+            "model.safetensors-00010-of-00039.safetensors": 3221905304,
+            "model.safetensors-00011-of-00039.safetensors": 3221905304,
+            "model.safetensors-00012-of-00039.safetensors": 3221904280,
+            "model.safetensors-00013-of-00039.safetensors": 3221905304,
+            "model.safetensors-00014-of-00039.safetensors": 3221904280,
+            "model.safetensors-00015-of-00039.safetensors": 3221905304,
+            "model.safetensors-00016-of-00039.safetensors": 3221905304,
+            "model.safetensors-00017-of-00039.safetensors": 3221905304,
+            "model.safetensors-00018-of-00039.safetensors": 3221905304,
+            "model.safetensors-00019-of-00039.safetensors": 3221904280,
+            "model.safetensors-00020-of-00039.safetensors": 3221905304,
+            "model.safetensors-00021-of-00039.safetensors": 3221904280,
+            "model.safetensors-00022-of-00039.safetensors": 3221904280,
+            "model.safetensors-00023-of-00039.safetensors": 3221905304,
+            "model.safetensors-00024-of-00039.safetensors": 3221905304,
+            "model.safetensors-00025-of-00039.safetensors": 3221906328,
+            "model.safetensors-00026-of-00039.safetensors": 3221906328,
+            "model.safetensors-00027-of-00039.safetensors": 3221907352,
+            "model.safetensors-00028-of-00039.safetensors": 3221907352,
+            "model.safetensors-00029-of-00039.safetensors": 3221906840,
+            "model.safetensors-00030-of-00039.safetensors": 3221906840,
+            "model.safetensors-00031-of-00039.safetensors": 3221906840,
+            "model.safetensors-00032-of-00039.safetensors": 3221907352,
+            "model.safetensors-00033-of-00039.safetensors": 3221907352,
+            "model.safetensors-00034-of-00039.safetensors": 3221906840,
+            "model.safetensors-00035-of-00039.safetensors": 3221906328,
+            "model.safetensors-00036-of-00039.safetensors": 3221907352,
+            "model.safetensors-00037-of-00039.safetensors": 4725099344,
+            "model.safetensors-00038-of-00039.safetensors": 3649670240,
+            "model.safetensors-00039-of-00039.safetensors": 2799642088
+          },
+          "hub_commits": [
+            "a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9"
+          ]
+        },
+        "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+          "config.json": "ff5d6d643b288d4149b0bf820ecb5fe87dd9bbc08b6b811241c57840e11e30e3",
+          "generation_config.json": "27d520b2df55efe6b978d06fbfe8213ae93288d063d462f40b4ed94637c019bf",
+          "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc",
+          "chat_template.jinja": "575fb74f54ed264df9047d0ecce3c98938aae953fb4f50356675706264cbb68a",
+          "model.safetensors.index.json": "126f3105feb375f4f0390aa2b339d5d27d37d1dc720f797bafb4263252c12628",
+          "weight_file_sizes": {
+            "model-00001-of-00026.safetensors": 5000243808,
+            "model-00002-of-00026.safetensors": 4993713376,
+            "model-00003-of-00026.safetensors": 5000119040,
+            "model-00004-of-00026.safetensors": 4999076840,
+            "model-00005-of-00026.safetensors": 5000270768,
+            "model-00006-of-00026.safetensors": 4999077288,
+            "model-00007-of-00026.safetensors": 4998813984,
+            "model-00008-of-00026.safetensors": 5000533616,
+            "model-00009-of-00026.safetensors": 4999077224,
+            "model-00010-of-00026.safetensors": 4998813992,
+            "model-00011-of-00026.safetensors": 5000533608,
+            "model-00012-of-00026.safetensors": 4999077168,
+            "model-00013-of-00026.safetensors": 4998813984,
+            "model-00014-of-00026.safetensors": 5000533616,
+            "model-00015-of-00026.safetensors": 4999077104,
+            "model-00016-of-00026.safetensors": 4998814008,
+            "model-00017-of-00026.safetensors": 5000533600,
+            "model-00018-of-00026.safetensors": 4999077048,
+            "model-00019-of-00026.safetensors": 4998814040,
+            "model-00020-of-00026.safetensors": 5000533560,
+            "model-00021-of-00026.safetensors": 4999076984,
+            "model-00022-of-00026.safetensors": 4998814112,
+            "model-00023-of-00026.safetensors": 5000533512,
+            "model-00024-of-00026.safetensors": 4999076944,
+            "model-00025-of-00026.safetensors": 4998841656,
+            "model-00026-of-00026.safetensors": 3368110800
+          },
+          "hub_commits": [
+            "7d7e5797b8a3c7abbab54033b6004e93e8b6bc91"
+          ]
+        }
+      },
+      "n_samples": 1,
+      "seed": 42,
+      "decoding": {
+        "generator_max_tokens": 8192,
+        "validator_max_tokens": 8192,
+        "copy_max_tokens": 2048
+      },
+      "reference_sql_time_limit": 1.5,
+      "challenger_time_limit": 3,
+      "max_execution_time": 3,
+      "previous_questions": {
+        "count": 0,
+        "digest": "4f53cda18c2baa0c"
+      },
+      "dedup_against_sha256": {},
+      "validation_stages": [
+        "after_placeholder_check",
+        "after_duplicate_removal",
+        "after_sql_executability_check",
+        "after_category_conformance_check",
+        "after_gt_satisfaction_check",
+        "after_evidence_necessity_check",
+        "after_information_sufficiency_check",
+        "after_unsolvability_verification",
+        "after_feedback_quality_check",
+        "after_category_consistency_check",
+        "after_style_conformance"
+      ]
+    },
+    "attempts": [
+      {
+        "started_at": "2026-11-09T17:06:25+00:00",
+        "hostname": "gpu-server-0",
+        "command": [
+          "/mnt/abiss/code/do_question_generation.py",
+          "--db_name",
+          "spider_test",
+          "--db_root_path",
+          "/mnt/abiss/data/databases/spider_test/test_databases",
+          "--db_ids",
+          "company_1",
+          "company_employee",
+          "company_office",
+          "customer_complaints",
+          "customer_deliveries",
+          "customers_and_orders",
+          "customers_card_transactions",
+          "department_store",
+          "e_commerce",
+          "hr_1",
+          "store_product",
+          "--model_names",
+          "/mnt/models/gpt-oss-120b",
+          "/mnt/models/Qwen3.5-122B-A10B-FP8",
+          "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "--n_samples",
+          "1",
+          "--seed",
+          "42",
+          "--generator_max_tokens",
+          "8192",
+          "--validator_max_tokens",
+          "8192",
+          "--copy_max_tokens",
+          "2048",
+          "--sampling_overrides",
+          "/mnt/abiss/code/configs/sampling_v2.json",
+          "--sleep_level",
+          "1",
+          "--gpu_memory_utilization",
+          "0.85",
+          "--tensor_parallel_size",
+          "2",
+          "--styles",
+          "formal",
+          "colloquial",
+          "interrogative",
+          "--intermediate_results_folder",
+          "/mnt/abiss/runs/r5_generation_2026-11-09/intermediate/spider_test_three_models",
+          "--output_path",
+          "/mnt/abiss/runs/r5_generation_2026-11-09/questions/spider_test_three_models.json",
+          "--resume",
+          "--verbose"
+        ],
+        "python": "3.11.10",
+        "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
+        "sqlite_version": "3.50.4",
+        "library_versions": {
+          "vllm": "0.32.0",
+          "torch": "2.13.0",
+          "transformers": "5.19.0",
+          "tokenizers": "0.23.3",
+          "flashinfer-python": "0.7.0.post1",
+          "triton": "3.7.1",
+          "huggingface-hub": "2.3.0",
+          "jinja2": "3.1.6",
+          "pydantic": "2.14.1",
+          "sqlglot": "30.25.0",
+          "numpy": "2.3.5",
+          "xgrammar": "0.2.8",
+          "mistral-common": "1.13.0",
+          "flashinfer-cubin": "0.7.0.post1",
+          "flashinfer-jit-cache": "0.7.0.post1+cu130",
+          "flashinfer-jit-cache-sm90a": "0.7.0.post1+cu130",
+          "openai": "3.40.0",
+          "anthropic": "2.3.0"
+        },
+        "git": {
+          "commit": "86eacf63ab207f87ffeab52ceeb87a01e46b988c",
+          "dirty": false,
+          "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "untracked_py_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "diff_file": "git_diff_e3b0c44298fc1c14.patch",
+          "status_file": "git_status_e3b0c44298fc1c14.txt"
+        },
+        "gpus": [
+          "NVIDIA H200 NVL, 143771 MiB, 570.133.20",
+          "NVIDIA H200 NVL, 143771 MiB, 570.133.20"
+        ],
+        "cuda_visible_devices": "0,1",
+        "launch_environment": {
+          "CUDA_HOME": "/mnt/abiss/.toolchain/cuda-13.0/nvidia/cu13",
+          "CUDA_VISIBLE_DEVICES": "0,1",
+          "FLASHINFER_WORKSPACE_BASE": "/mnt/abiss",
+          "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+          "PYTORCH_NVML_BASED_CUDA_CHECK": "1",
+          "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS": "1200",
+          "VLLM_MOE_USE_DEEP_GEMM": "0",
+          "VLLM_USE_DEEP_GEMM": "0"
+        },
+        "installed_packages": {
+          "agent-detector": "2.0.0",
+          "aiohappyeyeballs": "2.7.1",
+          "aiohttp": "3.14.5",
+          "aiosignal": "1.4.0",
+          "altair": "6.3.0",
+          "annotated-doc": "0.0.5",
+          "annotated-types": "0.8.0",
+          "anthropic": "2.3.0",
+          "anyio": "4.15.1",
+          "apache-tvm-ffi": "0.1.11",
+          "astor": "0.8.1",
+          "attrs": "26.1.0",
+          "autocommand": "2.2.2",
+          "backports.tarfile": "1.2.0",
+          "blake3": "1.0.11",
+          "cachetools": "7.2.6",
+          "cbor2": "6.1.5",
+          "certifi": "2026.10.23",
+          "cffi": "2.1.1",
+          "charset-normalizer": "3.5.2",
+          "click": "8.5.0",
+          "cloudpickle": "3.1.2",
+          "compressed-tensors": "0.17.0",
+          "contourpy": "1.3.3",
+          "cryptography": "50.0.2",
+          "cuda-bindings": "13.4.4",
+          "cuda-core": "1.2.2",
+          "cuda-pathfinder": "1.8.4",
+          "cuda-python": "13.4.4",
+          "cuda-tile": "1.7.0",
+          "cuda-toolkit": "13.0.3.0",
+          "cycler": "0.12.1",
+          "depyf": "0.20.0",
+          "detect-installer": "0.2.1",
+          "dill": "0.4.1",
+          "dnspython": "2.9.0",
+          "docstring_parser": "0.18.0",
+          "einops": "0.8.2",
+          "email-validator": "2.3.0",
+          "fastapi": "0.136.3",
+          "fastapi-cli": "0.0.32",
+          "fastapi-cloud-cli": "0.26.0",
+          "fastar": "0.12.0",
+          "fastsafetensors": "0.5.0",
+          "filelock": "4.2.4",
+          "flashinfer-cubin": "0.7.0.post1",
+          "flashinfer-jit-cache": "0.7.0.post1+cu130",
+          "flashinfer-jit-cache-sm90a": "0.7.0.post1+cu130",
+          "flashinfer-python": "0.7.0.post1",
+          "fonttools": "4.68.0",
+          "frozenlist": "1.8.0",
+          "fsspec": "2026.9.0",
+          "googleapis-common-protos": "1.76.0",
+          "grpcio": "1.85.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.7.0",
+          "httpcore": "1.0.9",
+          "httpcore2": "2.16.0",
+          "httptools": "0.9.0",
+          "httpx": "0.28.1",
+          "httpx2": "2.16.0",
+          "huggingface_hub": "2.3.0",
+          "humming-kernels": "0.1.17",
+          "idna": "3.20",
+          "ijson": "3.6.0",
+          "importlib_metadata": "8.7.1",
+          "iniconfig": "2.3.1",
+          "instanttensor": "0.2.2",
+          "interegular": "0.3.3",
+          "itsdangerous": "2.2.0",
+          "jaraco.context": "6.1.0",
+          "jaraco.functools": "4.4.0",
+          "jaraco.text": "4.0.0",
+          "Jinja2": "3.1.6",
+          "jiter": "0.18.0",
+          "jmespath": "1.1.0",
+          "joblib": "1.6.0",
+          "jsonschema": "4.26.0",
+          "jsonschema-specifications": "2025.9.1",
+          "kiwisolver": "1.5.1",
+          "lark": "1.2.2",
+          "llguidance": "1.7.6",
+          "llvmlite": "0.47.0",
+          "lm-format-enforcer": "0.11.3",
+          "loguru": "0.7.3",
+          "markdown-it-py": "4.2.0",
+          "MarkupSafe": "3.0.4",
+          "matplotlib": "3.11.2",
+          "mcp": "2.3.0",
+          "mcp-types": "2.3.0",
+          "mdurl": "0.1.2",
+          "mistral_common": "1.13.0",
+          "ml_dtypes": "0.6.0",
+          "model-hosting-container-standards": "0.1.16",
+          "more-itertools": "10.8.0",
+          "mpmath": "1.3.0",
+          "msgspec": "0.22.0",
+          "multidict": "7.2.1",
+          "narwhals": "2.28.0",
+          "nccl-extensions": "0.1.0",
+          "nccl4py": "0.6.0",
+          "networkx": "3.6.1",
+          "ninja": "1.13.2",
+          "numba": "0.65.0",
+          "numpy": "2.3.5",
+          "nvidia-cublas": "13.1.1.3",
+          "nvidia-cuda-cccl": "13.3.4.3.1",
+          "nvidia-cuda-crt": "13.4.92",
+          "nvidia-cuda-cupti": "13.0.85",
+          "nvidia-cuda-nvcc": "13.4.92",
+          "nvidia-cuda-nvrtc": "13.0.88",
+          "nvidia-cuda-runtime": "13.0.96",
+          "nvidia-cudnn-cu13": "9.20.0.48",
+          "nvidia-cudnn-frontend": "1.32.0",
+          "nvidia-cufft": "12.0.0.61",
+          "nvidia-cufile": "1.15.1.6",
+          "nvidia-curand": "10.4.0.35",
+          "nvidia-cusolver": "12.0.4.66",
+          "nvidia-cusparse": "12.6.3.3",
+          "nvidia-cusparselt-cu13": "0.8.1",
+          "nvidia-cutlass-dsl": "4.8.0",
+          "nvidia-cutlass-dsl-libs-base": "4.8.0",
+          "nvidia-cutlass-dsl-libs-core": "4.8.0",
+          "nvidia-cutlass-dsl-libs-cu12": "4.8.0",
+          "nvidia-cutlass-dsl-libs-cu13": "4.8.0",
+          "nvidia-ml-py": "13.615.71",
+          "nvidia-nccl-cu13": "2.29.7",
+          "nvidia-nvjitlink": "13.4.92",
+          "nvidia-nvshmem-cu13": "3.4.5",
+          "nvidia-nvtx": "13.0.85",
+          "nvidia-nvvm": "13.4.92",
+          "nvtx": "0.2.15",
+          "openai": "3.40.0",
+          "opencv-python-headless": "5.0.0.93",
+          "opentelemetry-api": "1.45.1",
+          "opentelemetry-exporter-http-transport": "0.66b1",
+          "opentelemetry-exporter-otlp": "1.45.1",
+          "opentelemetry-exporter-otlp-common": "0.66b1",
+          "opentelemetry-exporter-otlp-proto-common": "1.45.1",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.1",
+          "opentelemetry-exporter-otlp-proto-http": "1.45.1",
+          "opentelemetry-proto": "1.45.1",
+          "opentelemetry-sdk": "1.45.1",
+          "opentelemetry-semantic-conventions": "0.66b1",
+          "opentelemetry-semantic-conventions-ai": "0.5.1",
+          "oss-harmony": "0.0.11",
+          "outlines_core": "0.2.14",
+          "packaging": "26.3",
+          "pandas": "3.1.0",
+          "partial-json-parser": "0.2.1.1.post7",
+          "pillow": "13.0.0",
+          "pip": "26.2.2",
+          "platformdirs": "4.4.0",
+          "pluggy": "1.7.0",
+          "prometheus-fastapi-instrumentator": "8.1.0",
+          "prometheus_client": "0.26.0",
+          "propcache": "0.5.4",
+          "protobuf": "7.36.2",
+          "psutil": "7.2.2",
+          "py-cpuinfo": "9.0.0",
+          "pyarrow": "26.0.0",
+          "pybase64": "1.5.1",
+          "pycountry": "26.2.16",
+          "pycparser": "3.12",
+          "pydantic": "2.14.1",
+          "pydantic-extra-types": "2.11.1",
+          "pydantic-settings": "2.16.1",
+          "pydantic_core": "2.50.1",
+          "pydeck": "0.9.3",
+          "Pygments": "2.21.0",
+          "PyJWT": "2.15.1",
+          "pynndescent": "0.7.0",
+          "pynvvideocodec": "2.0.4",
+          "pyparsing": "3.3.3",
+          "pytest": "9.2.0",
+          "python-dateutil": "3.0.0",
+          "python-dotenv": "1.2.4",
+          "python-json-logger": "4.2.0",
+          "python-multipart": "0.0.32",
+          "PyYAML": "6.0.3",
+          "pyzmq": "27.2.0",
+          "quack-kernels": "0.6.5",
+          "referencing": "0.37.0",
+          "regex": "2026.9.29",
+          "requests": "2.34.2",
+          "rich": "15.0.0",
+          "rich-toolkit": "0.20.6",
+          "rignore": "0.8.1",
+          "rpds-py": "2026.9.1",
+          "safetensors": "0.8.0",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "seaborn": "0.13.2",
+          "sentence-transformers": "6.2.0",
+          "sentencepiece": "0.2.2",
+          "sentry-sdk": "2.73.0",
+          "setproctitle": "1.3.8",
+          "setuptools": "84.2.1",
+          "shellingham": "1.5.4",
+          "six": "1.17.0",
+          "sniffio": "1.3.1",
+          "sqlglot": "30.25.0",
+          "sse-starlette": "3.6.0",
+          "starlette": "1.10.0",
+          "streamlit": "1.66.1",
+          "supervisor": "4.3.0",
+          "sympy": "1.14.0",
+          "tabulate": "0.10.0",
+          "threadpoolctl": "3.7.0",
+          "tiktoken": "0.14.0",
+          "tilelang": "0.1.12",
+          "tokenizers": "0.23.3",
+          "tokenspeed-mla": "0.2.15",
+          "tokenspeed-triton": "3.9.10.post20261008",
+          "tomli": "2.4.0",
+          "torch": "2.13.0",
+          "torch_c_dlpack_ext": "0.1.5",
+          "torchaudio": "2.11.0",
+          "torchcodec": "0.17.0",
+          "torchvision": "0.28.0",
+          "tqdm": "4.70.1",
+          "transformers": "5.19.0",
+          "triton": "3.7.1",
+          "truststore": "0.10.5",
+          "typer": "0.27.3",
+          "typing-inspection": "0.4.4",
+          "typing_extensions": "4.16.0",
+          "tzdata": "2026.5",
+          "umap-learn": "0.5.12",
+          "urllib3": "2.8.0",
+          "uvicorn": "0.54.0",
+          "uvloop": "0.23.0",
+          "vllm": "0.32.0",
+          "watchdog": "6.0.0",
+          "watchfiles": "1.3.0",
+          "websockets": "17.3",
+          "wheel": "0.46.3",
+          "xgrammar": "0.2.8",
+          "yarl": "1.25.1",
+          "z3-solver": "4.15.4.0",
+          "zipp": "3.23.0"
+        },
+        "engine_kwargs": {
+          "/mnt/models/gpt-oss-120b": {
+            "max_model_len": 32768,
+            "max_num_batched_tokens": 8192,
+            "max_num_seqs": 1024,
+            "enable_prefix_caching": true,
+            "enforce_eager": false,
+            "tensor_parallel_size": 2,
+            "gpu_memory_utilization": 0.85,
+            "limit_mm_per_prompt": {
+              "image": 0,
+              "video": 0
+            },
+            "structured_outputs_config": {
+              "backend": "xgrammar",
+              "disable_any_whitespace": true
+            },
+            "enable_expert_parallel": true,
+            "language_model_only": true
+          },
+          "/mnt/models/Qwen3.5-122B-A10B-FP8": {
+            "max_model_len": 32768,
+            "max_num_batched_tokens": 8192,
+            "max_num_seqs": 256,
+            "enable_prefix_caching": true,
+            "enforce_eager": false,
+            "tensor_parallel_size": 2,
+            "gpu_memory_utilization": 0.85,
+            "limit_mm_per_prompt": {
+              "image": 0,
+              "video": 0
+            },
+            "structured_outputs_config": {
+              "backend": "xgrammar",
+              "disable_any_whitespace": true
+            },
+            "enable_expert_parallel": true,
+            "language_model_only": true,
+            "speculative_config": {
+              "method": "mtp",
+              "num_speculative_tokens": 3
+            }
+          },
+          "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+            "max_model_len": 32768,
+            "max_num_batched_tokens": 8192,
+            "max_num_seqs": 256,
+            "enable_prefix_caching": true,
+            "enforce_eager": false,
+            "tensor_parallel_size": 2,
+            "gpu_memory_utilization": 0.85,
+            "limit_mm_per_prompt": {
+              "image": 0,
+              "video": 0
+            },
+            "structured_outputs_config": {
+              "backend": "xgrammar",
+              "disable_any_whitespace": true
+            },
+            "kv_cache_dtype": "fp8",
+            "mamba_ssm_cache_dtype": "float32",
+            "enable_expert_parallel": true,
+            "speculative_config": {
+              "method": "mtp",
+              "num_speculative_tokens": 3
+            }
+          }
+        },
+        "usage_log": "/mnt/abiss/runs/r5_generation_2026-11-09/usage/spider_test_three_models.jsonl",
+        "trace_log": "/mnt/abiss/runs/r5_generation_2026-11-09/traces/spider_test_three_models.jsonl",
+        "sampling_sources": {
+          "/mnt/models/gpt-oss-120b": {
+            "source": "generation_config.json",
+            "overrides": {
+              "temperature": 1,
+              "top_p": 1
+            }
+          },
+          "/mnt/models/Qwen3.5-122B-A10B-FP8": {
+            "source": "generation_config.json and model card",
+            "overrides": {
+              "temperature": 1,
+              "top_p": 0.95,
+              "top_k": 20,
+              "min_p": 0,
+              "presence_penalty": 1.5,
+              "repetition_penalty": 1
+            }
+          },
+          "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+            "source": "generation_config.json",
+            "overrides": {
+              "temperature": 1,
+              "top_p": 0.95
+            }
+          }
+        },
+        "run_config": {
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "machine_file": null,
+          "machine_sha256": null,
+          "protocol_values": {},
+          "machine_values": {},
+          "replaced_by_flags": [],
+          "arguments": {
+            "allow_environment_change": false,
+            "categories": null,
+            "config": null,
+            "copy_max_tokens": 2048,
+            "db_ids": [
+              "company_1",
+              "company_employee",
+              "company_office",
+              "customer_complaints",
+              "customer_deliveries",
+              "customers_and_orders",
+              "customers_card_transactions",
+              "department_store",
+              "e_commerce",
+              "hr_1",
+              "store_product"
+            ],
+            "db_name": "spider_test",
+            "db_root_path": "/mnt/abiss/data/databases/spider_test/test_databases",
+            "dedup_against": null,
+            "difficulties": null,
+            "generator_max_tokens": 8192,
+            "gpu_memory_utilization": 0.85,
+            "intermediate_results_folder": "/mnt/abiss/runs/r5_generation_2026-11-09/intermediate/spider_test_three_models",
+            "limit_categories": false,
+            "machine": null,
+            "model_names": [
+              "/mnt/models/gpt-oss-120b",
+              "/mnt/models/Qwen3.5-122B-A10B-FP8",
+              "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+            ],
+            "n_samples": 1,
+            "output_path": "/mnt/abiss/runs/r5_generation_2026-11-09/questions/spider_test_three_models.json",
+            "quantization": null,
+            "resume": true,
+            "sampling_overrides": "/mnt/abiss/code/configs/sampling_v2.json",
+            "seed": 42,
+            "sleep_level": 1,
+            "styles": [
+              "formal",
+              "colloquial",
+              "interrogative"
+            ],
+            "tensor_parallel_size": 2,
+            "validator_max_tokens": 8192,
+            "verbose": true
+          }
+        },
+        "allow_environment_change": false
+      }
+    ]
+  }
+}

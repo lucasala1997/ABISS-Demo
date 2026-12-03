@@ -1,0 +1,13 @@
+original_column_name,column_name,column_description,data_format,value_description
+purchase_order_id,purchase order id,unique identifier of the purchase order,integer,
+po_number,po number,purchase order reference,text,format: PO-2025-NNNN
+supplier_id,supplier id,supplier the order was placed with,integer,
+component_id,component id,component ordered (one component per order),integer,
+order_date,order date,date the order was placed,date,format: YYYY-MM-DD
+expected_date,expected date,delivery date promised by the supplier,date,format: YYYY-MM-DD
+received_date,received date,date the goods arrived in the warehouse,date,format: YYYY-MM-DD; NULL if nothing arrived; for partially_received orders it is the first delivery
+quantity_ordered,quantity ordered,units ordered,integer,
+quantity_received,quantity received,units that actually arrived,integer,0 if nothing arrived; may be lower or slightly higher than quantity_ordered
+unit_price,unit price,"price per unit agreed on the order, in EUR",real,not the standard cost
+total_amount,total amount,"quantity_ordered * unit_price, in EUR, VAT excluded",real,"based on the quantity ordered, not on the quantity received; shipping not included"
+status,status,order status (status at the snapshot date 2025-12-15),text,"open, partially_received, received, cancelled"

@@ -1,0 +1,22 @@
+2026-11-21 05:55:54,743 - utils.model_configs - INFO - Sampling values for /home/luca-sala/abiss-live/models/gpt-oss-120b (/home/luca-sala/abiss-live/models/gpt-oss-120b/generation_config.json): {'temperature': 1.0, 'top_p': 1.0, 'max_tokens': 8192, 'seed': 42}
+2026-11-21 05:55:54,752 - utils.model_configs - INFO - Sampling values for /home/luca-sala/abiss-live/models/gpt-oss-120b (/home/luca-sala/abiss-live/models/gpt-oss-120b/generation_config.json): {'temperature': 1.0, 'top_p': 1.0, 'max_tokens': 8192, 'seed': 42}
+Check Duplicate Validation:   0%|          | 0/4 [00:00<?, ?it/s]Check Duplicate Validation: 100%|██████████| 4/4 [00:00<00:00, 3009.91it/s]
+SQL Executability Validation:   0%|          | 0/5 [00:00<?, ?it/s]2026-11-21 05:56:15,198 - validators.sql_executability - INFO - [SQLExecutability] Removing question (db_id=bikeshare_toy): reference SQL returned no rows | 'Show the stations and bikes that have status active.'
+2026-11-21 05:56:15,199 - validators.sql_executability - INFO - [SQLExecutability] Removing question (db_id=bikeshare_toy): reference SQL error: You can only execute one statement at a time. | 'Show the stations and bikes that have status active.'
+SQL Executability Validation: 100%|██████████| 5/5 [00:00<00:00, 80.82it/s]
+2026-11-21 05:56:25,541 - validators.information_sufficiency - INFO - [information_sufficiency] 3 of 3 questions kept: reached by a council model whose attempt counts
+2026-11-21 05:56:25,541 - validators.information_sufficiency - INFO - [information_sufficiency] Answerable (Without Evidence): 1 checked, 1 reached, 0 removed
+2026-11-21 05:56:25,541 - validators.information_sufficiency - INFO - [information_sufficiency] Lexical Vagueness: 2 checked, 2 reached, 0 removed
+2026-11-21 05:56:41,347 - validators.category_consistency - INFO - [CategoryConsistency] Lexical Vagueness: questions take the shape(s) [(False, True, True, True)]
+2026-11-21 05:56:41,347 - validators.category_consistency - INFO - [CategoryConsistency] Missing Schema Elements (Missing Relationships): questions take the shape(s) [(False, True, False, False)]
+2026-11-21 05:56:41,347 - validators.category_consistency - INFO - [CategoryConsistency] Conflicting Knowledge: questions take the shape(s) [(True, True, True, True)]
+2026-11-21 05:56:41,347 - validators.category_consistency - INFO - [CategoryConsistency] Improper Question: questions take the shape(s) [(False, True, False, False)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Missing External Knowledge: questions take the shape(s) [(False, True, False, False)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Missing Schema Elements (Missing Entities or Attributes): questions take the shape(s) [(False, True, False, False)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Missing User Knowledge: questions take the shape(s) [(False, True, True, True)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Semantic Mapping Ambiguity (Entity Ambiguity): questions take the shape(s) [(False, True, True, True)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Semantic Mapping Ambiguity (Lexical Overlap): questions take the shape(s) [(False, True, True, True)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Structure Ambiguity (Attachment Ambiguity): questions take the shape(s) [(False, True, True, True)]
+2026-11-21 05:56:41,348 - validators.category_consistency - INFO - [CategoryConsistency] Structure Ambiguity (Scope Ambiguity): questions take the shape(s) [(False, True, True, True)]
+2026-11-21 05:56:41,353 - validators.category_consistency - INFO - [CategoryConsistency] 1 Lexical Vagueness questions not compared with Conflicting Knowledge: its questions take another shape
+2026-11-21 05:56:49,815 - validators.category_consistency - INFO - [CategoryConsistency] /home/luca-sala/abiss-live/models/gpt-oss-120b: 0 of 8 first answers named the competitor, 0 repeated with the order swapped

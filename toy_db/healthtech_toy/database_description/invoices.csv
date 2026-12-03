@@ -1,0 +1,11 @@
+original_column_name,column_name,column_description,data_format,value_description
+invoice_id,invoice id,unique identifier of the invoice,integer,
+invoice_number,invoice number,fiscal invoice number,text,format: FT-2025-NNNN
+contract_id,contract id,contract being invoiced,integer,
+invoice_type,invoice type,what is invoiced,text,one_off = licences or devices; recurring = monthly fee for one billing period
+issue_date,issue date,date the invoice was issued,date,format: YYYY-MM-DD
+due_date,due date,payment due date,date,"format: YYYY-MM-DD; 30 days private, 60 days public"
+paid_date,paid date,date the payment was received,date,format: YYYY-MM-DD; NULL if unpaid
+amount,amount,"invoice amount in EUR, VAT excluded",real,
+vat_amount,VAT amount,VAT charged on the invoice in EUR (22%),real,amount + vat_amount = gross total
+status,status,payment status (status at the snapshot date 2025-12-15),text,"paid, pending (not yet due), overdue, cancelled"

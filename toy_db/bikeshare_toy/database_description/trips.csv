@@ -1,0 +1,11 @@
+original_column_name,column_name,column_description,data_format,value_description
+trip_id,trip id,unique identifier of the trip,integer,
+bike_id,bike id,bike used for the trip,integer,
+member_id,member id,member who made the trip,integer,
+start_station_id,start station id,station where the trip started (bike unlocked),integer,
+end_station_id,end station id,station where the trip ended (bike docked),integer,equal to start_station_id for round trips
+start_time,start time,date and time the bike was unlocked,datetime,"format: YYYY-MM-DD HH:MM:SS, local time"
+end_time,end time,date and time the bike was docked,datetime,"format: YYYY-MM-DD HH:MM:SS, local time"
+duration_min,duration,"trip duration in minutes, stops included",integer,
+distance_km,distance,"distance ridden in kilometres, from the bike GPS",real,
+fee,trip fee,"amount charged to the member for this trip, in EUR",real,"pay_per_ride: unlock 1.00 + per minute; monthly/annual: first 30 min included, then 0.50 per extra 30 min; e-bikes cost more"

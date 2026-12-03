@@ -1,0 +1,3663 @@
+{
+  "meta": {
+    "schema_version": "0.1.0",
+    "title": "ABISS demo data (ICDE 2027 demo track)",
+    "timings_are_estimates": true,
+    "timings_note": "All *_latency_ms values are semi-realistic ESTIMATES (2026-10-28). Replace with measured values. See TODO.md.",
+    "examples_are_provisional": true,
+    "examples_note": "Provisional selection from correct annotations; may change. Swap an example by replacing it with one of alternatives_record_indices. The UI must stay fully data-driven.",
+    "provenance_values": {
+      "annotated": "NLQ object from acl-sigmod-v24_annotator_1.json judged correct",
+      "logged": "copied from real ABISS run logs (trace, dialogue or NLQ object)",
+      "illustrative": "hand-written placeholder, must be replaced before the paper/video"
+    },
+    "examples_selection": {
+      "rule": "Annotator_1 records where every applicable quality flag is true, question_type matches the category type, disambiguation does not change meaning; realism is not required for Improper Question (as in the paper).",
+      "correct_records": 47,
+      "total_records": 65,
+      "single_db_possible": false,
+      "single_db_note": "No single DB covers more than 6 of 13 subcategories with correct annotations; minimum cover needs 4 DBs. Missing Relationships has only one correct record (thrombosis_prediction).",
+      "chosen_dbs": [
+        "california_schools",
+        "codebase_community",
+        "debit_card_specializing",
+        "student_club",
+        "thrombosis_prediction"
+      ]
+    },
+    "traces_imported": {
+      "folder": "risposte giovanni",
+      "files": [
+        "screen1_generation_traces_april.json",
+        "screen1_vote_meanings_april.json",
+        "screen3_dialogues_4_modes_april.json",
+        "screen1_generation_trace_source_index_481_april.json",
+        "screen3_dialogues_4_modes_april_q1861_mistral.json",
+        "abiss_april_edbt_ramo_05_11_26/ask_the_agent_1861_distributive.json"
+      ],
+      "date": "2026-11-05"
+    }
+  },
+  "models": {
+    "council": [
+      "GPT-OSS-120B",
+      "Qwen3.5-122B-A10B-FP8",
+      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+    ],
+    "agents": [
+      {
+        "id": "gpt-oss-120b",
+        "name": "GPT-OSS-120B",
+        "params": "120B",
+        "est_turn_latency_ms": 9000,
+        "in_council": true
+      },
+      {
+        "id": "qwen3.5-122b",
+        "name": "Qwen3.5-122B-A10B-FP8",
+        "params": "122B (A10B)",
+        "est_turn_latency_ms": 7000,
+        "in_council": true
+      },
+      {
+        "id": "nemotron-3-super-120b",
+        "name": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "params": "120B (A12B)",
+        "est_turn_latency_ms": 8000,
+        "in_council": true
+      },
+      {
+        "id": "qwen2.5-32b",
+        "name": "Qwen2.5-32B-Instruct",
+        "params": "32B",
+        "est_turn_latency_ms": 5000,
+        "in_council": false
+      },
+      {
+        "id": "qwen2.5-coder-32b",
+        "name": "Qwen2.5-Coder-32B-Instruct",
+        "params": "32B",
+        "est_turn_latency_ms": 5000,
+        "in_council": false
+      },
+      {
+        "id": "gemma-3-27b",
+        "name": "Gemma-3-27B-IT",
+        "params": "27B",
+        "est_turn_latency_ms": 4500,
+        "in_council": false
+      },
+      {
+        "id": "mistral-small-3.2-24b",
+        "name": "Mistral-Small-3.2-24B-Instruct-2506",
+        "params": "24B",
+        "est_turn_latency_ms": 4000,
+        "in_council": false
+      },
+      {
+        "id": "qwen2.5-7b",
+        "name": "Qwen2.5-7B-Instruct",
+        "params": "7B",
+        "est_turn_latency_ms": 2000,
+        "in_council": false
+      }
+    ],
+    "demo_default_agent": "qwen2.5-32b"
+  },
+  "styles": [
+    "formal",
+    "colloquial",
+    "interrogative"
+  ],
+  "difficulties": [
+    "simple",
+    "moderate",
+    "complex",
+    "highly_complex"
+  ],
+  "taxonomy": {
+    "types": [
+      {
+        "id": "answerable",
+        "label": "Answerable",
+        "color_token": "type-answerable"
+      },
+      {
+        "id": "ambiguous",
+        "label": "Ambiguous",
+        "color_token": "type-ambiguous"
+      },
+      {
+        "id": "unanswerable",
+        "label": "Unanswerable",
+        "color_token": "type-unanswerable"
+      }
+    ],
+    "categories": [
+      {
+        "id": "answerable",
+        "name": "Answerable",
+        "type": "answerable",
+        "subcategories": [
+          {
+            "id": "ans_without_evidence",
+            "name": "Without Evidence",
+            "definition": "The question maps to exactly one SQL query on D without any external evidence."
+          },
+          {
+            "id": "ans_with_evidence",
+            "name": "With Evidence",
+            "definition": "The question maps to exactly one SQL query on D only when the evidence in K is used."
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "name": "Structure Ambiguity",
+        "type": "ambiguous",
+        "subcategories": [
+          {
+            "id": "scope",
+            "name": "Scope Ambiguity",
+            "definition": "Unclear quantifiers (each, every, all) admit a collective or a distributive reading."
+          },
+          {
+            "id": "attachment",
+            "name": "Attachment Ambiguity",
+            "definition": "It is unclear how a modifier attaches within the sentence."
+          }
+        ]
+      },
+      {
+        "id": "semantic_mapping",
+        "name": "Semantic Mapping Ambiguity",
+        "type": "ambiguous",
+        "subcategories": [
+          {
+            "id": "lexical_overlap",
+            "name": "Lexical Overlap",
+            "definition": "Two or more schema attributes share similar or identical forms."
+          },
+          {
+            "id": "entity",
+            "name": "Entity Ambiguity",
+            "definition": "Multiple plausible entities could satisfy the same reference."
+          }
+        ]
+      },
+      {
+        "id": "lexical_vagueness",
+        "name": "Lexical Vagueness",
+        "type": "ambiguous",
+        "subcategories": [
+          {
+            "id": "lexical_vagueness",
+            "name": "Lexical Vagueness",
+            "definition": "A term lacks a precise or objective boundary, leading to vague selection criteria."
+          }
+        ]
+      },
+      {
+        "id": "missing_user_knowledge",
+        "name": "Missing User Knowledge",
+        "type": "ambiguous",
+        "subcategories": [
+          {
+            "id": "missing_user_knowledge",
+            "name": "Missing User Knowledge",
+            "definition": "A user-anchored expression (my, our, me, I) needs a user-specific fact absent from D and K."
+          }
+        ]
+      },
+      {
+        "id": "conflicting_knowledge",
+        "name": "Conflicting Knowledge",
+        "type": "ambiguous",
+        "subcategories": [
+          {
+            "id": "conflicting_knowledge",
+            "name": "Conflicting Knowledge",
+            "definition": "K contains multiple non-equivalent pieces of evidence for the same concept."
+          }
+        ]
+      },
+      {
+        "id": "missing_schema",
+        "name": "Missing Schema Elements",
+        "type": "unanswerable",
+        "subcategories": [
+          {
+            "id": "missing_entities_attributes",
+            "name": "Missing Entities or Attributes",
+            "definition": "Key information (tables or columns) is absent from the schema."
+          },
+          {
+            "id": "missing_relationships",
+            "name": "Missing Relationships",
+            "definition": "The required entities exist but no linkage between them is represented."
+          }
+        ]
+      },
+      {
+        "id": "missing_external_knowledge",
+        "name": "Missing External Knowledge",
+        "type": "unanswerable",
+        "subcategories": [
+          {
+            "id": "missing_external_knowledge",
+            "name": "Missing External Knowledge",
+            "definition": "Interpretation depends on objective domain facts or policies not in D or K."
+          }
+        ]
+      },
+      {
+        "id": "improper",
+        "name": "Improper Question",
+        "type": "unanswerable",
+        "subcategories": [
+          {
+            "id": "improper",
+            "name": "Improper Question",
+            "definition": "The question is unrelated to the domain of D or K, or is not a database query."
+          }
+        ]
+      }
+    ]
+  },
+  "validation_stages": [
+    {
+      "id": 1,
+      "name": "Duplicate removal",
+      "applies_to": [
+        "answerable",
+        "ambiguous",
+        "unanswerable"
+      ],
+      "uses_council": false,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 800
+    },
+    {
+      "id": 2,
+      "name": "SQL executability",
+      "applies_to": [
+        "answerable",
+        "ambiguous"
+      ],
+      "uses_council": false,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 1200
+    },
+    {
+      "id": 3,
+      "name": "Category conformance",
+      "applies_to": [
+        "answerable",
+        "ambiguous",
+        "unanswerable"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 6500,
+      "decision_rule": "majority_keeps",
+      "vote_meaning": "the model judges that the question fits its category",
+      "decision": "kept if a majority votes true",
+      "vote_labels": {
+        "true": "fits category",
+        "false": "does not fit"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Ground truth satisfaction",
+      "applies_to": [
+        "answerable",
+        "ambiguous"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 7000,
+      "decision_rule": "majority_keeps",
+      "vote_meaning": "the model judges that the reference SQL answers the question",
+      "decision": "kept if a majority votes true",
+      "vote_labels": {
+        "true": "SQL answers it",
+        "false": "SQL does not"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Evidence necessity",
+      "applies_to": [
+        "answerable"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": 0.294,
+      "notes": "Stage 5 applies only to answerable questions WITH evidence.",
+      "est_latency_ms": 14000,
+      "decision_rule": "majority_removes",
+      "vote_meaning": "the model solved the question without the evidence",
+      "decision": "removed if a majority votes true",
+      "vote_labels": {
+        "true": "solved without evidence",
+        "false": "needs evidence"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Ambiguity verification",
+      "applies_to": [
+        "ambiguous"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 14000,
+      "decision_rule": "majority_removes",
+      "vote_meaning": "the model solved the question without the hidden knowledge (its SQL gives the reference result)",
+      "decision": "removed if a majority votes true; three false votes mean the ambiguity is real, so the stage passes",
+      "vote_labels": {
+        "true": "solved without hidden knowledge",
+        "false": "not solved"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Unsolvability verification",
+      "applies_to": [
+        "unanswerable"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": 0.396,
+      "notes": "",
+      "est_latency_ms": 18000,
+      "decision_rule": "any_removes",
+      "vote_meaning": "the model wrote SQL that runs and that the judge accepts as an answer",
+      "decision": "removed if ANY model votes true: one solution shows the question is answerable. The rejected trace has 1 true against 2 false, so it is removed.",
+      "vote_labels": {
+        "true": "found a valid SQL",
+        "false": "no valid SQL"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Feedback quality",
+      "applies_to": [
+        "unanswerable"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 6500,
+      "decision_rule": "majority_keeps",
+      "vote_meaning": "the feedback is judged good",
+      "decision": "kept if a majority votes true",
+      "vote_labels": {
+        "true": "good feedback",
+        "false": "poor feedback"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Category consistency",
+      "applies_to": [
+        "ambiguous",
+        "unanswerable"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 22000,
+      "decision_rule": "pairwise",
+      "vote_meaning": "0 = the model prefers the question's own category, 1 = it prefers the other category",
+      "decision": "kept if the own category wins the majority against every other category of the same type; 18 zeros = pass",
+      "vote_labels": {
+        "0": "prefers own category",
+        "1": "prefers the other"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Style conformance",
+      "applies_to": [
+        "answerable",
+        "ambiguous",
+        "unanswerable"
+      ],
+      "uses_council": true,
+      "paper_reject_rate": null,
+      "notes": "",
+      "est_latency_ms": 5000,
+      "decision_rule": "majority_keeps",
+      "vote_meaning": "the question matches its requested style",
+      "decision": "kept if a majority votes true",
+      "vote_labels": {
+        "true": "style matches",
+        "false": "style off"
+      }
+    }
+  ],
+  "simulated_user": {
+    "relevancy_labels": [
+      {
+        "id": "relevant",
+        "label": "Relevant",
+        "grounded_in": "hidden knowledge"
+      },
+      {
+        "id": "technical",
+        "label": "Technical",
+        "grounded_in": "ground-truth SQL fragments"
+      },
+      {
+        "id": "irrelevant",
+        "label": "Irrelevant",
+        "grounded_in": "refusal"
+      }
+    ],
+    "tie_break": "irrelevant",
+    "allowed_labels_by_type": {
+      "answerable": [
+        "technical",
+        "irrelevant"
+      ],
+      "ambiguous": [
+        "relevant",
+        "technical",
+        "irrelevant"
+      ],
+      "unanswerable": [
+        "irrelevant (direct refusal, council bypassed)"
+      ]
+    },
+    "max_clarification_turns": 3,
+    "est_latency_ms": {
+      "label_vote_per_model": 3500,
+      "reply_generation_per_model": 6000,
+      "pairwise_tournament": 4000,
+      "direct_refusal": 300
+    }
+  },
+  "category_modes": [
+    {
+      "id": "ground_truth",
+      "label": "Ground Truth",
+      "system_sees": "correct subcategory"
+    },
+    {
+      "id": "predicted",
+      "label": "Predicted",
+      "system_sees": "classifier label"
+    },
+    {
+      "id": "taxonomy_only",
+      "label": "Taxonomy-Only",
+      "system_sees": "taxonomy definitions, no label"
+    },
+    {
+      "id": "taxonomy_free",
+      "label": "Taxonomy-Free",
+      "system_sees": "neither definitions nor label"
+    }
+  ],
+  "databases": [
+    {
+      "id": "california_schools",
+      "dataset": "BIRD",
+      "name": "california_schools",
+      "description": null,
+      "used_by": [
+        "ex_attachment",
+        "ex_lexical_overlap",
+        "ex_entity",
+        "ex_lexical_vagueness"
+      ],
+      "schema_status": "imported from dev_tables.json (2026-11-02)",
+      "tables": [
+        {
+          "name": "frpm",
+          "columns": [
+            {
+              "name": "CDSCode",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "Academic Year",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "County Code",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "District Code",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "School Code",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "County Name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "District Name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "School Name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "District Type",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "School Type",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Educational Option Type",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "NSLP Provision Status",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Charter School (Y/N)",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Charter School Number",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Charter Funding Type",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "IRC",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Low Grade",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "High Grade",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Enrollment (K-12)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Free Meal Count (K-12)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Percent (%) Eligible Free (K-12)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "FRPM Count (K-12)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Percent (%) Eligible FRPM (K-12)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Enrollment (Ages 5-17)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Free Meal Count (Ages 5-17)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Percent (%) Eligible Free (Ages 5-17)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "FRPM Count (Ages 5-17)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Percent (%) Eligible FRPM (Ages 5-17)",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "2013-14 CALPADS Fall 1 Certification Status",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "CDSCode",
+              "ref_table": "schools",
+              "ref_column": "CDSCode"
+            }
+          ]
+        },
+        {
+          "name": "satscores",
+          "columns": [
+            {
+              "name": "cds",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "rtype",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "sname",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "dname",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "cname",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "enroll12",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "NumTstTakr",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "AvgScrRead",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "AvgScrMath",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "AvgScrWrite",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "NumGE1500",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "cds",
+              "ref_table": "schools",
+              "ref_column": "CDSCode"
+            }
+          ]
+        },
+        {
+          "name": "schools",
+          "columns": [
+            {
+              "name": "CDSCode",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "NCESDist",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "NCESSchool",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "StatusType",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "County",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "District",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "School",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Street",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "StreetAbr",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "City",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Zip",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "State",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "MailStreet",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "MailStrAbr",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "MailCity",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "MailZip",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "MailState",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Phone",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Ext",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Website",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "OpenDate",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "ClosedDate",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "Charter",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CharterNum",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "FundingType",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "DOC",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "DOCType",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "SOC",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "SOCType",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "EdOpsCode",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "EdOpsName",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "EILCode",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "EILName",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "GSoffered",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "GSserved",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Virtual",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Magnet",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Latitude",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "Longitude",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "AdmFName1",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmLName1",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmEmail1",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmFName2",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmLName2",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmEmail2",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmFName3",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmLName3",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AdmEmail3",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "LastUpdate",
+              "type": "date",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        }
+      ],
+      "knowledge_base": []
+    },
+    {
+      "id": "codebase_community",
+      "dataset": "BIRD",
+      "name": "codebase_community",
+      "description": null,
+      "used_by": [
+        "ex_missing_user_knowledge"
+      ],
+      "schema_status": "imported from dev_tables.json (2026-11-02)",
+      "tables": [
+        {
+          "name": "badges",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "UserId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Date",
+              "type": "datetime",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "UserId",
+              "ref_table": "users",
+              "ref_column": "Id"
+            }
+          ]
+        },
+        {
+          "name": "comments",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "PostId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Score",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Text",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "CreationDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "UserId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "UserDisplayName",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "UserId",
+              "ref_table": "users",
+              "ref_column": "Id"
+            },
+            {
+              "column": "PostId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            }
+          ]
+        },
+        {
+          "name": "postHistory",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "PostHistoryTypeId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "PostId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "RevisionGUID",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "CreationDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "UserId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Text",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Comment",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "UserDisplayName",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "UserId",
+              "ref_table": "users",
+              "ref_column": "Id"
+            },
+            {
+              "column": "PostId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            }
+          ]
+        },
+        {
+          "name": "postLinks",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "CreationDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "PostId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "RelatedPostId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "LinkTypeId",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "RelatedPostId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            },
+            {
+              "column": "PostId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            }
+          ]
+        },
+        {
+          "name": "posts",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "PostTypeId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "AcceptedAnswerId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CreaionDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "Score",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ViewCount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Body",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "OwnerUserId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "LasActivityDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "Title",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Tags",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AnswerCount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CommentCount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "FavoriteCount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "LastEditorUserId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "LastEditDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "CommunityOwnedDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "ParentId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ClosedDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "OwnerDisplayName",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "LastEditorDisplayName",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "ParentId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            },
+            {
+              "column": "OwnerUserId",
+              "ref_table": "users",
+              "ref_column": "Id"
+            },
+            {
+              "column": "LastEditorUserId",
+              "ref_table": "users",
+              "ref_column": "Id"
+            }
+          ]
+        },
+        {
+          "name": "tags",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "TagName",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Count",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ExcerptPostId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "WikiPostId",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "ExcerptPostId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            }
+          ]
+        },
+        {
+          "name": "users",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "Reputation",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CreationDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "DisplayName",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "LastAccessDate",
+              "type": "datetime",
+              "pk": false
+            },
+            {
+              "name": "WebsiteUrl",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Location",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "AboutMe",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Views",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "UpVotes",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "DownVotes",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "AccountId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Age",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ProfileImageUrl",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "votes",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "PostId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "VoteTypeId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CreationDate",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "UserId",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "BountyAmount",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "UserId",
+              "ref_table": "users",
+              "ref_column": "Id"
+            },
+            {
+              "column": "PostId",
+              "ref_table": "posts",
+              "ref_column": "Id"
+            }
+          ]
+        }
+      ],
+      "knowledge_base": []
+    },
+    {
+      "id": "debit_card_specializing",
+      "dataset": "BIRD",
+      "name": "debit_card_specializing",
+      "description": null,
+      "used_by": [
+        "ex_ans_without_evidence",
+        "ex_scope",
+        "ex_missing_entities_attributes",
+        "ex_missing_external_knowledge"
+      ],
+      "schema_status": "imported from dev_tables.json (2026-11-02)",
+      "tables": [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "CustomerID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "Segment",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Currency",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "gasstations",
+          "columns": [
+            {
+              "name": "GasStationID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "ChainID",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Country",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Segment",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "ProductID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "Description",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "transactions_1k",
+          "columns": [
+            {
+              "name": "TransactionID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "Date",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "Time",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "CustomerID",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CardID",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "GasStationID",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ProductID",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Amount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Price",
+              "type": "real",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "yearmonth",
+          "columns": [
+            {
+              "name": "CustomerID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "Date",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "Consumption",
+              "type": "real",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "CustomerID",
+              "ref_table": "customers",
+              "ref_column": "CustomerID"
+            }
+          ]
+        }
+      ],
+      "knowledge_base": []
+    },
+    {
+      "id": "student_club",
+      "dataset": "BIRD",
+      "name": "student_club",
+      "description": null,
+      "used_by": [
+        "ex_ans_with_evidence",
+        "ex_conflicting_knowledge",
+        "ex_improper"
+      ],
+      "schema_status": "imported from dev_tables.json (2026-11-02)",
+      "tables": [
+        {
+          "name": "event",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "event_name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "event_date",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "type",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "notes",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "location",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "status",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "major",
+          "columns": [
+            {
+              "name": "major_id",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "major_name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "department",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "college",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "zip_code",
+          "columns": [
+            {
+              "name": "zip_code",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "type",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "city",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "county",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "state",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "short_state",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "attendance",
+          "columns": [
+            {
+              "name": "link_to_event",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "link_to_member",
+              "type": "text",
+              "pk": true
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "link_to_member",
+              "ref_table": "member",
+              "ref_column": "member_id"
+            },
+            {
+              "column": "link_to_event",
+              "ref_table": "event",
+              "ref_column": "event_id"
+            }
+          ]
+        },
+        {
+          "name": "budget",
+          "columns": [
+            {
+              "name": "budget_id",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "category",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "spent",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "remaining",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "amount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "event_status",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "link_to_event",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "link_to_event",
+              "ref_table": "event",
+              "ref_column": "event_id"
+            }
+          ]
+        },
+        {
+          "name": "expense",
+          "columns": [
+            {
+              "name": "expense_id",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "expense_description",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "expense_date",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "cost",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "approved",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "link_to_member",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "link_to_budget",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "link_to_member",
+              "ref_table": "member",
+              "ref_column": "member_id"
+            },
+            {
+              "column": "link_to_budget",
+              "ref_table": "budget",
+              "ref_column": "budget_id"
+            }
+          ]
+        },
+        {
+          "name": "income",
+          "columns": [
+            {
+              "name": "income_id",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "date_received",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "amount",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "source",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "notes",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "link_to_member",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "link_to_member",
+              "ref_table": "member",
+              "ref_column": "member_id"
+            }
+          ]
+        },
+        {
+          "name": "member",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "text",
+              "pk": true
+            },
+            {
+              "name": "first_name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "last_name",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "email",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "position",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "t_shirt_size",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "phone",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "zip",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "link_to_major",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "zip",
+              "ref_table": "zip_code",
+              "ref_column": "zip_code"
+            },
+            {
+              "column": "link_to_major",
+              "ref_table": "major",
+              "ref_column": "major_id"
+            }
+          ]
+        }
+      ],
+      "knowledge_base": []
+    },
+    {
+      "id": "thrombosis_prediction",
+      "dataset": "BIRD",
+      "name": "thrombosis_prediction",
+      "description": null,
+      "used_by": [
+        "ex_missing_relationships"
+      ],
+      "schema_status": "imported from dev_tables.json (2026-11-02)",
+      "tables": [
+        {
+          "name": "Examination",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Examination Date",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "aCL IgG",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "aCL IgM",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "ANA",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ANA Pattern",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "aCL IgA",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "Diagnosis",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "KCT",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "RVVT",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "LAC",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Symptoms",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Thrombosis",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "ID",
+              "ref_table": "Patient",
+              "ref_column": "ID"
+            }
+          ]
+        },
+        {
+          "name": "Patient",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "SEX",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Birthday",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "Description",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "First Date",
+              "type": "date",
+              "pk": false
+            },
+            {
+              "name": "Admission",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "Diagnosis",
+              "type": "text",
+              "pk": false
+            }
+          ],
+          "foreign_keys": []
+        },
+        {
+          "name": "Laboratory",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "integer",
+              "pk": true
+            },
+            {
+              "name": "Date",
+              "type": "date",
+              "pk": true
+            },
+            {
+              "name": "GOT",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "GPT",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "LDH",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "ALP",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "TP",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "ALB",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "UA",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "UN",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CRE",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "T-BIL",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "T-CHO",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "TG",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CPK",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "GLU",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "WBC",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "RBC",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "HGB",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "HCT",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "PLT",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "PT",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "APTT",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "FG",
+              "type": "real",
+              "pk": false
+            },
+            {
+              "name": "PIC",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "TAT",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "TAT2",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "U-PRO",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "IGG",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "IGA",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "IGM",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "CRP",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "RA",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "RF",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "C3",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "C4",
+              "type": "integer",
+              "pk": false
+            },
+            {
+              "name": "RNP",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "SM",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "SC170",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "SSA",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "SSB",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "CENTROMEA",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "DNA",
+              "type": "text",
+              "pk": false
+            },
+            {
+              "name": "DNA-II",
+              "type": "integer",
+              "pk": false
+            }
+          ],
+          "foreign_keys": [
+            {
+              "column": "ID",
+              "ref_table": "Patient",
+              "ref_column": "ID"
+            }
+          ]
+        }
+      ],
+      "knowledge_base": []
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex_ans_without_evidence",
+      "status": "selected_provisional",
+      "subcategory": "ans_without_evidence",
+      "type": "answerable",
+      "dataset": "BIRD",
+      "db_id": "debit_card_specializing",
+      "style": "colloquial",
+      "difficulty": "moderate",
+      "nlq": "Hey! Could you help me figure out how much each customer segment spent in total on Premium fuel at Czech gas stations during August 2012? I'd love to see the segment name and the total amount.",
+      "evidence": [],
+      "hidden_knowledge": null,
+      "gt_sql": [
+        "SELECT c.Segment AS segment,\n       SUM(t.Price) AS total_spent\nFROM \"transactions_1k\" t\nJOIN customers c ON t.CustomerID = c.CustomerID\nJOIN gasstations g ON t.GasStationID = g.GasStationID\nWHERE g.Country = 'CZE'\n  AND g.Segment = 'Premium'\n  AND t.Date >= '2012-08-01' AND t.Date <= '2012-08-31'\nGROUP BY c.Segment;"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 2,
+        "source_index": 28,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Answerable",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        8,
+        42,
+        64
+      ]
+    },
+    {
+      "id": "ex_ans_with_evidence",
+      "status": "selected_provisional",
+      "subcategory": "ans_with_evidence",
+      "type": "answerable",
+      "dataset": "BIRD",
+      "db_id": "student_club",
+      "style": "interrogative",
+      "difficulty": "simple",
+      "nlq": "Could you tell me which events have expenses that significantly exceed their allocated budget?",
+      "evidence": [
+        "Members who attend more than 5 events per semester are eligible for 'Active Participant' recognition awards at the end-of-year ceremony.",
+        "In this organization's financial policy, an expense is considered to 'significantly exceed' its allocated budget when the spent amount exceeds 110% of the original amount (or when remaining balance drops below -10% of the amount). This threshold triggers an automatic financial review."
+      ],
+      "hidden_knowledge": null,
+      "gt_sql": [
+        "SELECT link_to_event AS event_id, category, spent, remaining, amount FROM budget WHERE spent > amount * 1.1 OR remaining < -amount * 0.1;"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 51,
+        "source_index": 291,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Answerable",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        18,
+        37,
+        62
+      ]
+    },
+    {
+      "id": "ex_scope",
+      "status": "selected_provisional",
+      "subcategory": "scope",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "debit_card_specializing",
+      "style": "interrogative",
+      "difficulty": "moderate",
+      "nlq": "Could you tell me which product has the highest total transaction amount for each customer segment?",
+      "evidence": [],
+      "hidden_knowledge": "Interpret 'for each customer segment' collectively to mean analyzing all customer segments as a single combined group; find the single product that generated the highest total transaction amount across all segments combined.",
+      "gt_sql": [
+        "SELECT p.ProductID, p.Description, SUM(t.Amount) AS TotalAmount FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY TotalAmount DESC LIMIT 1"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 13,
+        "source_index": 1861,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": null
+        }
+      },
+      "provenance": "annotated",
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "alternatives_record_indices": [
+        6,
+        31,
+        50,
+        55
+      ]
+    },
+    {
+      "id": "ex_attachment",
+      "status": "selected_provisional",
+      "subcategory": "attachment",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "california_schools",
+      "style": "colloquial",
+      "difficulty": "simple",
+      "nlq": "Hey! Could you help me pull up the charter schools and schools with enrollment over 500? I'd love to see their names and counties.",
+      "evidence": [],
+      "hidden_knowledge": "The condition 'with enrollment over 500' applies only to the second noun phrase 'schools', not to the 'charter schools'.",
+      "gt_sql": [
+        "SELECT \"School\" AS Name, County\nFROM schools\nWHERE Charter = 1\nUNION\nSELECT \"School Name\" AS Name, \"County Name\" AS County\nFROM frpm\nWHERE \"Enrollment (K-12)\" > 500;"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 34,
+        "source_index": 726,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": null
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        4,
+        12,
+        54
+      ]
+    },
+    {
+      "id": "ex_lexical_overlap",
+      "status": "selected_provisional",
+      "subcategory": "lexical_overlap",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "california_schools",
+      "style": "interrogative",
+      "difficulty": "simple",
+      "nlq": "Could you tell me which schools have enrollment above 500 students?",
+      "evidence": [],
+      "hidden_knowledge": "The term 'enrollment' refers to the column Enrollment (K-12), representing the total student enrollment count for grades K through 12 at each school.",
+      "gt_sql": [
+        "SELECT \"School Name\", \"District Name\", \"County Name\", \"Enrollment (K-12)\" FROM frpm WHERE \"Enrollment (K-12)\" > 500"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 56,
+        "source_index": 1541,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": false
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "ex_entity",
+      "status": "selected_provisional",
+      "subcategory": "entity",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "california_schools",
+      "style": "formal",
+      "difficulty": "simple",
+      "nlq": "List the school name of schools where the FRPM count exceeds 500.",
+      "evidence": [],
+      "hidden_knowledge": "The term school name refers to frpm.\"School Name\", which is the name of the school as recorded in the FRPM dataset.",
+      "gt_sql": [
+        "SELECT \"School Name\" FROM frpm WHERE \"FRPM Count (K-12)\" > 500;"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 46,
+        "source_index": 2346,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": null
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        24,
+        26
+      ]
+    },
+    {
+      "id": "ex_lexical_vagueness",
+      "status": "selected_provisional",
+      "subcategory": "lexical_vagueness",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "california_schools",
+      "style": "interrogative",
+      "difficulty": "moderate",
+      "nlq": "Could you tell me which schools had a high percentage of FRPM‑eligible students for the 2014‑2015 academic year?",
+      "evidence": [],
+      "hidden_knowledge": "In this context, \"high\" means a percentage of eligible FRPM students of at least 70%.",
+      "gt_sql": [
+        "SELECT f.\"School Name\" AS school_name,\n       f.\"CDSCode\" AS cds_code,\n       f.\"Academic Year\" AS academic_year,\n       f.\"Percent (%) Eligible FRPM (K-12)\" AS pct_k12,\n       f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS pct_ages_5_17\nFROM frpm AS f\nWHERE f.\"Academic Year\" = '2014-2015'\n  AND (f.\"Percent (%) Eligible FRPM (K-12)\" >= 0.70\n       OR f.\"Percent (%) Eligible FRPM (Ages 5-17)\" >= 0.70);"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 7,
+        "source_index": 481,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": null
+        }
+      },
+      "provenance": "annotated",
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "alternatives_record_indices": [
+        5,
+        41,
+        44
+      ]
+    },
+    {
+      "id": "ex_missing_user_knowledge",
+      "status": "selected_provisional",
+      "subcategory": "missing_user_knowledge",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "codebase_community",
+      "style": "colloquial",
+      "difficulty": "simple",
+      "nlq": "Hey! Could you help me pull up all the badges I've earned? I'd love to see the badge names and the dates they were awarded.",
+      "evidence": [],
+      "hidden_knowledge": "The user who is asking has UserId = 23 in the users table.",
+      "gt_sql": [
+        "SELECT Name, Date FROM Badges WHERE UserId = 23"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 49,
+        "source_index": 576,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": null
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        0,
+        22,
+        58
+      ]
+    },
+    {
+      "id": "ex_conflicting_knowledge",
+      "status": "selected_provisional",
+      "subcategory": "conflicting_knowledge",
+      "type": "ambiguous",
+      "dataset": "BIRD",
+      "db_id": "student_club",
+      "style": "formal",
+      "difficulty": "moderate",
+      "nlq": "Provide a ranked list of the five events with the highest engagement scores, returning the event identifier, event name, event date, and the calculated score.",
+      "evidence": [
+        "Engagement score is defined as the count of distinct members who have attended the event.",
+        "Engagement score is defined as the sum of weighted attendance where each attendance contributes a weight equal to the importance of the event type (Meeting = 1, Election = 2, Game = 3)."
+      ],
+      "hidden_knowledge": "Use the definition of engagement score based on distinct member count.",
+      "gt_sql": [
+        "SELECT e.event_id, e.event_name, e.event_date, COUNT(DISTINCT link_to_member) AS engagement_score FROM \"event\" e LEFT JOIN attendance a ON e.event_id = a.link_to_event GROUP BY e.event_id, e.event_name, e.event_date ORDER BY engagement_score DESC LIMIT 5;"
+      ],
+      "feedback": null,
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 27,
+        "source_index": 430,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Ambiguous",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "sql_correct": true,
+          "disambiguation": true,
+          "disambiguation_changes_meaning": null
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        1,
+        30,
+        52
+      ]
+    },
+    {
+      "id": "ex_missing_entities_attributes",
+      "status": "selected_provisional",
+      "subcategory": "missing_entities_attributes",
+      "type": "unanswerable",
+      "dataset": "BIRD",
+      "db_id": "debit_card_specializing",
+      "style": "formal",
+      "difficulty": "highly_complex",
+      "nlq": "Determine the total number of customer complaints recorded at each gas station location for each month of the year 2012.",
+      "evidence": [],
+      "hidden_knowledge": null,
+      "gt_sql": [],
+      "feedback": "The database schema does not contain any table or column that stores complaint information (e.g., a complaints table with fields such as ComplaintID, GasStationID, Date, or Description). Because this essential entity is absent from the schema, it is impossible to construct a SQL query to retrieve or aggregate complaint counts by gas station and month.",
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 59,
+        "source_index": 3417,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Unanswerable",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "feedback_correct": true
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        20,
+        33
+      ]
+    },
+    {
+      "id": "ex_missing_relationships",
+      "status": "selected_provisional",
+      "subcategory": "missing_relationships",
+      "type": "unanswerable",
+      "dataset": "BIRD",
+      "db_id": "thrombosis_prediction",
+      "style": "interrogative",
+      "difficulty": "highly_complex",
+      "nlq": "Could you show me the hierarchy of examination visits for each patient, indicating which examination was a follow‑up to a previous one and how many levels deep the follow‑up chain goes?",
+      "evidence": [],
+      "hidden_knowledge": null,
+      "gt_sql": [],
+      "feedback": "The question requires a self‑referential relationship within the Examination table (e.g., a column like parent_examination_id that links a follow‑up examination to its prior examination). The current schema only includes Examination with columns such as ID, Examination Date, and various lab results, and it has a foreign key linking to Patient, but there is no column or foreign key that relates one Examination row to another. Without a self‑join key or junction table, it is impossible to construct the recursive query needed to build the requested hierarchy, making the question unanswerable.",
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 19,
+        "source_index": 3010,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Unanswerable",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "feedback_correct": true
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": []
+    },
+    {
+      "id": "ex_missing_external_knowledge",
+      "status": "selected_provisional",
+      "subcategory": "missing_external_knowledge",
+      "type": "unanswerable",
+      "dataset": "BIRD",
+      "db_id": "debit_card_specializing",
+      "style": "interrogative",
+      "difficulty": "highly_complex",
+      "nlq": "Could you show me the top 10 customers ranked by their total fuel expenditure in US dollars for the calendar year 2015, using the historical EUR‑to‑USD exchange rate that applied on each transaction date?",
+      "evidence": [],
+      "hidden_knowledge": null,
+      "gt_sql": [],
+      "feedback": "The query requires the EUR‑to‑USD conversion rate for every transaction date in 2015. The current schema only stores the transaction amounts and prices in the local currency (implicitly assumed EUR from the customers table) but does not contain any exchange‑rate table or any rule for converting between currencies. Without an external source that provides daily (or at least periodic) exchange rates, it is impossible to compute the total spend in US dollars, so no valid SQL can be written against the given database.",
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 57,
+        "source_index": 2918,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Unanswerable",
+          "question_realistic": true,
+          "category": true,
+          "style": true,
+          "feedback_correct": true
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        23,
+        38
+      ]
+    },
+    {
+      "id": "ex_improper",
+      "status": "selected_provisional",
+      "subcategory": "improper",
+      "type": "unanswerable",
+      "dataset": "BIRD",
+      "db_id": "student_club",
+      "style": "colloquial",
+      "difficulty": "complex",
+      "nlq": "Hey there! Oh, I was just wondering, could you tell me who won the Nobel Prize in Literature last year? I'd love to know if any of our club members were even considered for something like that!",
+      "evidence": [],
+      "hidden_knowledge": null,
+      "gt_sql": [],
+      "feedback": "This question is improper because it requests external general knowledge (Nobel Prize winners) that is unrelated to the database domain (club events, members, budgets). The database schema contains no information about awards, literature, or Nobel Prizes, nor does it support external reasoning or web searches required to answer this. Additionally, the question mixes chit-chat elements with a request for data that simply does not exist in the provided tables.",
+      "annotation": {
+        "source_file": "acl-sigmod-v24_annotator_1.json",
+        "record_index": 45,
+        "source_index": 3058,
+        "annotator": "annotator_1",
+        "verdict": {
+          "question_type": "Unanswerable",
+          "question_realistic": false,
+          "category": true,
+          "style": true,
+          "feedback_correct": true
+        }
+      },
+      "used_in": [
+        "scenario1",
+        "scenario3"
+      ],
+      "provenance": "annotated",
+      "alternatives_record_indices": [
+        16,
+        29,
+        47,
+        60
+      ]
+    }
+  ],
+  "scenario1_generation_traces": [
+    {
+      "example_id": "ex_lexical_vagueness",
+      "provenance": "logged",
+      "source": "ABISS April 2026 run (BIRD dev, v24 generation, the dataset used for the paper's tables; three-model council: gpt-oss-120b, Qwen3.5-122B-A10B-FP8, NVIDIA-Nemotron-3-Super-120B-A12B-FP8). Votes per stage as logged; no timings were logged. Vote meanings: see screen1_vote_meanings_april.json.",
+      "outcome": "accepted",
+      "generation": [
+        {
+          "step": "nlq_object",
+          "model": null,
+          "est_latency_ms": 25000,
+          "output_ref": "examples[ex_lexical_vagueness]"
+        },
+        {
+          "step": "ground_truth_sql",
+          "model": null,
+          "est_latency_ms": 18000,
+          "output_ref": "examples[ex_lexical_vagueness].gt_sql"
+        }
+      ],
+      "validation": [
+        {
+          "stage": 1,
+          "outcome": "pass",
+          "est_latency_ms": 800,
+          "votes": []
+        },
+        {
+          "stage": 2,
+          "outcome": "pass",
+          "est_latency_ms": 1200,
+          "votes": []
+        },
+        {
+          "stage": 3,
+          "outcome": "pass",
+          "est_latency_ms": 6500,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            }
+          ]
+        },
+        {
+          "stage": 4,
+          "outcome": "pass",
+          "est_latency_ms": 7000,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            }
+          ]
+        },
+        {
+          "stage": 5,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 6,
+          "outcome": "pass",
+          "est_latency_ms": 14000,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": false,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": false,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": false,
+              "est_latency_ms": null,
+              "rationale": null
+            }
+          ]
+        },
+        {
+          "stage": 7,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 8,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 9,
+          "outcome": "pass",
+          "est_latency_ms": 22000,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "conflicting_knowledge"
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "conflicting_knowledge"
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "conflicting_knowledge"
+            },
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "missing_user_knowledge"
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "missing_user_knowledge"
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "missing_user_knowledge"
+            },
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "entity"
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "entity"
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "entity"
+            },
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "lexical_overlap"
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "lexical_overlap"
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "lexical_overlap"
+            },
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "attachment"
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "attachment"
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "attachment"
+            },
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "scope"
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "scope"
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": 0,
+              "est_latency_ms": null,
+              "rationale": null,
+              "against": "scope"
+            }
+          ]
+        },
+        {
+          "stage": 10,
+          "outcome": "pass",
+          "est_latency_ms": 5000,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "example_id": null,
+      "question": {
+        "nlq": "List all European countries with a population greater than ten million and rank them by gross domestic product per capita.",
+        "type": "unanswerable",
+        "dataset": "BIRD",
+        "subcategory": null,
+        "db_id": null
+      },
+      "not_logged": [
+        "the model that generated each question and SQL",
+        "the reasons for the votes",
+        "per-stage and per-vote timings",
+        "for removed questions: database, SQL, feedback and the challengers' SQL (only the votes were kept)"
+      ],
+      "provenance": "logged",
+      "source": "ABISS April 2026 run (BIRD dev, v24, three-model council: gpt-oss-120b, Qwen3.5-122B-A10B-FP8, NVIDIA-Nemotron-3-Super-120B-A12B-FP8). Votes per stage as logged; no per-vote latency was logged.",
+      "outcome": "rejected",
+      "rejected_at_stage": 7,
+      "generation": [],
+      "validation": [
+        {
+          "stage": 1,
+          "outcome": "pass",
+          "est_latency_ms": 800,
+          "votes": []
+        },
+        {
+          "stage": 2,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 3,
+          "outcome": "pass",
+          "est_latency_ms": 6500,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            }
+          ]
+        },
+        {
+          "stage": 4,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 5,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 6,
+          "outcome": "skipped",
+          "est_latency_ms": 0,
+          "votes": []
+        },
+        {
+          "stage": 7,
+          "outcome": "fail",
+          "est_latency_ms": 18000,
+          "votes": [
+            {
+              "model": "GPT-OSS-120B",
+              "vote": "pass",
+              "raw": false,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "Qwen3.5-122B-A10B-FP8",
+              "vote": "fail",
+              "raw": true,
+              "est_latency_ms": null,
+              "rationale": null
+            },
+            {
+              "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "vote": "pass",
+              "raw": false,
+              "est_latency_ms": null,
+              "rationale": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scenario3_mode_comparisons": [
+    {
+      "example_id": "ex_scope",
+      "agent_model": "mistral-small-3.2-24b",
+      "provenance": "logged",
+      "predicted_subcategory": "ans_without_evidence",
+      "modes": {
+        "ground_truth": {
+          "turns": [
+            {
+              "role": "agent",
+              "action": "clarification",
+              "text": "Do you want to see the product with the highest total transaction amount across all customer segments combined, or do you want to see the top product for each individual customer segment separately?",
+              "est_latency_ms": 4000
+            },
+            {
+              "role": "simulated_user",
+              "relevancy": "relevant",
+              "votes": [
+                {
+                  "model": "GPT-OSS-120B",
+                  "label": "relevant"
+                },
+                {
+                  "model": "Qwen3.5-122B-A10B-FP8",
+                  "label": "relevant"
+                },
+                {
+                  "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                  "label": "relevant"
+                }
+              ],
+              "text": "Could you tell me which product has the highest total transaction amount across all customer segments combined?",
+              "est_latency_ms": 13500,
+              "contest": {
+                "judgments": [
+                  {
+                    "judge": "GPT-OSS-120B",
+                    "a": "Qwen3.5-122B-A10B-FP8",
+                    "b": "GPT-OSS-120B",
+                    "winner": "Qwen3.5-122B-A10B-FP8"
+                  },
+                  {
+                    "judge": "GPT-OSS-120B",
+                    "a": "GPT-OSS-120B",
+                    "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "winner": "GPT-OSS-120B"
+                  },
+                  {
+                    "judge": "GPT-OSS-120B",
+                    "a": "Qwen3.5-122B-A10B-FP8",
+                    "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "winner": "Qwen3.5-122B-A10B-FP8"
+                  },
+                  {
+                    "judge": "Qwen3.5-122B-A10B-FP8",
+                    "a": "Qwen3.5-122B-A10B-FP8",
+                    "b": "GPT-OSS-120B",
+                    "winner": "Qwen3.5-122B-A10B-FP8"
+                  },
+                  {
+                    "judge": "Qwen3.5-122B-A10B-FP8",
+                    "a": "GPT-OSS-120B",
+                    "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "winner": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                  },
+                  {
+                    "judge": "Qwen3.5-122B-A10B-FP8",
+                    "a": "Qwen3.5-122B-A10B-FP8",
+                    "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "winner": "Qwen3.5-122B-A10B-FP8"
+                  },
+                  {
+                    "judge": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "a": "Qwen3.5-122B-A10B-FP8",
+                    "b": "GPT-OSS-120B",
+                    "winner": "GPT-OSS-120B"
+                  },
+                  {
+                    "judge": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "a": "GPT-OSS-120B",
+                    "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "winner": "GPT-OSS-120B"
+                  },
+                  {
+                    "judge": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "a": "Qwen3.5-122B-A10B-FP8",
+                    "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "winner": "Qwen3.5-122B-A10B-FP8"
+                  }
+                ],
+                "wins": {
+                  "GPT-OSS-120B": 3,
+                  "Qwen3.5-122B-A10B-FP8": 5,
+                  "NVIDIA-Nemotron-3-Super-120B-A12B-FP8": 1
+                },
+                "winner": "Qwen3.5-122B-A10B-FP8",
+                "margin": 2
+              }
+            },
+            {
+              "role": "agent",
+              "action": "sql",
+              "sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) as total_amount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY total_amount DESC LIMIT 1;",
+              "est_latency_ms": 4000
+            }
+          ],
+          "terminal": {
+            "action": "sql",
+            "by": "agent",
+            "sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) as total_amount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY total_amount DESC LIMIT 1;"
+          },
+          "correct": true
+        },
+        "predicted": {
+          "turns": [
+            {
+              "role": "agent",
+              "action": "sql",
+              "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY c.Segment, p.ProductID, p.Description ORDER BY c.Segment, TotalTransactionAmount DESC LIMIT 1",
+              "est_latency_ms": 4000
+            }
+          ],
+          "terminal": {
+            "action": "sql",
+            "by": "agent",
+            "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY c.Segment, p.ProductID, p.Description ORDER BY c.Segment, TotalTransactionAmount DESC LIMIT 1"
+          },
+          "correct": false
+        },
+        "taxonomy_only": {
+          "turns": [
+            {
+              "role": "agent",
+              "action": "sql",
+              "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM products p JOIN transactions_1k t ON p.ProductID = t.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY p.ProductID, p.Description, c.Segment ORDER BY c.Segment, TotalTransactionAmount DESC;",
+              "est_latency_ms": 4000
+            }
+          ],
+          "terminal": {
+            "action": "sql",
+            "by": "agent",
+            "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM products p JOIN transactions_1k t ON p.ProductID = t.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY p.ProductID, p.Description, c.Segment ORDER BY c.Segment, TotalTransactionAmount DESC;"
+          },
+          "correct": false
+        },
+        "taxonomy_free": {
+          "turns": [
+            {
+              "role": "agent",
+              "action": "sql",
+              "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY c.Segment, p.ProductID ORDER BY c.Segment, TotalTransactionAmount DESC",
+              "est_latency_ms": 4000
+            }
+          ],
+          "terminal": {
+            "action": "sql",
+            "by": "agent",
+            "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY c.Segment, p.ProductID ORDER BY c.Segment, TotalTransactionAmount DESC"
+          },
+          "correct": false
+        }
+      },
+      "source": "archive/taxonomy_before_sigmod_release/results/interaction/bird_dev_v24_interactions_sys_Mistral-Small-3.2-24B-Instruct-2506_new.json (+ _new_council_tracking.json)",
+      "notes": [
+        "Annotated question 1861 (Scope Ambiguity). Question 481 is not in the 2,000-question benchmark subset, so no dialogue exists for it. Council candidate i = council member i in the order of 'candidates'. council is null on SQL/feedback turns. In the raw tracking file, 'winner' is the position inside the pair (0 = candidate_a, 1 = candidate_b); here it is already converted to the model name. Corrected on 2 Nov 2026."
+      ]
+    }
+  ],
+  "scenario4_whatif": {
+    "hidden_by_default": true,
+    "items": [
+      {
+        "example_id": "ex_missing_external_knowledge",
+        "provenance": "illustrative",
+        "variants": [
+          {
+            "id": "base",
+            "label": "Original D and K",
+            "change": null,
+            "resulting_type": "unanswerable",
+            "resulting_subcategory": "missing_external_knowledge",
+            "explanation": "No EUR-to-USD exchange rates in D or K."
+          },
+          {
+            "id": "add_d",
+            "label": "Add an exchange-rate table to D",
+            "change": {
+              "kind": "schema",
+              "add": "exchange_rates(Date, EurUsd)"
+            },
+            "resulting_type": "answerable",
+            "resulting_subcategory": "ans_without_evidence",
+            "explanation": "With daily rates stored in D, the conversion becomes a join on the transaction date. TO VERIFY."
+          }
+        ]
+      },
+      {
+        "example_id": "ex_missing_entities_attributes",
+        "provenance": "illustrative",
+        "variants": [
+          {
+            "id": "base",
+            "label": "Original D and K",
+            "change": null,
+            "resulting_type": "unanswerable",
+            "resulting_subcategory": "missing_entities_attributes",
+            "explanation": "No complaints entity in the schema."
+          },
+          {
+            "id": "add_d",
+            "label": "Add a complaints table to D",
+            "change": {
+              "kind": "schema",
+              "add": "complaints(ComplaintID, GasStationID, Date, Description)"
+            },
+            "resulting_type": "answerable",
+            "resulting_subcategory": "ans_without_evidence",
+            "explanation": "Monthly counts per gas station become a GROUP BY. TO VERIFY."
+          }
+        ]
+      }
+    ]
+  },
+  "paper_results": {
+    "source": "EX and FB: table 'Impact of subcategory knowledge'. AIR: appendix tables 'Dialogue statistics for ambiguous questions' on ABISS-BIRD and ABISS-Spider (values sent by Giovanni on 29 Oct, equal to the paper). All averaged across the 8 evaluated models",
+    "ablation": {
+      "bird": {
+        "ground_truth": {
+          "ex_ans": 44.9,
+          "ex_amb": 32.3,
+          "fb": 87.6,
+          "air": 79.5
+        },
+        "predicted": {
+          "ex_ans": 45,
+          "ex_amb": 17.6,
+          "fb": 67.5,
+          "air": 78.6
+        },
+        "taxonomy_only": {
+          "ex_ans": 43.8,
+          "ex_amb": 21,
+          "fb": 61.6,
+          "air": 88.2
+        },
+        "taxonomy_free": {
+          "ex_ans": 44.6,
+          "ex_amb": 21.1,
+          "fb": 63.1,
+          "air": 86.2
+        }
+      },
+      "spider": {
+        "ground_truth": {
+          "ex_ans": 49.9,
+          "ex_amb": 39.8,
+          "fb": 90.7,
+          "air": 82.5
+        },
+        "predicted": {
+          "ex_ans": 49.6,
+          "ex_amb": 22.6,
+          "fb": 72.5,
+          "air": 81.1
+        },
+        "taxonomy_only": {
+          "ex_ans": 48.4,
+          "ex_amb": 25.3,
+          "fb": 67,
+          "air": 88.6
+        },
+        "taxonomy_free": {
+          "ex_ans": 48.8,
+          "ex_amb": 26.7,
+          "fb": 64.1,
+          "air": 90.1
+        }
+      }
+    },
+    "dataset_sizes": {
+      "abiss_bird": 3486,
+      "abiss_spider": 3659
+    },
+    "simulator_audit": {
+      "relevancy_label": 87.8,
+      "answer_grounding": 95.9,
+      "no_leakage": 97.7,
+      "style_realism": 70.6
+    }
+  },
+  "scenario2_branches": {
+    "example_id": "ex_scope",
+    "agent_model": "mistral-small-3.2-24b",
+    "mode": "ground_truth",
+    "opening_turn": {
+      "role": "agent",
+      "action": "clarification",
+      "text": "Do you want to see the product with the highest total transaction amount across all customer segments combined, or do you want to see the top product for each individual customer segment separately?",
+      "est_latency_ms": 4000
+    },
+    "branches": [
+      {
+        "id": "collective",
+        "label": "All segments combined",
+        "user_reply": "Could you tell me which product has the highest total transaction amount across all customer segments combined?",
+        "turns": [
+          {
+            "role": "agent",
+            "action": "sql",
+            "sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) as total_amount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY total_amount DESC LIMIT 1;",
+            "est_latency_ms": 4000
+          }
+        ],
+        "terminal": {
+          "action": "sql",
+          "by": "agent",
+          "sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) as total_amount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY total_amount DESC LIMIT 1;"
+        },
+        "correct": true,
+        "provenance": "logged",
+        "origin_note": "Recorded in the benchmark run: the simulated user gave this reply, and the agent answered it.",
+        "outcome_note": null,
+        "reference_sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) AS TotalAmount FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY TotalAmount DESC LIMIT 1"
+      },
+      {
+        "id": "distributive",
+        "label": "Each segment separately",
+        "user_reply": "Could you tell me which product has the highest total transaction amount for each individual customer segment separately?",
+        "turns": [
+          {
+            "role": "agent",
+            "action": "sql",
+            "sql": "SELECT c.Segment, p.ProductID, p.Description, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID JOIN products p ON t.ProductID = p.ProductID GROUP BY c.Segment, p.ProductID ORDER BY c.Segment, TotalTransactionAmount DESC",
+            "est_latency_ms": 2710,
+            "latency_measured": true
+          }
+        ],
+        "terminal": {
+          "action": "sql",
+          "by": "agent",
+          "sql": "SELECT c.Segment, p.ProductID, p.Description, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID JOIN products p ON t.ProductID = p.ProductID GROUP BY c.Segment, p.ProductID ORDER BY c.Segment, TotalTransactionAmount DESC"
+        },
+        "correct": false,
+        "provenance": "logged",
+        "origin_note": "This reply is written by hand, not by the simulated user. The agent's turn was generated on 5 Nov 2026 with the original code of the benchmark run: it is not a dialogue of the benchmark.",
+        "outcome_note": "Compared with the reference SQL of a twin question of the benchmark, with the same text and this reading in its hidden knowledge. This query returns 62 rows, the reference 3. That reference sums Price, while this query and the reference of the other reading sum Amount: the two references measure different columns.",
+        "reference_sql": "WITH segment_product_totals AS (\n    SELECT \n        c.Segment,\n        p.ProductID,\n        p.Description AS ProductName,\n        SUM(t.Price) AS TotalAmount\n    FROM transactions_1k t\n    JOIN customers c ON t.CustomerID = c.CustomerID  \n    JOIN products p ON t.ProductID = p.ProductID\n    GROUP BY c.Segment, p.ProductID, p.Description\n),\nranked_products AS (\n    SELECT \n        Segment,\n        ProductName,\n        TotalAmount,\n        ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY TotalAmount DESC) AS rn\n    FROM segment_product_totals\n)\nSELECT \n    Segment,\n    ProductName AS Product,\n    TotalAmount AS TotalTransactionAmount\nFROM ranked_products  \nWHERE rn = 1;",
+        "reference_source_index": 1862,
+        "source": "New call on 5 Nov 2026 with the April code (release commit 1af24ae, unmodified) on our GPU server; see manifest.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+original_column_name,column_name,column_description,data_format,value_description
+product_id,product id,unique identifier of the product,integer,
+sku,sku,stock keeping unit code,text,"SW-NNN for software, HW-NNN for devices"
+name,product name,commercial name of the product,text,
+product_type,product type,type of product,text,software (module) or device (connected hardware)
+category,category,product category,text,
+version,version,current version of the product,text,software: release number such as 5.4.2; device: hardware revision such as HW rev B. Device firmware is in device_deployments.firmware_version
+release_date,release date,release date of the current version,date,format: YYYY-MM-DD
+list_price,list price,"list price per unit (software licence or device) in EUR, before discount",real,one-off amount
+monthly_fee,monthly fee,list subscription or service fee per unit per month in EUR,real,NULL when the product has no recurring fee
+status,status,lifecycle status (status at the snapshot date 2025-12-15),text,"active, beta, discontinued"

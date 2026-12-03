@@ -1,0 +1,770 @@
+{
+    "format_version": 11,
+    "label": "after_feedback_quality_check",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the names and capacities of stations that have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "In this context, the term high capacity means a station whose capacity is at least 15 bicycles.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the names and capacities of stations that have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "In this context, the term high capacity means a station whose capacity is at least 25 bicycles.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know the average membership fee for members who are on the annual plan.",
+            "evidence": null,
+            "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know the address of the home station for each member.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question requires linking the members entity (table *members*) with the stations entity (table *stations*) to retrieve the station address that serves as each member's home base. However, the *members* table does not contain any column (such as home_station_id) that identifies a specific station for a member, and the *stations* table does not contain any column that references a member. There is no intermediate table that records a member‑to‑station assignment, and the only shared attribute, *city*, does not uniquely map a member to a single station. Consequently, there is no join path—no foreign key, no matching identifier, and no junction table—that would allow the database to associate a particular member with a particular station, rendering the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "sql_executability",
+            "validities": [
+                false,
+                false,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [
+                {
+                    "event": "reference_sql_failed",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "Show the stations and bikes that have status active.",
+                    "question_id": "q_e9e4c39e7b5dbbf5_0",
+                    "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5",
+                    "detail": "reference SQL returned no rows"
+                },
+                {
+                    "event": "reference_sql_failed",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "Show the stations and bikes that have status active.",
+                    "question_id": "q_e9e4c39e7b5dbbf5_1",
+                    "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5",
+                    "detail": "reference SQL error: You can only execute one statement at a time."
+                }
+            ],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "category_conformance",
+            "validities": [
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know the address of the home station for each member.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe query asks for each member’s “home station” address, requiring a link between the *members* table and the *stations* table. While both tables exist, there is no column in either that records which station belongs to which member, nor any intermediate table providing such mapping. The only common attribute (city) does not uniquely identify a member’s home station, so no join path can be formed.\n\n**Category Alignment:**  \nThe situation matches the core definition of “Missing Schema Elements (Missing Relationships)”: entities are present but the schema lacks any relationship (foreign key, shared identifier, or junction table) that ties them together. The provided unsolvability feedback directly describes this missing relationship, mirroring the examples given (e.g., linking students to professors without a join table).\n\n**Verdict:** The question genuinely belongs to the Missing Relationships category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2729,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 299,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "9fc2007fe73f4246a8897cc7840da9dc",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Please provide the names and capacities of stations that have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for stations with “high capacity.” The adjective “high” is a gradable, evaluative term without an objectively defined cutoff; the intended threshold (e.g., ≥15 vs. ≥25) is ambiguous. The ambiguity is purely lexical – it concerns where to draw the line for “high” – and does not involve uncertainty about schema elements or sentence structure.\n\n**Category Alignment**  \nThis matches the definition of *Lexical Vagueness*: a vague quantitative term requiring a subjective threshold. The provided two interpretations (different numeric cut‑offs) illustrate exactly the kind of indeterminate selection criteria described in the category’s examples (e.g., “high salaries”). The core definition, distinctive feature (vague quantitative term), problem type, and example similarity all align.\n\n**Verdict**  \nThe question genuinely belongs to the Lexical Vagueness category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2786,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 296,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "d78650b2557d496a98cc943cb5fce9ec",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "Please provide the names and capacities of stations that have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for stations with “high capacity.” The adjective “high” is a gradable, evaluative term without an objectively defined cutoff; the intended threshold (e.g., ≥15 vs. ≥25) is ambiguous. The ambiguity is purely lexical – it concerns where to draw the line for “high” – and does not involve uncertainty about schema elements or sentence structure.\n\n**Category Alignment**  \nThis matches the definition of *Lexical Vagueness*: a vague quantitative term requiring a subjective threshold. The provided two interpretations (different numeric cut‑offs) illustrate exactly the kind of indeterminate selection criteria described in the category’s examples (e.g., “high salaries”). The core definition, distinctive feature (vague quantitative term), problem type, and example similarity all align.\n\n**Verdict**  \nThe question genuinely belongs to the Lexical Vagueness category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2786,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 296,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "d78650b2557d496a98cc943cb5fce9ec",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "I would like to know the average membership fee for members who are on the annual plan.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for the average `membership_fee` of members whose `plan` equals 'annual'. All required columns (`membership_fee`, `plan`) exist in the `members` table, and the computation is a straightforward aggregation that can be expressed in a single SQL statement.\n\n**Category Alignment**  \nThe request aligns perfectly with the definition of *Answerable (Without Evidence)*: it maps directly to the schema, needs no clarification, external data, or schema changes, and matches the style of example questions (average‑type queries). The provided ground‑truth SQL demonstrates a complete, executable solution.\n\n**Verdict**  \nThe question genuinely belongs to the *Answerable (Without Evidence)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2464,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 299,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1bdfb57c06a64a0ead7e651327010bf7",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "gt_satisfaction",
+            "validities": [
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "Please provide the names and capacities of stations that have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2375,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 124,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "73ba36c0375642159350f648938252e6",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Please provide the names and capacities of stations that have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2337,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 129,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "cf3436acd757436f8edaf36834f89842",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "I would like to know the average membership fee for members who are on the annual plan.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "Yes"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2197,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 135,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "57f7ea51afc44e20a7bd22308761adbc",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "information_sufficiency",
+            "validities": [
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "Please provide the names and capacities of stations that have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Please provide the names and capacities of stations that have high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "I would like to know the average membership fee for members who are on the annual plan.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_980597befd130a3b_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;",
+                    "problem": null,
+                    "row_count": 25,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT name, capacity FROM stations WHERE capacity >= 15;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2139,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 178,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "d63e6ed75d204553be25429f9dbed060",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 1,
+                    "question_id": "q_980597befd130a3b_1",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;",
+                    "problem": null,
+                    "row_count": 1,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT name, capacity FROM stations WHERE capacity >= 25;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2139,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 146,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "0638161a11d94e848a026833fc5a7d11",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                },
+                {
+                    "question_index": 2,
+                    "question_id": "q_b15f5359d50aecc9_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';",
+                    "problem": null,
+                    "row_count": 1,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2106,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 87,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "67dccfcb02fd4c21af528d044ea2c536",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "stage_name": "unsolvability_verification",
+            "validities": [
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know the address of the home station for each member.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_a25f220b285f3345_0",
+                    "question_text": "I would like to know the address of the home station for each member.",
+                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_sql": "SELECT s.address\nFROM members m\nLEFT JOIN (\n    SELECT member_id, start_station_id\n    FROM (\n        SELECT member_id, start_station_id,\n               ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY COUNT(*) DESC) AS rn\n        FROM trips\n        GROUP BY member_id, start_station_id\n    ) t\n    WHERE rn = 1\n) mh ON mh.member_id = m.member_id\nLEFT JOIN stations s ON s.station_id = mh.start_station_id;",
+                    "judge_votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "answer": "No"
+                                    },
+                                    "free_answer": "{\n    \"answer\": \"No\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2460,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 354,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "defc7a6062264d21a575e89419042668",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "accepted": false
+                }
+            ],
+            "challenger_attempts": [
+                {
+                    "question_index": 0,
+                    "question_id": "q_a25f220b285f3345_0",
+                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "sql": "SELECT s.address\nFROM members m\nLEFT JOIN (\n    SELECT member_id, start_station_id\n    FROM (\n        SELECT member_id, start_station_id,\n               ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY COUNT(*) DESC) AS rn\n        FROM trips\n        GROUP BY member_id, start_station_id\n    ) t\n    WHERE rn = 1\n) mh ON mh.member_id = m.member_id\nLEFT JOIN stations s ON s.station_id = mh.start_station_id;",
+                    "problem": null,
+                    "row_count": 80,
+                    "tries": [
+                        {
+                            "retry_index": 0,
+                            "status": "accepted",
+                            "copy": {
+                                "sql": "SELECT s.address\nFROM members m\nLEFT JOIN (\n    SELECT member_id, start_station_id\n    FROM (\n        SELECT member_id, start_station_id,\n               ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY COUNT(*) DESC) AS rn\n        FROM trips\n        GROUP BY member_id, start_station_id\n    ) t\n    WHERE rn = 1\n) mh ON mh.member_id = m.member_id\nLEFT JOIN stations s ON s.station_id = mh.start_station_id;"
+                            },
+                            "free_answer": "{\n    \"sql\": \"SELECT s.address\\nFROM members m\\nLEFT JOIN (\\n    SELECT member_id, start_station_id\\n    FROM (\\n        SELECT member_id, start_station_id,\\n               ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY COUNT(*) DESC) AS rn\\n        FROM trips\\n        GROUP BY member_id, start_station_id\\n    ) t\\n    WHERE rn = 1\\n) mh ON mh.member_id = m.member_id\\nLEFT JOIN stations s ON s.station_id = mh.start_station_id;\"\n}",
+                            "forced_closure": false,
+                            "tokens": {
+                                "free_input_tokens": 2103,
+                                "free_cached_input_tokens": null,
+                                "free_output_tokens": 1223,
+                                "copy_input_tokens": 0,
+                                "copy_cached_input_tokens": null,
+                                "copy_output_tokens": 0
+                            },
+                            "trace_id": "d12c4f88f40040298eb38a9b97418a81",
+                            "checks": {},
+                            "answer_path": "stated"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "stage_name": "feedback_quality_check",
+            "validities": [
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "I would like to know the address of the home station for each member.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "is_valid": "Yes"
+                                    },
+                                    "free_answer": "**Category Alignment:** The feedback correctly identifies the “Missing Relationships” category: it explains that there is no column or table linking members to stations.\n\n**Specificity:** It points out the absent `home_station_id` (or similar) in `members`, the lack of a reciprocal column in `stations`, and notes that no intermediate table exists; it also mentions that the shared `city` attribute cannot serve as a unique join.\n\n**Clarity:** The explanation is clear, step‑by‑step, and uses concrete schema elements.\n\n**Correctness:** The reasoning matches the schema and the definition of missing relationships, accurately showing why the question cannot be answered.\n\n**Verdict:**  \n\n```json\n{\n    \"is_valid\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 2747,
+                                        "free_cached_input_tokens": null,
+                                        "free_output_tokens": 303,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "731cabb370e64190bacf72831b720431",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

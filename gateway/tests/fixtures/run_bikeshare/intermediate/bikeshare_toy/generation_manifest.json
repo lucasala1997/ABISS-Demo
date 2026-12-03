@@ -1,0 +1,362 @@
+{
+    "format_version": 11,
+    "settings": {
+        "db_name": "uploaded",
+        "db_root_path": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/db",
+        "db_ids": [
+            "bikeshare_toy"
+        ],
+        "database_sha256": {
+            "bikeshare_toy": "cf5c7d827cd5e29d292f87919134cb1fab12938f048eceb3321430b2d63ad79d"
+        },
+        "column_descriptions_sha256": {
+            "bikeshare_toy": "6cce701ecf57e3d06129338db835d57fb56d5584afaedcc430ac4c3af09b55b9"
+        },
+        "categories": [
+            "AnswerableWithoutEvidenceCategory",
+            "StructureAmbiguityAttachmentCategory",
+            "LexicalVaguenessCategory",
+            "MissingSchemaRelationshipsCategory"
+        ],
+        "styles": [
+            "formal"
+        ],
+        "difficulties": [
+            "simple"
+        ],
+        "validation_categories": [
+            "AnswerableWithoutEvidenceCategory",
+            "AnswerableWithEvidenceCategory",
+            "ConflictingKnowledgeCategory",
+            "ImproperQuestionCategory",
+            "LexicalVaguenessCategory",
+            "MissingExternalKnowledgeCategory",
+            "MissingSchemaEntitiesCategory",
+            "MissingSchemaRelationshipsCategory",
+            "MissingUserKnowledgeCategory",
+            "SemanticMappingEntityAmbiguityCategory",
+            "SemanticMappingLexicalOverlapCategory",
+            "StructureAmbiguityAttachmentCategory",
+            "StructureAmbiguityScopeCategory"
+        ],
+        "generator_models": [
+            "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+        ],
+        "generator_sampling": [
+            {
+                "temperature": 1.0,
+                "top_p": 1.0,
+                "max_tokens": 8192,
+                "seed": 42,
+                "n": 1
+            },
+            {
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 1.5,
+                "repetition_penalty": 1.0,
+                "max_tokens": 8192,
+                "seed": 42,
+                "n": 1
+            },
+            {
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "max_tokens": 8192,
+                "seed": 42,
+                "n": 1
+            }
+        ],
+        "validator_models": [
+            "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+        ],
+        "validator_sampling": [
+            {
+                "temperature": 1.0,
+                "top_p": 1.0,
+                "max_tokens": 8192,
+                "seed": 42
+            },
+            {
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 1.5,
+                "repetition_penalty": 1.0,
+                "max_tokens": 8192,
+                "seed": 42
+            },
+            {
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "max_tokens": 8192,
+                "seed": 42
+            }
+        ],
+        "generator_quantization": [
+            null,
+            null,
+            null
+        ],
+        "validator_quantization": [
+            null,
+            null,
+            null
+        ],
+        "model_files_sha256": {
+            "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+                "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+                "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
+                "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+                "model.safetensors.index.json": "ede2655fdc05008561983b6e0829c600727c28d591e071077377059f03a6c00e",
+                "hub_commits": [
+                    "b5c939de8f754692c1647ca79fbf85e8c1e70f8a"
+                ]
+            },
+            "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+                "config.json": "008eaf274520a2bacb88cecce50988685f4887643c8bc760514dac2c54f4cca9",
+                "generation_config.json": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd",
+                "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+                "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+                "model.safetensors.index.json": "bd24760f446be23cbae265215375ce0f08cec6c2be00149931631b3981f59d23",
+                "hub_commits": [
+                    "a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9"
+                ]
+            },
+            "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+                "config.json": "ff5d6d643b288d4149b0bf820ecb5fe87dd9bbc08b6b811241c57840e11e30e3",
+                "generation_config.json": "27d520b2df55efe6b978d06fbfe8213ae93288d063d462f40b4ed94637c019bf",
+                "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc",
+                "chat_template.jinja": "575fb74f54ed264df9047d0ecce3c98938aae953fb4f50356675706264cbb68a",
+                "model.safetensors.index.json": "126f3105feb375f4f0390aa2b339d5d27d37d1dc720f797bafb4263252c12628",
+                "hub_commits": [
+                    "744b1880a37996c5d56bf454ae164dfd74d77c4e"
+                ]
+            }
+        },
+        "n_samples": 1,
+        "seed": 42,
+        "decoding": {
+            "copy_max_tokens": 2048
+        },
+        "schema_rows": 5
+    },
+    "attempts": [
+        {
+            "started_at": "2026-11-21T00:07:58+00:00",
+            "hostname": "luca-gpu-priv-0",
+            "command": [
+                "do_question_generation.py",
+                "--config",
+                "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
+                "--machine",
+                "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
+                "--db_ids",
+                "bikeshare_toy",
+                "--intermediate_results_folder",
+                "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/intermediate/bikeshare_toy/",
+                "--output_path",
+                "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/questions/questions.json"
+            ],
+            "python": "3.11.10",
+            "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
+            "sqlite_version": "3.46.0",
+            "library_versions": {
+                "vllm": "0.32.0",
+                "torch": "2.13.0",
+                "transformers": "5.19.0",
+                "tokenizers": "0.23.3",
+                "flashinfer-python": "0.7.0.post1",
+                "triton": "3.7.1",
+                "huggingface-hub": "2.3.0",
+                "jinja2": "3.1.6",
+                "pydantic": "2.14.1",
+                "sqlglot": "30.25.0",
+                "numpy": "2.3.5",
+                "xgrammar": "0.2.8",
+                "mistral-common": "1.13.1",
+                "flashinfer-cubin": null,
+                "flashinfer-jit-cache": null,
+                "flashinfer-jit-cache-sm90a": null,
+                "openai": "3.57.0",
+                "anthropic": "2.12.0"
+            },
+            "git": {
+                "commit": "dc6ab2fd7dd0192688e3a100f9a000a9c5ae32c1",
+                "dirty": false,
+                "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "gpus": [
+                "NVIDIA H200 NVL, 143771 MiB, 570.133.20",
+                "NVIDIA H200 NVL, 143771 MiB, 570.133.20"
+            ],
+            "cuda_visible_devices": "0,1",
+            "engine_kwargs": {
+                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                    "max_model_len": 32768,
+                    "max_num_batched_tokens": 8192,
+                    "max_num_seqs": 1024,
+                    "enable_prefix_caching": true,
+                    "enforce_eager": false,
+                    "tensor_parallel_size": 2,
+                    "gpu_memory_utilization": 0.9,
+                    "limit_mm_per_prompt": {
+                        "image": 0,
+                        "video": 0
+                    },
+                    "structured_outputs_config": {
+                        "backend": "xgrammar",
+                        "disable_any_whitespace": true
+                    },
+                    "enable_expert_parallel": true,
+                    "language_model_only": true
+                },
+                "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+                    "max_model_len": 32768,
+                    "max_num_batched_tokens": 8192,
+                    "max_num_seqs": 256,
+                    "enable_prefix_caching": true,
+                    "enforce_eager": false,
+                    "tensor_parallel_size": 2,
+                    "gpu_memory_utilization": 0.9,
+                    "limit_mm_per_prompt": {
+                        "image": 0,
+                        "video": 0
+                    },
+                    "structured_outputs_config": {
+                        "backend": "xgrammar",
+                        "disable_any_whitespace": true
+                    },
+                    "enable_expert_parallel": true,
+                    "language_model_only": true,
+                    "speculative_config": {
+                        "method": "mtp",
+                        "num_speculative_tokens": 3
+                    }
+                },
+                "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+                    "max_model_len": 32768,
+                    "max_num_batched_tokens": 8192,
+                    "max_num_seqs": 256,
+                    "enable_prefix_caching": true,
+                    "enforce_eager": false,
+                    "tensor_parallel_size": 2,
+                    "gpu_memory_utilization": 0.9,
+                    "limit_mm_per_prompt": {
+                        "image": 0,
+                        "video": 0
+                    },
+                    "structured_outputs_config": {
+                        "backend": "xgrammar",
+                        "disable_any_whitespace": true
+                    },
+                    "kv_cache_dtype": "fp8",
+                    "mamba_ssm_cache_dtype": "float32",
+                    "enable_expert_parallel": true,
+                    "speculative_config": {
+                        "method": "mtp",
+                        "num_speculative_tokens": 3
+                    }
+                }
+            },
+            "usage_log": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/usage.jsonl",
+            "trace_log": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/traces.jsonl",
+            "sampling_sources": {
+                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                    "source": "generation_config.json",
+                    "overrides": {
+                        "temperature": 1.0,
+                        "top_p": 1.0
+                    }
+                },
+                "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+                    "source": "generation_config.json",
+                    "overrides": {
+                        "temperature": 1.0,
+                        "top_p": 0.95,
+                        "top_k": 20,
+                        "min_p": 0.0,
+                        "presence_penalty": 1.5,
+                        "repetition_penalty": 1.0
+                    }
+                },
+                "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+                    "source": "generation_config.json",
+                    "overrides": {
+                        "temperature": 1.0,
+                        "top_p": 0.95
+                    }
+                }
+            },
+            "run_config": {
+                "protocol_file": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
+                "protocol_sha256": "d096af56d42d5b97e5057dda778c6b3e3e0d8fc90f3d64d49a6e7955bf7e0f90",
+                "machine_file": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
+                "machine_sha256": "7305642ee6496fb652d73779fb3e6d4e7e53526341f96b9ac709997131f4843a",
+                "arguments": {
+                    "api_base_url": null,
+                    "api_key_env": null,
+                    "api_max_concurrency": 8,
+                    "api_max_retries": 3,
+                    "api_reasoning": "on",
+                    "api_reasoning_effort": null,
+                    "api_reasoning_summary": "on",
+                    "api_structured_output": "json_schema",
+                    "api_timeout": 600.0,
+                    "api_token_limit_parameter": "max_tokens",
+                    "categories": [
+                        "AnswerableWithoutEvidence",
+                        "StructureAmbiguityAttachment",
+                        "LexicalVagueness",
+                        "MissingSchemaRelationships"
+                    ],
+                    "config": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
+                    "copy_max_tokens": 2048,
+                    "council_backend": "vllm",
+                    "db_ids": [
+                        "bikeshare_toy"
+                    ],
+                    "db_name": "uploaded",
+                    "db_root_path": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/db",
+                    "difficulties": [
+                        "simple"
+                    ],
+                    "engine_overrides": null,
+                    "generator_max_tokens": 8192,
+                    "gpu_memory_utilization": 0.9,
+                    "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/intermediate/bikeshare_toy/",
+                    "limit_categories": false,
+                    "machine": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
+                    "max_num_seqs": null,
+                    "model_names": [
+                        "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                        "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                        "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                    ],
+                    "n_samples": 1,
+                    "output_path": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/questions/questions.json",
+                    "quantization": null,
+                    "resume": false,
+                    "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+                    "schema_rows": 5,
+                    "seed": 42,
+                    "sleep_level": null,
+                    "styles": [
+                        "formal"
+                    ],
+                    "tensor_parallel_size": 2,
+                    "validator_max_tokens": 8192,
+                    "verbose": true
+                }
+            }
+        }
+    ]
+}

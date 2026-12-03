@@ -1,0 +1,12 @@
+original_column_name,column_name,column_description,data_format,value_description
+ticket_id,ticket id,unique identifier of the support ticket,integer,
+customer_id,customer id,customer that opened the ticket,integer,
+product_id,product id,product the ticket is about,integer,
+deployment_id,deployment id,"device unit concerned, when known",integer,NULL for software tickets and for device tickets not tied to one unit
+assigned_to_id,assigned to,employee handling the ticket,integer,
+opened_at,opened at,date and time the ticket was opened,datetime,format: YYYY-MM-DD HH:MM:SS
+closed_at,closed at,date and time the ticket was resolved or closed,datetime,format: YYYY-MM-DD HH:MM:SS; NULL while open
+priority,priority,priority of the ticket,text,"low, medium, high, critical"
+category,category,kind of request,text,"bug, integration, training, feature_request, access_request, hardware_fault, installation, connectivity, firmware"
+subject,subject,short subject line of the ticket,text,
+status,status,ticket status (status at the snapshot date 2025-12-15),text,"open, in_progress, resolved (fix delivered, waiting for confirmation), closed"

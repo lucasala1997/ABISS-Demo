@@ -1,0 +1,125 @@
+{
+    "format_version": 11,
+    "label": "initial",
+    "questions": [
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to know the number of contracts that have a status of active.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count FROM \"contracts\" WHERE \"status\" = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_eb455c59622ee7db_0"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to retrieve the list of employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, hire_date\nFROM employees\nWHERE (job_title NOT LIKE '%Intern%')\n   OR (job_title LIKE '%Intern%' AND hire_date > '2020-12-31');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b2539b959dec8bb8_0",
+            "hidden_knowledge": "The condition 'hired after 2020' applies only to interns, not to employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b2539b959dec8bb8"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to retrieve the list of employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name FROM \"employees\" WHERE hire_date > '2020-12-31';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b2539b959dec8bb8_1",
+            "hidden_knowledge": "The condition 'hired after 2020' applies to both employees and interns.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b2539b959dec8bb8"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to see employees with high salaries.",
+            "evidence": null,
+            "sql": "SELECT employee_id FROM employees WHERE salary > 150000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_ac7d641624eb816a_0",
+            "hidden_knowledge": "For this question, the term 'high' is defined as a salary greater than $150,000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ac7d641624eb816a"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to see employees with high salaries.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE salary > (\n    SELECT AVG(salary) FROM (\n        SELECT salary\n        FROM employees\n        ORDER BY salary\n        LIMIT 2 OFFSET (SELECT (COUNT(*)-1)/2 FROM employees)\n    )\n)\nORDER BY salary DESC;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "complex",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_ac7d641624eb816a_1",
+            "hidden_knowledge": "For this question, the term 'high' is defined as a salary above the median salary of all employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ac7d641624eb816a"
+        },
+        {
+            "db_id": "healthtech_live",
+            "question": "I would like to know which department is responsible for each product listed in the product catalog.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_7fd1c06658625ce0_0",
+            "hidden_knowledge": "The question requires a relationship between the **products** table and the **departments** table. The products table contains fields such as product_id, sku, name, product_type, category, version, release_date, list_price, monthly_fee, and status. The departments table contains department_id, name, function, office_city, region, cost_center, and annual_budget. None of these columns, nor any column in the other tables of the schema, records which department is associated with which product. There is no foreign‑key, junction table, or shared identifier (e.g., product_id linked to department_id) that would allow a join to retrieve a meaningful mapping. The fact that both tables have a column called \"name\" does not constitute a relationship, as the names refer to unrelated entities (department names vs. product names). Consequently, the database lacks the necessary linking information, making the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": []
+}

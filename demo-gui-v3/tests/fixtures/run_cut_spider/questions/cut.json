@@ -1,0 +1,62 @@
+[
+    {
+        "db_id": "customers_card_transactions",
+        "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+        "evidence": null,
+        "sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Scope Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "colloquial",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_c4cb8f02aac6867e_0",
+        "hidden_knowledge": "I mean one single combined total value of all the payments together.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+    },
+    {
+        "db_id": "customers_card_transactions",
+        "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+        "evidence": null,
+        "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Scope Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "colloquial",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_c4cb8f02aac6867e_1",
+        "hidden_knowledge": "I mean each individual payment's amount listed out separately.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+    },
+    {
+        "db_id": "department_store",
+        "question": "Could you tell me the total price of all products in euros?",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing External Knowledge",
+            "subname": null,
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "interrogative",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_1953d1ad363115b3_0",
+        "hidden_knowledge": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    }
+]

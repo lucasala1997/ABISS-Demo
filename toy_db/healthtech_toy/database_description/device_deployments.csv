@@ -1,0 +1,9 @@
+original_column_name,column_name,column_description,data_format,value_description
+deployment_id,deployment id,unique identifier of an installed device unit,integer,
+device_serial,device serial,serial number of the device unit,text,
+contract_id,contract id,contract under which the device was supplied,integer,
+installed_by_id,installed by,field service employee who installed the device,integer,
+install_date,install date,date the device was installed at the customer site,date,format: YYYY-MM-DD
+site_department,site department,ward or unit of the customer organisation where the device is used,text,"a hospital ward, not a company department"
+firmware_version,firmware version,firmware version installed on the unit,text,not the product version
+status,status,status of the unit (status at the snapshot date 2025-12-15),text,"active, faulty, returned"

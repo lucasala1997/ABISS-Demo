@@ -1,0 +1,8 @@
+original_column_name,column_name,column_description,data_format,value_description
+department_id,department id,unique identifier of the department (team),integer,
+name,department name,name of the department,text,
+function,function,business function the department belongs to,text,"Executive, Engineering, Product, Sales, Customer Support, Field Service, Regulatory & Quality, Corporate"
+office_city,office city,city of the company office where the department sits,text,"Milano, Bologna, Roma, Napoli"
+region,office region,Italian region of the company office,text,same vocabulary as customers.region
+cost_center,cost center,accounting cost center code,text,format: CC-NNN
+annual_budget,annual budget,"operating budget assigned to the department for 2025, in EUR",real,

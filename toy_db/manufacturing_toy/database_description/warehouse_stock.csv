@@ -1,0 +1,9 @@
+original_column_name,column_name,column_description,data_format,value_description
+stock_id,stock id,unique identifier of the stock record,integer,
+component_id,component id,component stored,integer,a component can be in two warehouses
+warehouse,warehouse,warehouse holding the stock,text,"Magazzino Bologna, Magazzino Napoli, Magazzino Milano"
+quantity_on_hand,quantity on hand,units physically in the warehouse,integer,
+quantity_reserved,quantity reserved,units already assigned to planned batches,integer,available = on hand - reserved
+reorder_level,reorder level,on-hand quantity below which procurement should reorder,integer,
+last_movement_date,last movement date,date of the last stock movement,date,format: YYYY-MM-DD
+status,status,stock status as set by the nightly job (status at the snapshot date 2025-12-15),text,"ok, low, out_of_stock"

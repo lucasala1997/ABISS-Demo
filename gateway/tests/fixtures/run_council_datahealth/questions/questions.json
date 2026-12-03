@@ -1,0 +1,424 @@
+[
+    {
+        "db_id": "healthtech",
+        "question": "What is the average annual_budget of departments that have office_city equal to 'Milano'?",
+        "evidence": null,
+        "sql": "SELECT AVG(annual_budget) AS avg_annual_budget\nFROM departments\nWHERE office_city = 'Milano';",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_57235f39ae8fb1de_0"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "How many purchase orders have a status of open?",
+        "evidence": null,
+        "sql": "SELECT COUNT(*) AS count\nFROM purchase_orders\nWHERE status = 'open';",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_4edbe6902a86698a_0"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order.",
+        "evidence": null,
+        "sql": "SELECT name FROM products WHERE status = 'active' AND category = 'scheduling' ORDER BY name ASC",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_04d0f0627f2bccdd_0"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order.",
+        "evidence": null,
+        "sql": "SELECT name FROM suppliers WHERE status = 'approved' AND quality_rating > 4.0 ORDER BY quality_rating DESC",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_3b133a81fcd9150c_0"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "What is the average annual budget of all departments?",
+        "evidence": null,
+        "sql": "SELECT AVG(annual_budget) AS average_annual_budget FROM departments;",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_a16a35041b0aa1bb_0"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "How many suppliers have a quality rating greater than 4.0?",
+        "evidence": null,
+        "sql": "SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_c9696aff93741371_0"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Please list the active and inactive customers with more than 100 beds.",
+        "evidence": null,
+        "sql": "SELECT name FROM customers WHERE status = 'active' OR (status = 'inactive' AND beds > 100);",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Attachment Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "moderate",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_3f865cd72d1fefd8_0",
+        "hidden_knowledge": "The condition 'with more than 100 beds' applies only to the inactive customers, not to the active customers.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Please list the active and inactive customers with more than 100 beds.",
+        "evidence": null,
+        "sql": "SELECT name FROM customers WHERE beds > 100 AND status IN ('active', 'inactive');",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Attachment Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "moderate",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_3f865cd72d1fefd8_1",
+        "hidden_knowledge": "The condition 'with more than 100 beds' applies to both the active and the inactive customers.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "I would like to know which employees have high salaries.",
+        "evidence": null,
+        "sql": "SELECT employee_id FROM employees WHERE salary > 120000;",
+        "category": {
+            "name": "Lexical Vagueness",
+            "subname": null,
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_085e9be5187bc645_0",
+        "hidden_knowledge": "The term high refers to salaries greater than 120000.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_085e9be5187bc645"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "I would like to know which employees have high salaries.",
+        "evidence": null,
+        "sql": "SELECT employee_id FROM employees WHERE salary > 80000;",
+        "category": {
+            "name": "Lexical Vagueness",
+            "subname": null,
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_085e9be5187bc645_1",
+        "hidden_knowledge": "The term high refers to salaries greater than 80000.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_085e9be5187bc645"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "I would like to list all suppliers that have high quality ratings.",
+        "evidence": null,
+        "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;",
+        "category": {
+            "name": "Lexical Vagueness",
+            "subname": null,
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_a936d0a63a075e87_0",
+        "hidden_knowledge": "In this context, the term high means a quality rating of at least 4.0.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_a936d0a63a075e87"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "I would like to list all suppliers that have high quality ratings.",
+        "evidence": null,
+        "sql": "SELECT name FROM (\n    SELECT name,\n           PERCENT_RANK() OVER (ORDER BY quality_rating) AS pr\n    FROM suppliers\n) AS ranked\nWHERE pr >= 0.8;",
+        "category": {
+            "name": "Lexical Vagueness",
+            "subname": null,
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "complex",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_a936d0a63a075e87_1",
+        "hidden_knowledge": "In this context, the term high means a quality rating that places the supplier in the top 20 percent of all quality ratings.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_a936d0a63a075e87"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Please provide a list of hospitals and clinics located in the Lombardia region.",
+        "evidence": null,
+        "sql": "SELECT name FROM customers WHERE customer_type = 'hospital' OR (customer_type = 'clinic' AND region = 'Lombardia')",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Attachment Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "moderate",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_5688910e9e4e5c52_0",
+        "hidden_knowledge": "The condition 'located in the Lombardia region' applies only to clinics, not to hospitals.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_5688910e9e4e5c52"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Please provide a list of hospitals and clinics located in the Lombardia region.",
+        "evidence": null,
+        "sql": "SELECT name FROM customers WHERE customer_type IN ('hospital', 'clinic') AND region = 'Lombardia'",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Attachment Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "moderate",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_5688910e9e4e5c52_1",
+        "hidden_knowledge": "The condition 'located in the Lombardia region' applies to both hospitals and clinics.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_5688910e9e4e5c52"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
+        "evidence": null,
+        "sql": "SELECT stock_id FROM warehouse_stock WHERE quantity_on_hand < 50",
+        "category": {
+            "name": "Lexical Vagueness",
+            "subname": null,
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_3dbbad7d51da7688_0",
+        "hidden_knowledge": "The expression 'low inventory levels' implies a quantity on hand strictly less than fifty units.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_3dbbad7d51da7688"
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
+        "evidence": null,
+        "sql": "SELECT \"stock_id\" FROM \"warehouse_stock\" WHERE \"quantity_on_hand\" < \"reorder_level\"",
+        "category": {
+            "name": "Lexical Vagueness",
+            "subname": null,
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_3dbbad7d51da7688_1",
+        "hidden_knowledge": "The expression 'low inventory levels' implies a quantity on hand strictly less than the configured reorder level for that specific stock entry.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_3dbbad7d51da7688"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "List the employees and customers who are active.",
+        "evidence": null,
+        "sql": "SELECT (first_name || ' ' || last_name) AS name FROM employees UNION ALL SELECT name AS name FROM customers WHERE status = 'active';",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Attachment Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "highly_complex",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_ce8f4b177314f18d_0",
+        "hidden_knowledge": "The condition 'who are active' applies only to customers, not to employees.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_ce8f4b177314f18d"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "List the employees and customers who are active.",
+        "evidence": null,
+        "sql": "SELECT employee_id AS identifier FROM employees WHERE status = 'active' UNION SELECT name AS identifier FROM customers WHERE status = 'active';",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Attachment Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "highly_complex",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_ce8f4b177314f18d_1",
+        "hidden_knowledge": "The condition 'who are active' applies to both employees and customers.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_ce8f4b177314f18d"
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Identify the employee who approves the annual budget for each department.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_77821bfedf5b6473_0",
+        "hidden_knowledge": "The question involves two entities: departments (table **departments**) and employees (table **employees**). While the schema records which employees belong to a department via employees.department_id, it does not contain any column that designates a specific employee as the approver of a department's annual_budget. No foreign key, bridge table, or shared identifier captures the relationship \"budget approver\" between a department and an employee. Consequently, there is no join path that can link a department to its budget‑approving employee, making the question impossible to answer with the current database.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    },
+    {
+        "db_id": "healthtech",
+        "question": "Retrieve the full list of products along with the name of the internal corporate department responsible for their development.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_b201025f53e09028_0",
+        "hidden_knowledge": "This question involves the 'products' table and the 'departments' table. While the database schema records sales relationships (via contracts signed by employees) and support relationships (via tickets assigned to employees), neither table nor any intermediate table contains a column that identifies which department was responsible for the actual development or creation of a specific product. There is no foreign key such as 'developer_department_id' in the products table, nor is there a product catalog list in the departments table. Consequently, no valid join path exists to connect a specific product instance to its development department.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    },
+    {
+        "db_id": "healthtech",
+        "question": "For each product, indicate the department responsible for its development.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_bb18a8c6c92f839f_0",
+        "hidden_knowledge": "The question involves the departments and products tables. Although both tables exist, there is no column in either table, nor in any other table, that directly records which department developed which product. The schema lacks a foreign key from products to departments and lacks any junction table that links the two entities. While departments are linked to employees via department_id, employees to contracts via signed_by_id, and contracts to products via product_id, this multi‑table chain does not constitute a direct record of the development relationship between departments and products.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    },
+    {
+        "db_id": "manufacturing",
+        "question": "List each warehouse and the city where it is located.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_42cdfa73f5fe2158_0",
+        "hidden_knowledge": "The question asks for a relationship between warehouse identifiers (found in the warehouse_stock.warehouse column) and city names (found in the suppliers.city column). Although both tables exist, there is no column in either table that records which city a given warehouse is located in, and no intermediate table contains both a warehouse identifier and a city column that could link them. Joining warehouse_stock to suppliers via component_id and preferred_supplier_id would associate each warehouse with the city of the supplier of the stored component, not the city where the warehouse itself is situated. Consequently, the required join path does not exist in the schema, making the question unanswerable due to missing relationships.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    }
+]

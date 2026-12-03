@@ -1,0 +1,11 @@
+original_column_name,column_name,column_description,data_format,value_description
+supplier_id,supplier id,unique identifier of the supplier,integer,
+name,supplier name,name of the supplier company (fictional),text,
+country,country,country of the supplier head office,text,
+city,city,city of the supplier head office,text,
+supplier_type,supplier type,kind of supplier,text,"manufacturer, distributor, contract_manufacturer"
+main_category,main category,component category the supplier mainly provides,text,"same vocabulary as components.category, or multi_category for distributors"
+payment_terms_days,payment terms,days allowed to pay the supplier after delivery,integer,
+quality_rating,quality rating,rating from 1 to 5 assigned by procurement,real,"a single judgement, not computed from quality_checks"
+qualified_since,qualified since,date the supplier was approved,date,format: YYYY-MM-DD; from 2015
+status,status,supplier status (status at the snapshot date 2025-12-15),text,"approved, probation, blocked"

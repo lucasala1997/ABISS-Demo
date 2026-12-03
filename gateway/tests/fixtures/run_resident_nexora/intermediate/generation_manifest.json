@@ -1,0 +1,233 @@
+{
+    "format_version": 11,
+    "settings": {
+        "db_name": "uploaded",
+        "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/db",
+        "db_ids": [
+            "healthtech",
+            "manufacturing"
+        ],
+        "database_sha256": {
+            "healthtech": "2d51df2462606ffb7bf022f0f4547133c979640a9d1fe3bcc4c0da7eeda09e28",
+            "manufacturing": "05a84ca34d4860fcc72de00749bfa7613ef8eca50468c0ca572e2675827d4f8a"
+        },
+        "column_descriptions_sha256": {
+            "healthtech": null,
+            "manufacturing": null
+        },
+        "categories": [
+            "AnswerableWithoutEvidenceCategory",
+            "StructureAmbiguityAttachmentCategory",
+            "LexicalVaguenessCategory",
+            "MissingSchemaRelationshipsCategory"
+        ],
+        "styles": [
+            "formal"
+        ],
+        "difficulties": [
+            "simple"
+        ],
+        "validation_categories": [
+            "AnswerableWithoutEvidenceCategory",
+            "AnswerableWithEvidenceCategory",
+            "ConflictingKnowledgeCategory",
+            "ImproperQuestionCategory",
+            "LexicalVaguenessCategory",
+            "MissingExternalKnowledgeCategory",
+            "MissingSchemaEntitiesCategory",
+            "MissingSchemaRelationshipsCategory",
+            "MissingUserKnowledgeCategory",
+            "SemanticMappingEntityAmbiguityCategory",
+            "SemanticMappingLexicalOverlapCategory",
+            "StructureAmbiguityAttachmentCategory",
+            "StructureAmbiguityScopeCategory"
+        ],
+        "generator_models": [
+            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+        ],
+        "generator_sampling": [
+            {
+                "temperature": 1.0,
+                "top_p": 1.0,
+                "max_tokens": 8192,
+                "seed": 42,
+                "n": 1
+            }
+        ],
+        "validator_models": [
+            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+        ],
+        "validator_sampling": [
+            {
+                "temperature": 1.0,
+                "top_p": 1.0,
+                "max_tokens": 8192,
+                "seed": 42
+            }
+        ],
+        "generator_quantization": [
+            null
+        ],
+        "validator_quantization": [
+            null
+        ],
+        "model_files_sha256": {
+            "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+                "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
+                "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
+                "chat_template.jinja": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+                "model.safetensors.index.json": "ede2655fdc05008561983b6e0829c600727c28d591e071077377059f03a6c00e",
+                "hub_commits": [
+                    "b5c939de8f754692c1647ca79fbf85e8c1e70f8a"
+                ]
+            }
+        },
+        "n_samples": 1,
+        "seed": 42,
+        "decoding": {
+            "copy_max_tokens": 2048,
+            "council_backend": {
+                "name": "openai_compatible",
+                "base_url": "http://127.0.0.1:8011/v1",
+                "token_limit_parameter": "max_tokens",
+                "structured_output": "json_schema"
+            }
+        },
+        "schema_rows": 5
+    },
+    "attempts": [
+        {
+            "started_at": "2026-11-22T14:19:12+00:00",
+            "hostname": "luca-gpu-priv-0",
+            "command": [
+                "do_question_generation.py",
+                "--config",
+                "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/protocol.toml",
+                "--machine",
+                "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/machine.toml",
+                "--db_ids",
+                "healthtech",
+                "manufacturing",
+                "--intermediate_results_folder",
+                "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/run/intermediate/",
+                "--output_path",
+                "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/run/questions/questions.json",
+                "--council_backend",
+                "openai_compatible",
+                "--api_base_url",
+                "http://127.0.0.1:8011/v1"
+            ],
+            "python": "3.11.10",
+            "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
+            "sqlite_version": "3.46.0",
+            "library_versions": {
+                "vllm": "0.32.0",
+                "torch": "2.13.0",
+                "transformers": "5.19.0",
+                "tokenizers": "0.23.3",
+                "flashinfer-python": "0.7.0.post1",
+                "triton": "3.7.1",
+                "huggingface-hub": "2.3.0",
+                "jinja2": "3.1.6",
+                "pydantic": "2.14.1",
+                "sqlglot": "30.25.0",
+                "numpy": "2.3.5",
+                "xgrammar": "0.2.8",
+                "mistral-common": "1.13.1",
+                "flashinfer-cubin": null,
+                "flashinfer-jit-cache": null,
+                "flashinfer-jit-cache-sm90a": null,
+                "openai": "3.57.0",
+                "anthropic": "2.12.0"
+            },
+            "git": {
+                "commit": "dc6ab2fd7dd0192688e3a100f9a000a9c5ae32c1",
+                "dirty": false,
+                "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "gpus": [
+                "NVIDIA H200 NVL, 143771 MiB, 570.133.20",
+                "NVIDIA H200 NVL, 143771 MiB, 570.133.20"
+            ],
+            "cuda_visible_devices": "0,1",
+            "council_api": {
+                "api_key_env": null,
+                "timeout_seconds": 600.0,
+                "max_retries": 3,
+                "max_concurrency": 8
+            },
+            "usage_log": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/run/usage.jsonl",
+            "trace_log": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/run/traces.jsonl",
+            "sampling_sources": {
+                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                    "source": "generation_config.json",
+                    "overrides": {
+                        "temperature": 1.0,
+                        "top_p": 1.0
+                    }
+                }
+            },
+            "run_config": {
+                "protocol_file": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/protocol.toml",
+                "protocol_sha256": "5916f3157b8c02023021c59570405bf43fdac38628a541dad6e5e6ed0420c8bd",
+                "machine_file": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/machine.toml",
+                "machine_sha256": "40f73dc4a7bc07dc8082c5b7650e4cba07da411c0007a7bf9516272b639a25a6",
+                "arguments": {
+                    "api_base_url": "http://127.0.0.1:8011/v1",
+                    "api_key_env": null,
+                    "api_max_concurrency": 8,
+                    "api_max_retries": 3,
+                    "api_reasoning": "on",
+                    "api_reasoning_effort": null,
+                    "api_reasoning_summary": "on",
+                    "api_structured_output": "json_schema",
+                    "api_timeout": 600.0,
+                    "api_token_limit_parameter": "max_tokens",
+                    "categories": [
+                        "AnswerableWithoutEvidence",
+                        "StructureAmbiguityAttachment",
+                        "LexicalVagueness",
+                        "MissingSchemaRelationships"
+                    ],
+                    "config": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/protocol.toml",
+                    "copy_max_tokens": 2048,
+                    "council_backend": "openai_compatible",
+                    "db_ids": [
+                        "healthtech",
+                        "manufacturing"
+                    ],
+                    "db_name": "uploaded",
+                    "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/db",
+                    "difficulties": [
+                        "simple"
+                    ],
+                    "engine_overrides": null,
+                    "generator_max_tokens": 8192,
+                    "gpu_memory_utilization": 0.9,
+                    "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/run/intermediate/",
+                    "limit_categories": false,
+                    "machine": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/machine.toml",
+                    "max_num_seqs": null,
+                    "model_names": [
+                        "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+                    ],
+                    "n_samples": 1,
+                    "output_path": "/home/luca-sala/abiss-live/jobs/20261122-151818-nexora/run/questions/questions.json",
+                    "quantization": null,
+                    "resume": false,
+                    "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+                    "schema_rows": 5,
+                    "seed": 42,
+                    "sleep_level": null,
+                    "styles": [
+                        "formal"
+                    ],
+                    "tensor_parallel_size": 2,
+                    "validator_max_tokens": 8192,
+                    "verbose": true
+                }
+            }
+        }
+    ]
+}

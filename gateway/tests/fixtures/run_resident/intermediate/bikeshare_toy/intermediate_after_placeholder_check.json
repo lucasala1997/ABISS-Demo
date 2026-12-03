@@ -1,0 +1,141 @@
+{
+    "format_version": 11,
+    "label": "after_placeholder_check",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know the average membership fee for members who are on the annual plan.",
+            "evidence": null,
+            "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Show the stations and bikes that have status active.",
+            "evidence": null,
+            "sql": "SELECT s.name AS station_name, b.serial_code AS bike_serial\nFROM stations s\nJOIN bikes b ON b.home_station_id = s.station_id\nWHERE b.status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_0",
+            "hidden_knowledge": "The condition that have status active applies only to bikes, not to stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Show the stations and bikes that have status active.",
+            "evidence": null,
+            "sql": "SELECT * FROM stations WHERE status = 'active';\nSELECT * FROM bikes WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_1",
+            "hidden_knowledge": "The condition that have status active applies to both stations and bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the names and capacities of stations that have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "In this context, the term high capacity means a station whose capacity is at least 15 bicycles.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the names and capacities of stations that have high capacity.",
+            "evidence": null,
+            "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "In this context, the term high capacity means a station whose capacity is at least 25 bicycles.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to know the address of the home station for each member.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question requires linking the members entity (table *members*) with the stations entity (table *stations*) to retrieve the station address that serves as each member's home base. However, the *members* table does not contain any column (such as home_station_id) that identifies a specific station for a member, and the *stations* table does not contain any column that references a member. There is no intermediate table that records a member‑to‑station assignment, and the only shared attribute, *city*, does not uniquely map a member to a single station. Consequently, there is no join path—no foreign key, no matching identifier, and no junction table—that would allow the database to associate a particular member with a particular station, rendering the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

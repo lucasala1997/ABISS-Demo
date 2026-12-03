@@ -1,0 +1,10 @@
+original_column_name,column_name,column_description,data_format,value_description
+maintenance_id,maintenance id,unique identifier of the maintenance intervention,integer,
+bike_id,bike id,bike that was repaired,integer,
+station_id,station id,station where the bike was picked up for repair,integer,
+reported_date,reported date,date the problem was reported,date,format: YYYY-MM-DD
+completed_date,completed date,date the repair was completed,date,format: YYYY-MM-DD; NULL while the intervention is not closed
+issue_type,issue type,category of the problem,text,"flat_tire, brakes, chain, lights, battery, frame"
+description,description,short free-text note by the workshop,text,
+cost,cost,cost of the repair (parts and labour) in EUR,real,NULL while not closed
+status,status,status of the intervention,text,"open, in_progress, closed"

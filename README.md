@@ -1,66 +1,57 @@
-# ABISS demo — Interactive Evaluation of Text-to-SQL Agents on Ambiguous and Unanswerable Questions
+# ABISS demo: interactive evaluation of Text-to-SQL agents on ambiguous and unanswerable questions
 
-This repository holds the demonstration of [ABISS](https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction) for the ICDE 2027 demonstrations track. ABISS builds a Text-to-SQL benchmark from a relational database and evaluates Text-to-SQL systems in dialogues with a simulated user. It covers answerable, ambiguous and unanswerable questions.
+This repository holds the demonstration of ABISS for the ICDE 2027 demonstrations track. ABISS builds a Text-to-SQL
+benchmark of answerable, ambiguous and unanswerable questions from a relational database, validates each candidate question
+in ten stages judged mostly by a council of three LLMs, and evaluates Text-to-SQL systems in dialogues with a simulated user.
+ABISS itself: https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction.
 
-The demonstration is a web application with an overview and three screens:
+Video: https://youtu.be/VQ-bAzAczs4
 
-| Key | Screen | What it shows |
-|---|---|---|
-| `0` | Overview | the three steps of ABISS, the taxonomy of questions, the databases |
-| `1` | Generate & Validate | a candidate question written by an LLM, and the ten validation stages that keep or remove it, with the votes of the council |
-| `2` | Benchmarking | the dialogue between a system under test and the simulated user, and what happens behind the simulated user |
-| `3` | Four Modes | the same question and system in the four category modes, side by side |
-| `4` | Paper Results | results reported in the ABISS paper |
+## What is here
 
-The three screens share one selection: collection (BIRD or Spider), database, subcategory, style, difficulty and question. You make it by clicking the parts of the sentence at the top of each screen.
+| Folder | What it is |
+|---|---|
+| `demo-gui-v3/` | the web application (React, Vite): Overview (upload), Generate & Validate, Benchmarking, Four Modes, Results; its data in `demo-gui-v3/data/` |
+| `gateway/` | the Python gateway: converts an uploaded database to SQLite, runs ABISS on a GPU server, imports the run, serves the GUI and the downloads |
+| `toy_db/` | small fictional databases used to try the upload, in every accepted format |
 
-Video of the demonstration: https://youtu.be/pYGKCgZD5nE
+The screens share one selection (collection, database, subcategory, style, difficulty, question), made by clicking the parts
+of the sentence at the top of each screen. They show the stored runs of the ABISS paper (the 11 BIRD and 11 Spider databases:
+10,296 candidate questions, and 24,648 dialogues of three systems under test in the four category modes) and the runs of
+uploaded databases, replayed step by step.
 
-## Run it
+## Run the screens without a GPU
 
 You need Node.js 20 or later.
 
 ```bash
-cd demo-gui
+cd demo-gui-v3
 npm ci
 npm run dev        # http://localhost:5173
+npm run build      # static build in demo-gui-v3/dist/, with the data copied into dist/data/
 ```
 
-Other commands:
+Without the gateway the application is a replay of the stored runs (and of the uploaded example `DataHealth_DBs`).
+
+## Upload a database (gateway and GPU server)
+
+The gateway (`gateway/`, Python 3.11, `uv`) accepts SQLite files, SQL dumps, CSV and Excel files (column types and keys are
+inferred), or a `.zip` of them. For each upload it runs ABISS's generation and validation with the three-model council and
+then the interactive evaluation of the three systems in the four category modes, on a GPU server that it reaches through a
+JupyterLab bridge, and imports questions and dialogues so that the uploaded database opens on every screen. With
+`--resident`, the three models stay loaded (asleep, vLLM sleep mode) in one process on the server between uploads. On two
+H200 GPUs, the two-database example `toy_db/exports/nexora.zip` (24 candidates) showed its questions 14 min after the upload
+and its dialogues 21 min after. See `gateway/README.md` for the setup, the runbook and the measurements.
 
 ```bash
-npm run build      # static build in demo-gui/dist/, with the data copied into dist/data/
-npm run preview    # serves the build at http://localhost:4173
-npm test
-npm run lint
+cd gateway
+uv run pytest -q
+uv run python -m abiss_gateway.worker_ctl start          # load the three models once on the GPU server
+uv run python -m abiss_gateway --port 8765 --resident     # then open http://127.0.0.1:8765
 ```
 
-The application needs no GPU and no network connection: the fonts are bundled.
-
-### Controls
-
-- **Presentation mode**: press `P`, or open with `?present=1`. Text is larger, `→` and `←` move one step, and `0`–`4` change screen.
-- **Bottom bar**: restart, step back, play or pause, step forward, speed `1×` or `4×`.
-- **Reset demo** (bottom left): back to the default question.
-
-## Data
-
-All content shown by the interface (questions, SQL, votes, dialogues, results) is read from `demo_data/`; the code contains no example text and no numbers.
-
-```
-demo_data/
-  abiss_demo_data.json                          taxonomy, models, validation stages, database schemas,
-                                                index of all candidate questions, overview texts, results
-  questions/<collection>/<database>/<subcategory>.json   each candidate question with its validation, stage by stage
-  dialogues/<collection>/<database>/<subcategory>.json   the dialogues of the benchmark
-```
-
-The data cover:
-- the 11 BIRD (dev) databases and 11 company-related Spider databases used in the ABISS paper;
-- all 10,296 candidate questions, accepted or rejected;
-- the 24,648 dialogues of three systems under test, each in the four category modes, on the balanced evaluation subsets of the paper. The three systems are GPT-OSS-120B, Qwen3.5-122B-A10B-FP8 and NVIDIA-Nemotron-3-Super-120B-A12B-FP8.
-
-The main JSON is loaded at start; the detail files are loaded one at a time, when a database and a subcategory are chosen. Every file is checked against a schema (`demo-gui/src/data/schema.ts`). If a field is wrong, the interface names the field instead of showing a blank page.
+The gateway reaches the server through a JupyterLab bridge (`ABISS_BRIDGE_DIR`), and expects on the server an ABISS checkout,
+its virtual environment, the three models and `env.sh` under `~/abiss-live` (`gateway/README.md`).
 
 ## Citation
 

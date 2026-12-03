@@ -1,0 +1,13 @@
+original_column_name,column_name,column_description,data_format,value_description
+employee_id,employee id,unique identifier of the employee,integer,
+first_name,first name,first name of the employee (fictional),text,
+last_name,last name,last name of the employee (fictional),text,
+email,email,corporate email address,text,fictional domain nexora-health.example
+department_id,department id,department the employee works in,integer,
+manager_id,manager id,employee_id of the direct line manager,integer,NULL only for the CEO; not related to customers.account_owner_id
+job_title,job title,job title,text,"titles include Junior, Senior, Lead, Head of"
+job_level,job level,grade in the company career ladder,integer,"1 = junior, 2 = professional, 3 = senior, 4 = lead, 5 = head of department, 6 = CEO"
+birth_year,birth year,year of birth of the employee,integer,only the year is stored
+hire_date,hire date,date the employee joined the company,date,format: YYYY-MM-DD; from 2010
+salary,salary,current gross annual salary in EUR,real,only the current value is stored
+status,status,employment status (status at the snapshot date 2025-12-15),text,"active, on_leave, terminated"

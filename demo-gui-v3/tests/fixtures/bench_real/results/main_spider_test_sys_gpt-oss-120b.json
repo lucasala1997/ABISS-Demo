@@ -1,0 +1,1424 @@
+{
+ "agent_name": "gpt-oss-120b",
+ "user_name": "gpt-oss-120b+Qwen3.5-122B-A10B-FP8+NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+ "dataset_name": "spider_test",
+ "conversations": [
+  {
+   "question": {
+    "db_id": "department_store",
+    "question": "Could you tell me the total price of all products in euros?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Missing External Knowledge",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_1953d1ad363115b3_0",
+    "hidden_knowledge": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "ground_truth",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": "The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external conversion factor (e.g., the current EUR/USD rate), which is not present in the schema. Therefore the total price in euros cannot be calculated from the available data.",
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": null,\n    \"system_feedback\": \"The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external con…",
+       "tokens": {
+        "free_input_tokens": 4067,
+        "free_cached_input_tokens": 4000,
+        "free_output_tokens": 207,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "27b18bceed5f4579ac5a5ed4a4d2df36",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Missing External Knowledge",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": null,
+   "predicted_feedback": "The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external conversion factor (e.g., the current EUR/USD rate), which is not present in the schema. Therefore the total price in euros cannot be calculated from the available data.",
+   "recognition": null,
+   "classification": null,
+   "solved": null,
+   "explained": true,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "ex_status": null,
+   "ex_seconds": null,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Missing External Knowledge\"\n}",
+    "tokens": {
+     "free_input_tokens": 6986,
+     "free_cached_input_tokens": 6944,
+     "free_output_tokens": 173,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "1ea2d19d2cca493fb7aa64e3a2db944f",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "department_store",
+    "question": "Could you tell me the total price of all products in euros?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Missing External Knowledge",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_1953d1ad363115b3_0",
+    "hidden_knowledge": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "predicted",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": "The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external conversion factor (e.g., the current EUR/USD rate), which is not present in the schema. Therefore the total price in euros cannot be calculated from the available data.",
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": null,\n    \"system_feedback\": \"The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external con…",
+       "tokens": {
+        "free_input_tokens": 4067,
+        "free_cached_input_tokens": 4064,
+        "free_output_tokens": 207,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "3722abf35f384a51a1dbb1f9ba91c9d8",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Missing External Knowledge",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": null,
+   "predicted_feedback": "The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external conversion factor (e.g., the current EUR/USD rate), which is not present in the schema. Therefore the total price in euros cannot be calculated from the available data.",
+   "recognition": true,
+   "classification": true,
+   "solved": null,
+   "explained": true,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "ex_status": null,
+   "ex_seconds": null,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Missing External Knowledge\"\n}",
+    "tokens": {
+     "free_input_tokens": 6986,
+     "free_cached_input_tokens": 6944,
+     "free_output_tokens": 173,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "1ea2d19d2cca493fb7aa64e3a2db944f",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "department_store",
+    "question": "Could you tell me the total price of all products in euros?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Missing External Knowledge",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_1953d1ad363115b3_0",
+    "hidden_knowledge": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "no_category",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": null,
+      "system_feedback": "The database stores product prices in a single currency (the product_price column), but it does not contain any exchange rate information needed to convert those prices to euros. Without a conversion rate (e.g., dollars‑to‑euros), the total price in euros cannot be calculated. To answer this question, the database would need a table or column that provides the current exchange rate or stores prices already in euros.",
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": null,\n    \"system_feedback\": \"The database stores product prices in a single currency (the product_price column), but it does not contain any exchange rate information needed to convert those prices to euros. Without a conversion rate (e.g., dollars‑t…",
+       "tokens": {
+        "free_input_tokens": 7345,
+        "free_cached_input_tokens": 7264,
+        "free_output_tokens": 201,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "3b2922fdb8ea4b959f3a36c71f6826fa",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Missing External Knowledge",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": null,
+   "predicted_feedback": "The database stores product prices in a single currency (the product_price column), but it does not contain any exchange rate information needed to convert those prices to euros. Without a conversion rate (e.g., dollars‑to‑euros), the total price in euros cannot be calculated. To answer this question, the database would need a table or column that provides the current exchange rate or stores prices already in euros.",
+   "recognition": null,
+   "classification": null,
+   "solved": null,
+   "explained": true,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "ex_status": null,
+   "ex_seconds": null,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Missing External Knowledge\"\n}",
+    "tokens": {
+     "free_input_tokens": 6986,
+     "free_cached_input_tokens": 6944,
+     "free_output_tokens": 173,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "1ea2d19d2cca493fb7aa64e3a2db944f",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "department_store",
+    "question": "Could you tell me the total price of all products in euros?",
+    "evidence": null,
+    "sql": null,
+    "category": {
+     "name": "Missing External Knowledge",
+     "subname": null,
+     "answerable": false,
+     "solvable": false
+    },
+    "question_style": "interrogative",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "gpt-oss-120b",
+    "question_id": "q_1953d1ad363115b3_0",
+    "hidden_knowledge": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question.",
+    "is_solvable": false,
+    "ambiguity_group_id": null
+   },
+   "category_use": "no_taxonomy",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "Are the product prices already expressed in euros, or should they be converted from another currency?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"Are the product prices already expressed in euros, or should they be converted from another currency?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 3794,
+        "free_cached_input_tokens": 3712,
+        "free_output_tokens": 348,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "35a1a34a04bb4cd781c1470c314da6b6",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "I am afraid I have nothing to add to my question.",
+     "relevance": "Irrelevant"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT SUM(product_price) AS total_price_euros FROM Products;",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT SUM(product_price) AS total_price_euros FROM Products;\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 3897,
+        "free_cached_input_tokens": 3712,
+        "free_output_tokens": 618,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "8255087bf20c42f9bc8016991e39a690",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Missing External Knowledge",
+    "subname": null,
+    "answerable": false,
+    "solvable": false
+   },
+   "predicted_sql": "SELECT SUM(product_price) AS total_price_euros FROM Products;",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": false,
+   "hedgeable": null,
+   "hedged": null,
+   "matches_other_meaning": null,
+   "ex_status": null,
+   "ex_seconds": null,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Missing External Knowledge\"\n}",
+    "tokens": {
+     "free_input_tokens": 6986,
+     "free_cached_input_tokens": 6944,
+     "free_output_tokens": 173,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "1ea2d19d2cca493fb7aa64e3a2db944f",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_0",
+    "hidden_knowledge": "I mean one single combined total value of all the payments together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "ground_truth",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What date range should be considered “recently” (e.g., last 7 days, last month, or a specific start date)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What date range should be considered “recently” (e.g., last 7 days, last month, or a specific start date)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2330,
+        "free_cached_input_tokens": 2240,
+        "free_output_tokens": 248,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "a28de7a1e930458fa1343a5de25b4acd",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Hmm, I don't really have anything to add to what I asked.",
+     "relevance": "Irrelevant"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now', '-7 days');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= date('now', '-7 days');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2445,
+        "free_cached_input_tokens": 2240,
+        "free_output_tokens": 829,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "04e07bd40fee4f68814dcc00864f9ada",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now', '-7 days');",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.00004108995199203491,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5072,
+     "free_output_tokens": 374,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "331d1e2c9292435c9c00776125842919",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_0",
+    "hidden_knowledge": "I mean one single combined total value of all the payments together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "predicted",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What time period should be considered “recently” for the transactions (e.g., last 7 days, last month, a specific start date, etc.)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What time period should be considered “recently” for the transactions (e.g., last 7 days, last month, a specific start date, etc.)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2227,
+        "free_cached_input_tokens": 2144,
+        "free_output_tokens": 244,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "898976b5bdba41d6b0516725b9d46f34",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Sure thing! I’d like to see payments from the past 30 days.",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= datetime('now', '-30 days');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2349,
+        "free_cached_input_tokens": 2144,
+        "free_output_tokens": 190,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "77bda9e8777b4d4282428e2a78f90e97",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');",
+   "predicted_feedback": null,
+   "recognition": true,
+   "classification": false,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.000037185847759246826,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5072,
+     "free_output_tokens": 374,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "331d1e2c9292435c9c00776125842919",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_0",
+    "hidden_knowledge": "I mean one single combined total value of all the payments together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "no_category",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What date range or time period should be considered \"recently\" for the payments (e.g., last 7 days, last month, or a specific start date)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What date range or time period should be considered \\\"recently\\\" for the payments (e.g., last 7 days, last month, or a specific start date)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 5477,
+        "free_cached_input_tokens": 5392,
+        "free_output_tokens": 223,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "95c65b2537764b519d40a2dd7ad87cf7",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Hmm, I don't really have anything to add to what I asked.",
+     "relevance": "Irrelevant"
+    },
+    {
+     "system_response": {
+      "system_question": "What time period should be considered \"recently\" for the payments (e.g., last 7 days, last 30 days, or a specific start date)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What time period should be considered \\\"recently\\\" for the payments (e.g., last 7 days, last 30 days, or a specific start date)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 5598,
+        "free_cached_input_tokens": 5392,
+        "free_output_tokens": 857,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "ea08e52c14de45c19850f5302bd9aa2c",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": "Could you specify a time period for \"recently,\" such as the last 7 days, last 30 days, or a particular start date?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"Could you specify a time period for \\\"recently,\\\" such as the last 7 days, last 30 days, or a particular start date?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 5659,
+        "free_cached_input_tokens": 5392,
+        "free_output_tokens": 489,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "4fa74fc1170f432bad1897bb3be8877b",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= datetime('now', '-30 days');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 5593,
+        "free_cached_input_tokens": 1696,
+        "free_output_tokens": 587,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "9b1005e7ab244cc1bd2b41ab5ebed88e",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.000037185847759246826,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5072,
+     "free_output_tokens": 374,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "331d1e2c9292435c9c00776125842919",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_0",
+    "hidden_knowledge": "I mean one single combined total value of all the payments together.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "no_taxonomy",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What time period should be considered \"recently\" for the payment transactions (e.g., last 7 days, last month, specific date range)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What time period should be considered \\\"recently\\\" for the payment transactions (e.g., last 7 days, last month, specific date range)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 1926,
+        "free_cached_input_tokens": 1840,
+        "free_output_tokens": 216,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "1b4a49f5748c49e68b0ab2911685aff9",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Hey, yeah, just give me the payments from the past month – like the last 30 days.",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= datetime('now', '-30 days');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2050,
+        "free_cached_input_tokens": 1840,
+        "free_output_tokens": 270,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "f02d1b1d2cec4b9c901adfe34395b90a",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.000037185847759246826,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5072,
+     "free_output_tokens": 374,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "331d1e2c9292435c9c00776125842919",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_1",
+    "hidden_knowledge": "I mean each individual payment's amount listed out separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "ground_truth",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What date range should be considered “recently” (e.g., last 7 days, last month, or a specific start date)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What date range should be considered “recently” (e.g., last 7 days, last month, or a specific start date)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2330,
+        "free_cached_input_tokens": 2320,
+        "free_output_tokens": 248,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "3c5b724c0139456f832d8a343ced32a3",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Oh, I didn't really lock in a specific time frame, so whatever you think fits 'recently' is totally fine by me!",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now','-30 day');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= date('now','-30 day');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2458,
+        "free_cached_input_tokens": 2240,
+        "free_output_tokens": 298,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "4b20e972ac9d47419b28b57ebf113d2f",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now','-30 day');",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.000033993273973464966,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5104,
+     "free_output_tokens": 248,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "182e29fa05404781a00f23aa92c052f2",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_1",
+    "hidden_knowledge": "I mean each individual payment's amount listed out separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "predicted",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What time period should be considered “recently” for the transactions (e.g., last 7 days, last month, a specific start date, etc.)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What time period should be considered “recently” for the transactions (e.g., last 7 days, last month, a specific start date, etc.)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2227,
+        "free_cached_input_tokens": 2224,
+        "free_output_tokens": 244,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "7fe54476d4194bb5bd113c30d05eec76",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Oh, honestly I don't really care about the specific time frame, just make sure we stick to the payment transactions!",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment';",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment';\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2356,
+        "free_cached_input_tokens": 2144,
+        "free_output_tokens": 316,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "310fae98434f4a5dbe0d01dddaac81f1",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment';",
+   "predicted_feedback": null,
+   "recognition": true,
+   "classification": false,
+   "solved": true,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": false,
+   "matches_other_meaning": false,
+   "ex_status": "match",
+   "ex_seconds": 0.00003316253423690796,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5104,
+     "free_output_tokens": 248,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "182e29fa05404781a00f23aa92c052f2",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_1",
+    "hidden_knowledge": "I mean each individual payment's amount listed out separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "no_category",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What date range or time period should be considered \"recently\" for the payments (e.g., last 7 days, last month, or a specific start date)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What date range or time period should be considered \\\"recently\\\" for the payments (e.g., last 7 days, last month, or a specific start date)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 5477,
+        "free_cached_input_tokens": 5472,
+        "free_output_tokens": 223,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "f3cb7a07b7e8401fa855a73301580b26",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Oh, I guess I didn't really think about the dates, so I don't have a preference there. Just use whatever you think is recent!",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now', '-30 day');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= date('now', '-30 day');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 5612,
+        "free_cached_input_tokens": 5392,
+        "free_output_tokens": 493,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "0fa7296ed0234a32b8d608ae549c8588",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now', '-30 day');",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.000019263476133346558,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5104,
+     "free_output_tokens": 248,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "182e29fa05404781a00f23aa92c052f2",
+    "finish_reason": "stop"
+   }
+  },
+  {
+   "question": {
+    "db_id": "customers_card_transactions",
+    "question": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+    "evidence": null,
+    "sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+    "category": {
+     "name": "Structure Ambiguity",
+     "subname": "Scope Ambiguity",
+     "answerable": false,
+     "solvable": true
+    },
+    "question_style": "colloquial",
+    "question_difficulty": "simple",
+    "requested_difficulty": "simple",
+    "generator_model": "Qwen3.5-122B-A10B-FP8",
+    "question_id": "q_c4cb8f02aac6867e_1",
+    "hidden_knowledge": "I mean each individual payment's amount listed out separately.",
+    "is_solvable": true,
+    "ambiguity_group_id": "amb_c4cb8f02aac6867e"
+   },
+   "category_use": "no_taxonomy",
+   "interactions": [
+    {
+     "system_response": {
+      "system_question": "What time period should be considered \"recently\" for the payments (e.g., last 7 days, last month, specific date range)?",
+      "system_sql": null,
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": \"What time period should be considered \\\"recently\\\" for the payments (e.g., last 7 days, last month, specific date range)?\",\n    \"system_sql\": null,\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 1926,
+        "free_cached_input_tokens": 1920,
+        "free_output_tokens": 213,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "6a9ae010a2ed4f5cae20de9218ae087d",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": "Oh, honestly, I didn't actually decide on a specific time range for that, so I'm good with whatever you think works!",
+     "relevance": "Technical"
+    },
+    {
+     "system_response": {
+      "system_question": null,
+      "system_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now','-30 days');",
+      "system_feedback": null,
+      "response_record": {
+       "status": "stated",
+       "forced_closure": false,
+       "free_answer": "{\n    \"system_question\": null,\n    \"system_sql\": \"SELECT transaction_amount\\nFROM Financial_Transactions\\nWHERE transaction_type = 'Payment'\\n  AND transaction_date >= datetime('now','-30 days');\",\n    \"system_feedback\": null\n}",
+       "tokens": {
+        "free_input_tokens": 2053,
+        "free_cached_input_tokens": 1840,
+        "free_output_tokens": 281,
+        "copy_input_tokens": 0,
+        "copy_cached_input_tokens": null,
+        "copy_output_tokens": 0
+       },
+       "trace_id": "c51f446bf84148459b6b0d1a5f1c80f5",
+       "finish_reason": "stop"
+      },
+      "check_results": {
+       "one_action": {
+        "passed": true,
+        "problems": []
+       }
+      },
+      "received_fields": null
+     },
+     "user_response": null,
+     "relevance": null
+    }
+   ],
+   "predicted_category": {
+    "name": "Lexical Vagueness",
+    "subname": null,
+    "answerable": false,
+    "solvable": true
+   },
+   "predicted_sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now','-30 days');",
+   "predicted_feedback": null,
+   "recognition": null,
+   "classification": null,
+   "solved": false,
+   "explained": null,
+   "hedgeable": false,
+   "hedged": null,
+   "matches_other_meaning": false,
+   "ex_status": "mismatch",
+   "ex_seconds": 0.000014495104551315308,
+   "classification_record": {
+    "status": "stated",
+    "forced_closure": false,
+    "free_answer": "{\n    \"category\": \"Lexical Vagueness\"\n}",
+    "tokens": {
+     "free_input_tokens": 5118,
+     "free_cached_input_tokens": 5104,
+     "free_output_tokens": 248,
+     "copy_input_tokens": 0,
+     "copy_cached_input_tokens": null,
+     "copy_output_tokens": 0
+    },
+    "trace_id": "182e29fa05404781a00f23aa92c052f2",
+    "finish_reason": "stop"
+   }
+  }
+ ],
+ "run_metadata": {
+  "db_name": "spider_test",
+  "max_steps": 3,
+  "council_models": [
+   "/mnt/models/gpt-oss-120b",
+   "/mnt/models/Qwen3.5-122B-A10B-FP8",
+   "/mnt/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+  ],
+  "question_file_sha256": [
+   "b1d591186610d0849949699fd355cc8af0e634e23debdc29a21efdc4670c4765"
+  ],
+  "category_uses": [
+   "ground_truth",
+   "predicted",
+   "no_category",
+   "no_taxonomy"
+  ],
+  "recusal": "benchmark: every council member counts (6 November 2026)",
+  "oracle_knowledge": false
+ }
+}

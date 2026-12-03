@@ -1,0 +1,285 @@
+{
+    "format_version": 11,
+    "label": "after_duplicate_removal",
+    "questions": [
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count\nFROM employees\nWHERE status = 'active' AND salary > 120000;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_57235f39ae8fb1de_0"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS supplier_count FROM suppliers WHERE quality_rating > 4.0;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_4edbe6902a86698a_0"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to retrieve the employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, email, department_id, manager_id, job_title, job_level, birth_year, hire_date, salary, status\nFROM employees\nWHERE job_title NOT LIKE '%Intern%'\n   OR (job_title LIKE '%Intern%' AND hire_date > '2020-12-31');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_0",
+            "hidden_knowledge": "The phrase 'hired after 2020' applies only to interns, not to employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to retrieve the employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT * FROM employees WHERE hire_date > '2020-12-31';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_1",
+            "hidden_knowledge": "The phrase 'hired after 2020' applies to both employees and interns.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors approved in 2022.",
+            "evidence": null,
+            "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND (supplier_type <> 'distributor'\n       OR (supplier_type = 'distributor' AND substr(qualified_since, 1, 4) = '2022'));",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_0",
+            "hidden_knowledge": "The condition 'approved in 2022' applies only to distributors, not to suppliers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors approved in 2022.",
+            "evidence": null,
+            "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND substr(qualified_since, 1, 4) = '2022'\n  AND supplier_type IN ('manufacturer', 'distributor');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_1",
+            "hidden_knowledge": "The condition 'approved in 2022' applies to both suppliers and distributors.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 100000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_0",
+            "hidden_knowledge": "The term high means a salary greater than 100000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 80000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_1",
+            "hidden_knowledge": "The term high means a salary greater than 80000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to see a list of suppliers with high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.5;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_0",
+            "hidden_knowledge": "The term 'high' means a quality rating of 4.5 or greater.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to see a list of suppliers with high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_1",
+            "hidden_knowledge": "The term 'high' means a quality rating of 4.0 or greater.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know the email address of the manager for each department.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_77821bfedf5b6473_0",
+            "hidden_knowledge": "The question refers to two entities that are present in the schema: departments (which defines each department) and employees (which stores the email address of staff members). However, there is no column in the departments table that records which employee is the manager of that department, nor is there any junction table that links a department to a specific employee serving as its manager. The employees table does contain a manager_id column, but that column points to the manager of an *employee*, not the manager of a department. Consequently, there is no join path—no foreign key, no shared identifier, and no intermediate table—that can associate a department with the email address of its manager. Therefore the question cannot be answered with the current schema.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "For each supplier, list the names of warehouses that are located in the same city as the supplier.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_cf710edfea19cbf2_0",
+            "hidden_knowledge": "The question involves two entities: suppliers (table **suppliers**) and warehouses (table **warehouse_stock**). The suppliers table contains a **city** column that records the city where each supplier is based. The warehouse_stock table records the warehouse name but does not have any column (such as city, address, or location code) that indicates where a warehouse is situated, nor is there any other table that links a warehouse to a city. Consequently, there is no column in either table, nor any intermediate table, that provides a common identifier or matching value to join a supplier to a warehouse based on city. Because the relationship \"warehouse is in the same city as a supplier\" is not captured anywhere in the schema, the question cannot be answered.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

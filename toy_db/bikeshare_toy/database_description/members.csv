@@ -1,0 +1,10 @@
+original_column_name,column_name,column_description,data_format,value_description
+member_id,member id,unique identifier of the member,integer,
+first_name,first name,first name of the member,text,
+last_name,last name,last name of the member,text,
+birth_year,birth year,year of birth of the member,integer,only the year is stored
+city,city,city of residence of the member,text,may differ from the city of the stations the member rides from
+plan,plan,subscription plan of the member,text,"pay_per_ride, monthly, annual"
+membership_fee,membership fee,"price of the subscription plan paid by the member, in EUR",real,"per month for monthly, per year for annual, 0 for pay_per_ride; reduced for members under 26"
+join_date,join date,date the member registered,date,format: YYYY-MM-DD
+status,status,current account status,text,"active, suspended, cancelled"

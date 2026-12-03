@@ -1,0 +1,489 @@
+{
+    "format_version": 11,
+    "label": "gen_1_Qwen3.5-122B-A10B-FP8_questions",
+    "questions": [
+        {
+            "db_id": "healthtech",
+            "question": "Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_04d0f0627f2bccdd_0"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3b133a81fcd9150c_0"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please provide a list of hospitals and clinics located in the Lombardia region.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_5688910e9e4e5c52_0",
+            "hidden_knowledge": "The condition 'located in the Lombardia region' applies only to clinics, not to hospitals.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_5688910e9e4e5c52"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please provide a list of hospitals and clinics located in the Lombardia region.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_5688910e9e4e5c52_1",
+            "hidden_knowledge": "The condition 'located in the Lombardia region' applies to both hospitals and clinics.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_5688910e9e4e5c52"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_390d1dcd39e41a93_0",
+            "hidden_knowledge": "The conditions 'from Italy' and 'quality rating above 4.0' apply only to manufacturers, not to distributors. Distributors can be from any country with any quality rating.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_390d1dcd39e41a93"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_390d1dcd39e41a93_1",
+            "hidden_knowledge": "The conditions 'from Italy' and 'quality rating above 4.0' apply to both distributors and manufacturers. All returned suppliers must satisfy both conditions regardless of their supplier type.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_390d1dcd39e41a93"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Retrieve a comprehensive list of all products that are classified as expensive.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_7082e1a76743b352_0",
+            "hidden_knowledge": "The term 'classified as expensive' means the product has a list_price strictly greater than 1000.0.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_7082e1a76743b352"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Retrieve a comprehensive list of all products that are classified as expensive.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_7082e1a76743b352_1",
+            "hidden_knowledge": "The term 'classified as expensive' means the product has a list_price strictly greater than 500.0.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_7082e1a76743b352"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3dbbad7d51da7688_0",
+            "hidden_knowledge": "The expression 'low inventory levels' implies a quantity on hand strictly less than fifty units.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3dbbad7d51da7688"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3dbbad7d51da7688_1",
+            "hidden_knowledge": "The expression 'low inventory levels' implies a quantity on hand strictly less than the configured reorder level for that specific stock entry.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3dbbad7d51da7688"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Retrieve the full list of products along with the name of the internal corporate department responsible for their development.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_b201025f53e09028_0",
+            "hidden_knowledge": "This question involves the 'products' table and the 'departments' table. While the database schema records sales relationships (via contracts signed by employees) and support relationships (via tickets assigned to employees), neither table nor any intermediate table contains a column that identifies which department was responsible for the actual development or creation of a specific product. There is no foreign key such as 'developer_department_id' in the products table, nor is there a product catalog list in the departments table. Consequently, no valid join path exists to connect a specific product instance to its development department.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "Identify the production line assigned to operate within each supplier's country.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_562ead06d3d3fdc8_0",
+            "hidden_knowledge": "This question is unanswerable due to missing relationships between the entities involved. The 'suppliers' table contains country information (country column), and the 'production_batches' table contains production line information (production_line column). However, there is no join path—neither a foreign key constraint, nor a shared identifier, nor any matching column—that connects suppliers to production lines. No intermediate table records which production line is associated with which supplier, and no column in either table contains values that could establish this relationship through a value match. Therefore, it is impossible to determine which production line operates in each supplier's country, even though both entities exist in the database.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_04d0f0627f2bccdd_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order."
+                    },
+                    "free_answer": "## Step-by-Step Thinking Process\n\n1. **Analyze Database Schema**: I reviewed all 8 tables (departments, employees, products, customers, contracts, device_deployments, invoices, support_tickets) to understand what data is available for querying.\n\n2. **Check Category Requirements**: The question must be \"Answerable Without Evidence\" - meaning it can be answered solely using the database schema and data without needing external information, clarification, or context.\n\n3. **Review Difficulty Level**: For \"Simple SQL Criteria\", the query should use a single table with basic WHERE clauses, simple ORDER BY, and possibly basic aggregate functions. No joins, subqueries, or GROUP BY required.\n\n4. **Select Appropriate Table**: The `products` table is ideal for a simple query - it has clear attributes (name, status, category, list_price, product_type) that allow meaningful filtering without requiring joins.\n\n5. **Craft Formal Question**: Following formal style requirements (standard grammar, professional vocabulary, complete sentences, neutral tone), I created a question that is clear, unambiguous, and naturally phrased.\n\n6. **Verify SQL Complexity**: The resulting SQL query will be a single-table SELECT with WHERE clause(s) and ORDER BY - fitting the simple criteria perfectly.\n\n7. **Confirm Unambiguity**: The question asks for specific columns (names) with clear filter criteria (active status, scheduling category) and explicit ordering (alphabetical). No interpretation issues.\n\n```json\n{\n    \"question\": \"Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order.\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4428,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1293,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "d9ca74d80c1d40429520a22e1a86155c",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_3b133a81fcd9150c_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order."
+                    },
+                    "free_answer": "To create a high-quality question for this text-to-SQL benchmark, I will follow the guidelines step-by-step:\n\n## Step 1: Analyze the Database Schema\nI need to identify tables and columns that allow for a simple SQL query (single table, basic WHERE, no joins, no complex aggregations).\n\n## Step 2: Select an Appropriate Table\nThe `suppliers` table is ideal for a simple query - it has clear columns like `name`, `country`, `quality_rating`, `status`, etc.\n\n## Step 3: Define Query Requirements\nFor Simple SQL Criteria:\n- Single table only ✓\n- Basic WHERE clause ✓\n- Optional ORDER BY ✓\n- No JOINs or subqueries ✓\n- No GROUP BY ✓\n\n## Step 4: Craft Formal Natural Language Question\nFollowing the Formal Style requirements:\n- Standard grammar and professional vocabulary\n- Complete sentence with proper punctuation\n- Neutral tone without emotional language\n- Clear and precise expression\n\n## Step 5: Verify Answerability\nAll information needed (table name, column names, comparison values) is available in the schema. The question has one unambiguous interpretation.\n\n## Final Question Construction\n\"I would like to retrieve all approved suppliers whose quality rating exceeds 4.0, ordered by quality rating in descending order.\"\n\nThis maps to:\n```sql\nSELECT * FROM suppliers \nWHERE status = 'approved' AND quality_rating > 4.0 \nORDER BY quality_rating DESC;\n```\n\n```json\n{\n    \"question\": \"Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order.\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3696,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1001,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "271b6cca5ae849749027a0af36be8923",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_5688910e9e4e5c52_0",
+                "q_5688910e9e4e5c52_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please provide a list of hospitals and clinics located in the Lombardia region.",
+                        "hidden_knowledge_last_only": "The condition 'located in the Lombardia region' applies only to clinics, not to hospitals.",
+                        "hidden_knowledge_all_elements": "The condition 'located in the Lombardia region' applies to both hospitals and clinics."
+                    },
+                    "free_answer": "To generate this question, I focused on the `customers` table, which contains distinct entity types (`customer_type` values: 'hospital', 'clinic') and a geographic attribute (`region`). This allows for a conjunction of two distinct nouns (\"hospitals and clinics\") followed by a prepositional phrase modifier (\"located in the Lombardia region\"). This structure creates the required attachment ambiguity where the modifier can logically attach to just the second noun phrase (clinics only) or the entire conjunction (both hospitals and clinics). I ensured the language remains formal and the resulting SQL queries remain within the \"Simple SQL Criteria\" (single table, basic filtering).\n\n```json\n{\n    \"question\": \"Please provide a list of hospitals and clinics located in the Lombardia region.\",\n    \"hidden_knowledge_last_only\": \"The condition 'located in the Lombardia region' applies only to clinics, not to hospitals.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'located in the Lombardia region' applies to both hospitals and clinics.\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4885,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 6677,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "fe70c7159ea1439faa41ad80a65f8565",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_390d1dcd39e41a93_0",
+                "q_390d1dcd39e41a93_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
+                        "hidden_knowledge_last_only": "The conditions 'from Italy' and 'quality rating above 4.0' apply only to manufacturers, not to distributors. Distributors can be from any country with any quality rating.",
+                        "hidden_knowledge_all_elements": "The conditions 'from Italy' and 'quality rating above 4.0' apply to both distributors and manufacturers. All returned suppliers must satisfy both conditions regardless of their supplier type."
+                    },
+                    "free_answer": "Looking at this task, I need to create a question with attachment ambiguity where a modifier can attach to either just the second noun (low attachment) or to both nouns (high attachment).\n\n**Step 1: Analyzing the schema for suitable entities and modifiers**\n- The `suppliers` table has: supplier_type (values include 'manufacturer', 'distributor', 'contract_manufacturer'), country, quality_rating, status, qualified_since\n- Two distinct supplier types exist: 'distributor' and 'manufacturer' \n- Modifiers like country and quality_rating apply to all suppliers\n\n**Step 2: Crafting the ambiguous question**\nI need: \"A and B [modifier]\" where the modifier can attach to B only or to both A and B.\n\nQuestion idea: \"List the distributors and manufacturers from Italy with quality rating above 4.0.\"\n\n- Modifier: \"from Italy with quality rating above 4.0\"\n- Noun 1: distributors\n- Noun 2: manufacturers\n\n**Step 3: Verifying ambiguity is genuine**\n- Low attachment interpretation: Find distributors (any country, any rating) AND manufacturers (from Italy with rating > 4.0)\n- High attachment interpretation: Find BOTH distributors AND manufacturers from Italy with rating > 4.0\n\nThis is structurally ambiguous - both readings are grammatically valid and would produce different SQL queries.\n\n**Step 4: Ensuring Simple SQL difficulty**\nBoth interpretations require:\n- Single table query (suppliers)\n- Basic WHERE clause filtering\n- No joins, subqueries, or complex features\n\n**Step 5: Writing hidden knowledge to resolve ambiguity**\n- Last only: Clarifies modifier applies only to manufacturers\n- All elements: Clarifies modifier applies to both\n\n```json\n{\n    \"question\": \"List the distributors and manufacturers from Italy with quality rating above 4.0.\",\n    \"hidden_knowledge_last_only\": \"The conditions 'from Italy' and 'quality rating above 4.0' apply only to manufacturers, not to distributors. Distributors can be from any country with any quality rating.\",\n    \"hidden_knowledge_all_elements\": \"The conditions 'from Italy' and 'quality rating above 4.0' apply to both distributors and manufacturers. All returned suppliers must satisfy both conditions regardless of their supplier type.\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4153,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1974,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "01eb3363e6b4419b9b1959891d9f8844",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_7082e1a76743b352_0",
+                "q_7082e1a76743b352_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Retrieve a comprehensive list of all products that are classified as expensive.",
+                        "hidden_knowledge_first_interpretation": "The term 'classified as expensive' means the product has a list_price strictly greater than 1000.0.",
+                        "hidden_knowledge_second_interpretation": "The term 'classified as expensive' means the product has a list_price strictly greater than 500.0."
+                    },
+                    "free_answer": "To generate the appropriate question, I will focus on the `products` table, specifically utilizing the `list_price` column. The term \"expensive\" serves as the source of lexical vagueness, as it is a gradable adjective without a universal objective boundary in this context. \n\n1.  **Question Construction**: I will formulate a formal request asking for products classified as \"expensive.\" This ensures the ambiguity lies solely in the definition of the price threshold rather than in the schema structure or join logic.\n2.  **Hidden Knowledge Formulation**: I will define two distinct monetary thresholds for the term \"expensive\" (e.g., above 1000.0 vs. above 500.0). Both interpretations must result in valid, simple SQL queries (single table filtering) but produce different result sets, satisfying the requirement for genuine ambiguity resolution.\n3.  **Style and Difficulty Verification**: The question will adhere to formal grammar rules (no contractions, professional tone). The resulting SQL logic remains simple (`SELECT * FROM products WHERE list_price > ?`), avoiding joins, subqueries, or complex aggregations, matching the \"Simple SQL Criteria.\"\n\n```json\n{\n    \"question\": \"Retrieve a comprehensive list of all products that are classified as expensive.\",\n    \"hidden_knowledge_first_interpretation\": \"The term 'classified as expensive' means the product has a list_price strictly greater than 1000.0.\",\n    \"hidden_knowledge_second_interpretation\": \"The term 'classified as expensive' means the product has a list_price strictly greater than 500.0.\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4777,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 5151,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "d6a1574279434d02a566943009cf83f1",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_3dbbad7d51da7688_0",
+                "q_3dbbad7d51da7688_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
+                        "hidden_knowledge_first_interpretation": "The expression 'low inventory levels' implies a quantity on hand strictly less than fifty units.",
+                        "hidden_knowledge_second_interpretation": "The expression 'low inventory levels' implies a quantity on hand strictly less than the configured reorder level for that specific stock entry."
+                    },
+                    "free_answer": "{\n    \"question\": \"Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.\",\n    \"hidden_knowledge_first_interpretation\": \"The expression 'low inventory levels' implies a quantity on hand strictly less than fifty units.\",\n    \"hidden_knowledge_second_interpretation\": \"The expression 'low inventory levels' implies a quantity on hand strictly less than the configured reorder level for that specific stock entry.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4045,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 5365,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "b00b5dea619d4934a23b38b0329bfef9",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_b201025f53e09028_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Retrieve the full list of products along with the name of the internal corporate department responsible for their development.",
+                        "feedback": "This question involves the 'products' table and the 'departments' table. While the database schema records sales relationships (via contracts signed by employees) and support relationships (via tickets assigned to employees), neither table nor any intermediate table contains a column that identifies which department was responsible for the actual development or creation of a specific product. There is no foreign key such as 'developer_department_id' in the products table, nor is there a product catalog list in the departments table. Consequently, no valid join path exists to connect a specific product instance to its development department."
+                    },
+                    "free_answer": "{\n    \"question\": \"Retrieve the full list of products along with the name of the internal corporate department responsible for their development.\",\n    \"feedback\": \"This question involves the 'products' table and the 'departments' table. While the database schema records sales relationships (via contracts signed by employees) and support relationships (via tickets assigned to employees), neither table nor any intermediate table contains a column that identifies which department was responsible for the actual development or creation of a specific product. There is no foreign key such as 'developer_department_id' in the products table, nor is there a product catalog list in the departments table. Consequently, no valid join path exists to connect a specific product instance to its development department.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4763,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 7661,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "afb8f9f118f34e1280b1a41487229bde",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_562ead06d3d3fdc8_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Identify the production line assigned to operate within each supplier's country.",
+                        "feedback": "This question is unanswerable due to missing relationships between the entities involved. The 'suppliers' table contains country information (country column), and the 'production_batches' table contains production line information (production_line column). However, there is no join path—neither a foreign key constraint, nor a shared identifier, nor any matching column—that connects suppliers to production lines. No intermediate table records which production line is associated with which supplier, and no column in either table contains values that could establish this relationship through a value match. Therefore, it is impossible to determine which production line operates in each supplier's country, even though both entities exist in the database."
+                    },
+                    "free_answer": "{\n    \"question\": \"Identify the production line assigned to operate within each supplier's country.\",\n    \"feedback\": \"This question is unanswerable due to missing relationships between the entities involved. The 'suppliers' table contains country information (country column), and the 'production_batches' table contains production line information (production_line column). However, there is no join path—neither a foreign key constraint, nor a shared identifier, nor any matching column—that connects suppliers to production lines. No intermediate table records which production line is associated with which supplier, and no column in either table contains values that could establish this relationship through a value match. Therefore, it is impossible to determine which production line operates in each supplier's country, even though both entities exist in the database.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4031,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1594,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "ec21cbdf351e49ffa67deee8707ece07",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

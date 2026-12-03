@@ -1,0 +1,13 @@
+original_column_name,column_name,column_description,data_format,value_description
+batch_id,batch id,unique identifier of the production batch,integer,
+batch_code,batch code,batch reference,text,format: PB-2025-NNN
+product_sku,product sku,sku of the device produced,text,same codes as the healthtech devices
+product_name,product name,name of the device produced,text,same names as the healthtech products
+production_line,production line,line of the Nexora plant that ran the batch,text,"Linea A, Linea B, Linea C"
+start_date,start date,date production started or is scheduled to start,date,format: YYYY-MM-DD
+expected_end_date,expected end date,planned end date,date,format: YYYY-MM-DD
+end_date,end date,date production actually finished,date,format: YYYY-MM-DD; NULL if not finished
+units_planned,units planned,units the batch was planned for,integer,
+units_produced,units produced,"units that came off the line, scrapped ones included",integer,NULL for planned batches; good units = units_produced - units_scrapped
+units_scrapped,units scrapped,units thrown away for defects,integer,NULL for planned batches
+status,status,batch status (status at the snapshot date 2025-12-15),text,"planned, in_progress, completed, on_hold, cancelled"

@@ -1,0 +1,39 @@
+[
+    {
+        "db_id": "healthtech_live",
+        "question": "I would like to know the number of contracts that have a status of active.",
+        "evidence": null,
+        "sql": "SELECT COUNT(*) AS count FROM \"contracts\" WHERE \"status\" = 'active';",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_eb455c59622ee7db_0"
+    },
+    {
+        "db_id": "healthtech_live",
+        "question": "I would like to know which department is responsible for each product listed in the product catalog.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_7fd1c06658625ce0_0",
+        "hidden_knowledge": "The question requires a relationship between the **products** table and the **departments** table. The products table contains fields such as product_id, sku, name, product_type, category, version, release_date, list_price, monthly_fee, and status. The departments table contains department_id, name, function, office_city, region, cost_center, and annual_budget. None of these columns, nor any column in the other tables of the schema, records which department is associated with which product. There is no foreign‑key, junction table, or shared identifier (e.g., product_id linked to department_id) that would allow a join to retrieve a meaningful mapping. The fact that both tables have a column called \"name\" does not constitute a relationship, as the names refer to unrelated entities (department names vs. product names). Consequently, the database lacks the necessary linking information, making the question unanswerable.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    }
+]

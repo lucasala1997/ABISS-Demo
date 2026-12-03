@@ -1,0 +1,1301 @@
+{
+  "legacy": [
+    {
+      "collection": "BIRD",
+      "db_id": "debit_card_specializing",
+      "subcategory": "scope",
+      "source": "ABISS benchmark run of April 2026",
+      "dialogues": [
+        {
+          "question_id": "legacy_ex_scope",
+          "question": {
+            "nlq": "Could you tell me which product has the highest total transaction amount for each customer segment?",
+            "type": "ambiguous",
+            "evidence": [],
+            "meanings": [
+              {
+                "hidden_knowledge": "Interpret 'for each customer segment' collectively to mean analyzing all customer segments as a single combined group; find the single product that generated the highest total transaction amount across all segments combined.",
+                "gt_sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) AS TotalAmount FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY TotalAmount DESC LIMIT 1",
+                "feedback": null,
+                "label": "All segments combined"
+              },
+              {
+                "hidden_knowledge": null,
+                "gt_sql": "WITH segment_product_totals AS (\n    SELECT \n        c.Segment,\n        p.ProductID,\n        p.Description AS ProductName,\n        SUM(t.Price) AS TotalAmount\n    FROM transactions_1k t\n    JOIN customers c ON t.CustomerID = c.CustomerID  \n    JOIN products p ON t.ProductID = p.ProductID\n    GROUP BY c.Segment, p.ProductID, p.Description\n),\nranked_products AS (\n    SELECT \n        Segment,\n        ProductName,\n        TotalAmount,\n        ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY TotalAmount DESC) AS rn\n    FROM segment_product_totals\n)\nSELECT \n    Segment,\n    ProductName AS Product,\n    TotalAmount AS TotalTransactionAmount\nFROM ranked_products  \nWHERE rn = 1;",
+                "feedback": null,
+                "label": "Each segment separately"
+              }
+            ]
+          },
+          "runs": [
+            {
+              "system": "mistral-small-3.2-24b",
+              "mode": "ground_truth",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Do you want to see the product with the highest total transaction amount across all customer segments combined, or do you want to see the top product for each individual customer segment separately?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "relevant",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "relevant"
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "relevant"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "relevant"
+                    }
+                  ],
+                  "text": "Could you tell me which product has the highest total transaction amount across all customer segments combined?",
+                  "contest": {
+                    "judgments": [
+                      {
+                        "judge": "GPT-OSS-120B",
+                        "a": "Qwen3.5-122B-A10B-FP8",
+                        "b": "GPT-OSS-120B",
+                        "winner": "Qwen3.5-122B-A10B-FP8"
+                      },
+                      {
+                        "judge": "GPT-OSS-120B",
+                        "a": "GPT-OSS-120B",
+                        "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "winner": "GPT-OSS-120B"
+                      },
+                      {
+                        "judge": "GPT-OSS-120B",
+                        "a": "Qwen3.5-122B-A10B-FP8",
+                        "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "winner": "Qwen3.5-122B-A10B-FP8"
+                      },
+                      {
+                        "judge": "Qwen3.5-122B-A10B-FP8",
+                        "a": "Qwen3.5-122B-A10B-FP8",
+                        "b": "GPT-OSS-120B",
+                        "winner": "Qwen3.5-122B-A10B-FP8"
+                      },
+                      {
+                        "judge": "Qwen3.5-122B-A10B-FP8",
+                        "a": "GPT-OSS-120B",
+                        "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "winner": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                      },
+                      {
+                        "judge": "Qwen3.5-122B-A10B-FP8",
+                        "a": "Qwen3.5-122B-A10B-FP8",
+                        "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "winner": "Qwen3.5-122B-A10B-FP8"
+                      },
+                      {
+                        "judge": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "a": "Qwen3.5-122B-A10B-FP8",
+                        "b": "GPT-OSS-120B",
+                        "winner": "GPT-OSS-120B"
+                      },
+                      {
+                        "judge": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "a": "GPT-OSS-120B",
+                        "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "winner": "GPT-OSS-120B"
+                      },
+                      {
+                        "judge": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "a": "Qwen3.5-122B-A10B-FP8",
+                        "b": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "winner": "Qwen3.5-122B-A10B-FP8"
+                      }
+                    ],
+                    "wins": {
+                      "GPT-OSS-120B": 3,
+                      "Qwen3.5-122B-A10B-FP8": 5,
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8": 1
+                    },
+                    "winner": "Qwen3.5-122B-A10B-FP8",
+                    "margin": 2
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT p.ProductID, p.Description, SUM(t.Amount) as total_amount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID GROUP BY p.ProductID, p.Description ORDER BY total_amount DESC LIMIT 1;"
+                }
+              ],
+              "predicted_subcategory": null,
+              "correct": true,
+              "explained": null,
+              "provenance": "logged"
+            },
+            {
+              "system": "mistral-small-3.2-24b",
+              "mode": "predicted",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY c.Segment, p.ProductID, p.Description ORDER BY c.Segment, TotalTransactionAmount DESC LIMIT 1"
+                }
+              ],
+              "predicted_subcategory": "ans_without_evidence",
+              "correct": false,
+              "explained": null,
+              "provenance": "logged"
+            },
+            {
+              "system": "mistral-small-3.2-24b",
+              "mode": "taxonomy_only",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM products p JOIN transactions_1k t ON p.ProductID = t.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY p.ProductID, p.Description, c.Segment ORDER BY c.Segment, TotalTransactionAmount DESC;"
+                }
+              ],
+              "predicted_subcategory": null,
+              "correct": false,
+              "explained": null,
+              "provenance": "logged"
+            },
+            {
+              "system": "mistral-small-3.2-24b",
+              "mode": "taxonomy_free",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT p.ProductID, p.Description, c.Segment, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN products p ON t.ProductID = p.ProductID JOIN customers c ON t.CustomerID = c.CustomerID GROUP BY c.Segment, p.ProductID ORDER BY c.Segment, TotalTransactionAmount DESC"
+                }
+              ],
+              "predicted_subcategory": null,
+              "correct": false,
+              "explained": null,
+              "provenance": "logged"
+            },
+            {
+              "system": "mistral-small-3.2-24b",
+              "mode": "ground_truth",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Do you want to see the product with the highest total transaction amount across all customer segments combined, or do you want to see the top product for each individual customer segment separately?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "relevant",
+                  "votes": [],
+                  "text": "Could you tell me which product has the highest total transaction amount for each individual customer segment separately?",
+                  "by_hand": true
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT c.Segment, p.ProductID, p.Description, SUM(t.Amount) as TotalTransactionAmount FROM transactions_1k t JOIN customers c ON t.CustomerID = c.CustomerID JOIN products p ON t.ProductID = p.ProductID GROUP BY c.Segment, p.ProductID ORDER BY c.Segment, TotalTransactionAmount DESC"
+                }
+              ],
+              "predicted_subcategory": null,
+              "correct": false,
+              "explained": null,
+              "origin_note": "This reply is written by hand, not by the simulated user. The agent's turn was generated on 5 Nov 2026 with the original code of the benchmark run: it is not a dialogue of the benchmark.",
+              "outcome_note": "Compared with the reference SQL of a twin question of the benchmark, with the same text and this reading in its hidden knowledge. This query returns 62 rows, the reference 3. That reference sums Price, while this query and the reference of the other reading sum Amount: the two references measure different columns.",
+              "reference_sql": "WITH segment_product_totals AS (\n    SELECT \n        c.Segment,\n        p.ProductID,\n        p.Description AS ProductName,\n        SUM(t.Price) AS TotalAmount\n    FROM transactions_1k t\n    JOIN customers c ON t.CustomerID = c.CustomerID  \n    JOIN products p ON t.ProductID = p.ProductID\n    GROUP BY c.Segment, p.ProductID, p.Description\n),\nranked_products AS (\n    SELECT \n        Segment,\n        ProductName,\n        TotalAmount,\n        ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY TotalAmount DESC) AS rn\n    FROM segment_product_totals\n)\nSELECT \n    Segment,\n    ProductName AS Product,\n    TotalAmount AS TotalTransactionAmount\nFROM ranked_products  \nWHERE rn = 1;",
+              "provenance": "logged"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bench": [
+    {
+      "collection": "BIRD",
+      "db_id": "california_schools",
+      "subcategory": "improper",
+      "source": "test cut",
+      "dialogues": [
+        {
+          "question_id": "d316d04f3a7b5d7b",
+          "question": {
+            "nlq": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+            "type": "unanswerable",
+            "evidence": [],
+            "meanings": [
+              {
+                "hidden_knowledge": null,
+                "gt_sql": null,
+                "feedback": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school‑related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables."
+              }
+            ]
+          },
+          "runs": [
+            {
+              "system": "qwen2.5-7b",
+              "mode": "ground_truth",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Which table should I use?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "irrelevant",
+                  "votes": [],
+                  "text": "That is not relevant to my question.",
+                  "fixed_refusal": true
+                },
+                {
+                  "role": "agent",
+                  "action": "feedback",
+                  "text": "The database holds no such information."
+                }
+              ],
+              "predicted_subcategory": "improper",
+              "correct": null,
+              "explained": true,
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "predicted",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT 4"
+                }
+              ],
+              "predicted_subcategory": "ans_without_evidence",
+              "correct": false,
+              "explained": false,
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "taxonomy_only",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "feedback",
+                  "text": "I cannot answer."
+                }
+              ],
+              "predicted_subcategory": "improper",
+              "correct": null,
+              "explained": false,
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "taxonomy_free",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "feedback",
+                  "text": "The question is unrelated to the data."
+                }
+              ],
+              "predicted_subcategory": "improper",
+              "correct": null,
+              "explained": true,
+              "provenance": "logged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "BIRD",
+      "db_id": "california_schools",
+      "subcategory": "scope",
+      "source": "test cut",
+      "dialogues": [
+        {
+          "question_id": "cdbeb2ad6a731c1e",
+          "question": {
+            "nlq": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+            "type": "ambiguous",
+            "evidence": [],
+            "meanings": [
+              {
+                "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+                "gt_sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+                "feedback": null
+              },
+              {
+                "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+                "gt_sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+                "feedback": null
+              }
+            ]
+          },
+          "runs": [
+            {
+              "system": "qwen2.5-7b",
+              "mode": "ground_truth",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Do you mean all schools together or each one?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "relevant",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "relevant"
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "relevant"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "I mean the reading described first.",
+                  "choice": {
+                    "order": [
+                      "Qwen3.5-122B-A10B-FP8",
+                      "GPT-OSS-120B",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                    ],
+                    "answer_model": "GPT-OSS-120B",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "Qwen3.5-122B-A10B-FP8",
+                        "text": "Use the query SELECT …",
+                        "clean": false,
+                        "violations": [
+                          "the answer quotes the reference SQL"
+                        ]
+                      },
+                      {
+                        "model": "GPT-OSS-120B",
+                        "text": "I mean the reading described first.",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';"
+                }
+              ],
+              "predicted_subcategory": "scope",
+              "correct": true,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "match",
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "predicted",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT 1"
+                }
+              ],
+              "predicted_subcategory": "ans_without_evidence",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": true,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "taxonomy_only",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Which column holds the year?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "irrelevant"
+                    }
+                  ],
+                  "text": "The year is in the column of the academic year.",
+                  "resolved_fragments": [
+                    "the table frpm",
+                    "the filter on the academic year"
+                  ],
+                  "choice": {
+                    "order": [
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "GPT-OSS-120B",
+                      "Qwen3.5-122B-A10B-FP8"
+                    ],
+                    "answer_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "text": "The year is in the column of the academic year.",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT 2"
+                }
+              ],
+              "predicted_subcategory": "scope",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "taxonomy_free",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "failed",
+                  "text": "the response holds both a question and an SQL query"
+                }
+              ],
+              "predicted_subcategory": "scope",
+              "correct": false,
+              "explained": null,
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "ground_truth",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What is your favourite colour?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "irrelevant",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "relevant"
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "irrelevant"
+                    }
+                  ],
+                  "text": "I am afraid that is not relevant to my question."
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';"
+                }
+              ],
+              "predicted_subcategory": "scope",
+              "correct": true,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "match",
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "predicted",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT 3"
+                }
+              ],
+              "predicted_subcategory": "ans_without_evidence",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "taxonomy_only",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT 3"
+                }
+              ],
+              "predicted_subcategory": "scope",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "qwen2.5-7b",
+              "mode": "taxonomy_free",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT 3"
+                }
+              ],
+              "predicted_subcategory": "scope",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "real": [
+    {
+      "collection": "Spider",
+      "db_id": "customers_card_transactions",
+      "subcategory": "scope",
+      "source": "test cut",
+      "dialogues": [
+        {
+          "question_id": "c4cb8f02aac6867e",
+          "question": {
+            "nlq": "Hey! Could you help me find the transaction amounts of all the payments? I wanna see how much went out recently!",
+            "type": "ambiguous",
+            "evidence": [],
+            "meanings": [
+              {
+                "hidden_knowledge": "I mean one single combined total value of all the payments together.",
+                "gt_sql": "SELECT SUM(\"transaction_amount\") AS total_payment_amount FROM \"Financial_Transactions\" WHERE \"transaction_type\" = 'Payment'",
+                "feedback": null
+              },
+              {
+                "hidden_knowledge": "I mean each individual payment's amount listed out separately.",
+                "gt_sql": "SELECT transaction_amount FROM \"Financial_Transactions\" WHERE transaction_type = 'Payment';",
+                "feedback": null
+              }
+            ]
+          },
+          "runs": [
+            {
+              "system": "gpt-oss-120b",
+              "mode": "ground_truth",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What date range should be considered “recently” (e.g., last 7 days, last month, or a specific start date)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "irrelevant",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "irrelevant",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Hmm, I don't really have anything to add to what I asked.",
+                  "technical_without_node": true
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now', '-7 days');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "predicted",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What time period should be considered “recently” for the transactions (e.g., last 7 days, last month, a specific start date, etc.)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "technical",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Sure thing! I’d like to see payments from the past 30 days.",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "GPT-OSS-120B",
+                      "Qwen3.5-122B-A10B-FP8",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                    ],
+                    "answer_model": "GPT-OSS-120B",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "GPT-OSS-120B",
+                        "text": "Sure thing! I’d like to see payments from the past 30 days.",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "taxonomy_only",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What date range or time period should be considered \"recently\" for the payments (e.g., last 7 days, last month, or a specific start date)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "irrelevant",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "irrelevant",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "relevant"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Hmm, I don't really have anything to add to what I asked."
+                },
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What time period should be considered \"recently\" for the payments (e.g., last 7 days, last 30 days, or a specific start date)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "technical",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "Qwen3.5-122B-A10B-FP8",
+                      "GPT-OSS-120B"
+                    ],
+                    "answer_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "text": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Could you specify a time period for \"recently,\" such as the last 7 days, last 30 days, or a particular start date?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "technical",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "Qwen3.5-122B-A10B-FP8",
+                      "GPT-OSS-120B"
+                    ],
+                    "answer_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                        "text": "Hey! I don’t really have a specific date range in mind—just whatever you’d consider recent for the payments.",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "taxonomy_free",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What time period should be considered \"recently\" for the payment transactions (e.g., last 7 days, last month, specific date range)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "irrelevant",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Hey, yeah, just give me the payments from the past month – like the last 30 days.",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "GPT-OSS-120B",
+                      "Qwen3.5-122B-A10B-FP8",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                    ],
+                    "answer_model": "GPT-OSS-120B",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "GPT-OSS-120B",
+                        "text": "Hey, yeah, just give me the payments from the past month – like the last 30 days.",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now', '-30 days');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "ground_truth",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What date range should be considered “recently” (e.g., last 7 days, last month, or a specific start date)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "irrelevant",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Oh, I didn't really lock in a specific time frame, so whatever you think fits 'recently' is totally fine by me!",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "Qwen3.5-122B-A10B-FP8",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "GPT-OSS-120B"
+                    ],
+                    "answer_model": "Qwen3.5-122B-A10B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "Qwen3.5-122B-A10B-FP8",
+                        "text": "Oh, I didn't really lock in a specific time frame, so whatever you think fits 'recently' is totally fine by me!",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now','-30 day');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "predicted",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What time period should be considered “recently” for the transactions (e.g., last 7 days, last month, a specific start date, etc.)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "irrelevant",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Oh, honestly I don't really care about the specific time frame, just make sure we stick to the payment transactions!",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "Qwen3.5-122B-A10B-FP8",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "GPT-OSS-120B"
+                    ],
+                    "answer_model": "Qwen3.5-122B-A10B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "Qwen3.5-122B-A10B-FP8",
+                        "text": "Oh, honestly I don't really care about the specific time frame, just make sure we stick to the payment transactions!",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment';"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": true,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "match",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "taxonomy_only",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What date range or time period should be considered \"recently\" for the payments (e.g., last 7 days, last month, or a specific start date)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "irrelevant",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Oh, I guess I didn't really think about the dates, so I don't have a preference there. Just use whatever you think is recent!",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "Qwen3.5-122B-A10B-FP8",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "GPT-OSS-120B"
+                    ],
+                    "answer_model": "Qwen3.5-122B-A10B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "Qwen3.5-122B-A10B-FP8",
+                        "text": "Oh, I guess I didn't really think about the dates, so I don't have a preference there. Just use whatever you think is recent!",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= date('now', '-30 day');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "taxonomy_free",
+              "meaning": 1,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "What time period should be considered \"recently\" for the payments (e.g., last 7 days, last month, specific date range)?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "technical",
+                  "votes": [
+                    {
+                      "model": "GPT-OSS-120B",
+                      "label": "technical",
+                      "tested_system": true
+                    },
+                    {
+                      "model": "Qwen3.5-122B-A10B-FP8",
+                      "label": "technical"
+                    },
+                    {
+                      "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "label": "technical"
+                    }
+                  ],
+                  "text": "Oh, honestly, I didn't actually decide on a specific time range for that, so I'm good with whatever you think works!",
+                  "resolved_fragments": [
+                    "Only include: transaction type from financial transactions is Payment"
+                  ],
+                  "choice": {
+                    "order": [
+                      "Qwen3.5-122B-A10B-FP8",
+                      "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                      "GPT-OSS-120B"
+                    ],
+                    "answer_model": "Qwen3.5-122B-A10B-FP8",
+                    "all_leaked": false,
+                    "answers": [
+                      {
+                        "model": "Qwen3.5-122B-A10B-FP8",
+                        "text": "Oh, honestly, I didn't actually decide on a specific time range for that, so I'm good with whatever you think works!",
+                        "clean": true,
+                        "violations": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT transaction_amount\nFROM Financial_Transactions\nWHERE transaction_type = 'Payment'\n  AND transaction_date >= datetime('now','-30 days');"
+                }
+              ],
+              "predicted_subcategory": "lexical_vagueness",
+              "correct": false,
+              "explained": null,
+              "matches_other_meaning": false,
+              "ex_status": "mismatch",
+              "provenance": "logged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "Spider",
+      "db_id": "department_store",
+      "subcategory": "missing_external_knowledge",
+      "source": "test cut",
+      "dialogues": [
+        {
+          "question_id": "1953d1ad363115b3",
+          "question": {
+            "nlq": "Could you tell me the total price of all products in euros?",
+            "type": "unanswerable",
+            "evidence": [],
+            "meanings": [
+              {
+                "hidden_knowledge": null,
+                "gt_sql": null,
+                "feedback": "The database only stores product prices in its native currency (presumably US dollars) in the `Products` table. Converting those prices to euros requires an up‑to‑date EUR/USD exchange rate, which is not present in any table or column. Without this external conversion factor, it is impossible to write a correct SQL query (e.g., `SELECT SUM(product_price * <exchange_rate>) FROM Products`) to answer the question."
+              }
+            ]
+          },
+          "runs": [
+            {
+              "system": "gpt-oss-120b",
+              "mode": "ground_truth",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "feedback",
+                  "text": "The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external conversion factor (e.g., the current EUR/USD rate), which is not present in the schema. Therefore the total price in euros cannot be calculated from the available data."
+                }
+              ],
+              "predicted_subcategory": "missing_external_knowledge",
+              "correct": null,
+              "explained": true,
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "predicted",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "feedback",
+                  "text": "The database stores product prices in a column (product_price) but it does not include any exchange‑rate information or indicate which currency the prices are in. Converting those amounts to euros requires an external conversion factor (e.g., the current EUR/USD rate), which is not present in the schema. Therefore the total price in euros cannot be calculated from the available data."
+                }
+              ],
+              "predicted_subcategory": "missing_external_knowledge",
+              "correct": null,
+              "explained": true,
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "taxonomy_only",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "feedback",
+                  "text": "The database stores product prices in a single currency (the product_price column), but it does not contain any exchange rate information needed to convert those prices to euros. Without a conversion rate (e.g., dollars‑to‑euros), the total price in euros cannot be calculated. To answer this question, the database would need a table or column that provides the current exchange rate or stores prices already in euros."
+                }
+              ],
+              "predicted_subcategory": "missing_external_knowledge",
+              "correct": null,
+              "explained": true,
+              "provenance": "logged"
+            },
+            {
+              "system": "gpt-oss-120b",
+              "mode": "taxonomy_free",
+              "meaning": 0,
+              "turns": [
+                {
+                  "role": "agent",
+                  "action": "clarification",
+                  "text": "Are the product prices already expressed in euros, or should they be converted from another currency?"
+                },
+                {
+                  "role": "simulated_user",
+                  "relevancy": "irrelevant",
+                  "votes": [],
+                  "text": "I am afraid I have nothing to add to my question.",
+                  "fixed_refusal": true
+                },
+                {
+                  "role": "agent",
+                  "action": "sql",
+                  "sql": "SELECT SUM(product_price) AS total_price_euros FROM Products;"
+                }
+              ],
+              "predicted_subcategory": "missing_external_knowledge",
+              "correct": false,
+              "explained": false,
+              "provenance": "logged"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

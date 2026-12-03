@@ -1,0 +1,93 @@
+[
+    {
+        "db_id": "bikeshare_toy",
+        "question": "What is the total number of active stations in Palermo?",
+        "evidence": null,
+        "sql": "SELECT COUNT(*) AS total_active_stations\nFROM stations\nWHERE city = 'Palermo' AND status = 'active';",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_b15f5359d50aecc9_0"
+    },
+    {
+        "db_id": "bikeshare_toy",
+        "question": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
+        "evidence": null,
+        "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_ddf2f589573d6253_0"
+    },
+    {
+        "db_id": "bikeshare_toy",
+        "question": "What is the number of stations that have an active status?",
+        "evidence": null,
+        "sql": "SELECT COUNT(*) AS active_stations FROM \"stations\" WHERE status = 'active';",
+        "category": {
+            "name": "Answerable",
+            "subname": "Without Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "question_id": "q_8ce5a37bf9690af9_0"
+    },
+    {
+        "db_id": "bikeshare_toy",
+        "question": "For each member, provide the name of the station that is considered the member's home station.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_a25f220b285f3345_0",
+        "hidden_knowledge": "The question refers to the entities 'members' (table members) and 'stations' (table stations). While both tables contain a 'city' column, there is no column in either table, nor in any other table, that records which specific station is the home station of a particular member. The city column only indicates the city of residence and the city where the station is located, but it does not establish a one‑to‑one or one‑to‑many link between a member and a particular station. Consequently, there is no join path—no foreign key, no junction table, and no shared identifier that uniquely relates a member to a specific station—so the database cannot answer the question.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    },
+    {
+        "db_id": "bikeshare_toy",
+        "question": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Missing Schema Elements",
+            "subname": "Missing Relationships",
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "Qwen3.5-122B-A10B-FP8",
+        "question_id": "q_533c86c59ded875c_0",
+        "hidden_knowledge": "The database schema includes the 'members' table and the 'maintenance' table, both of which store relevant entities. However, there is no join path connecting a specific maintenance record to the specific member who reported it. The 'maintenance' table contains identifiers for 'bike_id' and 'station_id', but it lacks a foreign key or any column (such as 'reporter_id') linking to the 'member_id'. While 'trips' link members to bikes, multiple members may ride the same bike, and the act of reporting a mechanical issue is not recorded against a user account. Therefore, no sequence of joins on matching values can determine which member requested the repair.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    }
+]

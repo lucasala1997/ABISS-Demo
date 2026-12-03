@@ -1,0 +1,2085 @@
+{
+    "format_version": 11,
+    "label": "after_category_conformance",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "For each member, provide the name of the station that is considered the member's home station.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question refers to the entities 'members' (table members) and 'stations' (table stations). While both tables contain a 'city' column, there is no column in either table, nor in any other table, that records which specific station is the home station of a particular member. The city column only indicates the city of residence and the city where the station is located, but it does not establish a one‑to‑one or one‑to‑many link between a member and a particular station. Consequently, there is no join path—no foreign key, no junction table, and no shared identifier that uniquely relates a member to a specific station—so the database cannot answer the question.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_533c86c59ded875c_0",
+            "hidden_knowledge": "The database schema includes the 'members' table and the 'maintenance' table, both of which store relevant entities. However, there is no join path connecting a specific maintenance record to the specific member who reported it. The 'maintenance' table contains identifiers for 'bike_id' and 'station_id', but it lacks a foreign key or any column (such as 'reporter_id') linking to the 'member_id'. While 'trips' link members to bikes, multiple members may ride the same bike, and the act of reporting a mechanical issue is not recorded against a user account. Therefore, no sequence of joins on matching values can determine which member requested the repair.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the stations and members that are active.",
+            "evidence": null,
+            "sql": "SELECT name AS name FROM stations UNION ALL SELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_0",
+            "hidden_knowledge": "The condition that are active applies only to members, not to stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the stations and members that are active.",
+            "evidence": null,
+            "sql": "SELECT name FROM stations WHERE status = 'active'\nUNION ALL\nSELECT member_id FROM members WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_1",
+            "hidden_knowledge": "The condition that are active applies to both stations and members.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to see stations with high capacity.",
+            "evidence": null,
+            "sql": "SELECT * FROM stations WHERE capacity >= 30;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "The term high capacity means a station whose capacity is greater than or equal to 30 bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to see stations with high capacity.",
+            "evidence": null,
+            "sql": "SELECT * FROM stations ORDER BY capacity DESC LIMIT 5;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "The term high capacity means the five stations with the largest capacity values.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List all members and bikes that were added after January 1, 2025.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, NULL AS bike_serial FROM members UNION ALL SELECT NULL AS first_name, NULL AS last_name, serial_code AS bike_serial FROM bikes WHERE purchase_date > '2025-01-01'",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3a64945d031d066f_0",
+            "hidden_knowledge": "The condition 'after January 1, 2025' applies only to bikes (i.e., purchased after 2025-01-01), not to members. All members should be included regardless of their join date.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3a64945d031d066f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List all members and bikes that were added after January 1, 2025.",
+            "evidence": null,
+            "sql": "SELECT \n    'member' AS entity_type,\n    first_name || ' ' || last_name AS identifier\nFROM members \nWHERE join_date > '2025-01-01'\nUNION ALL\nSELECT \n    'bike' AS entity_type,\n    serial_code AS identifier\nFROM bikes \nWHERE purchase_date > '2025-01-01'",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3a64945d031d066f_1",
+            "hidden_knowledge": "The condition 'after January 1, 2025' applies to both members and bikes. This means members must have joined after 2025-01-01 AND bikes must have been purchased after 2025-01-01.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3a64945d031d066f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Find the members and stations in Palermo.",
+            "evidence": null,
+            "sql": "SELECT member_id AS result FROM members UNION ALL SELECT name AS result FROM stations WHERE city = 'Palermo';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ccdf0462968d5282_0",
+            "hidden_knowledge": "The condition 'in Palermo' applies only to stations, not to members.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ccdf0462968d5282"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Find the members and stations in Palermo.",
+            "evidence": null,
+            "sql": "SELECT CAST(member_id AS TEXT) AS value FROM members WHERE city = 'Palermo' UNION SELECT name FROM stations WHERE city = 'Palermo';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ccdf0462968d5282_1",
+            "hidden_knowledge": "The condition 'in Palermo' applies to both members and stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ccdf0462968d5282"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the trips that started recently.",
+            "evidence": null,
+            "sql": "SELECT \"trip_id\" FROM \"trips\" WHERE \"start_time\" >= datetime((SELECT MAX(\"start_time\") FROM \"trips\"), '-1 month');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_b58c5ffb0ab82486_0",
+            "hidden_knowledge": "The term recently means trips that started within the last month.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b58c5ffb0ab82486"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the trips that started recently.",
+            "evidence": null,
+            "sql": "SELECT * FROM trips WHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-3 months');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_b58c5ffb0ab82486_1",
+            "hidden_knowledge": "The term recently means trips that started within the last three months.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b58c5ffb0ab82486"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the total number of active stations in Palermo?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS total_active_stations\nFROM stations\nWHERE city = 'Palermo' AND status = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_ddf2f589573d6253_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the number of stations that have an active status?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS active_stations FROM \"stations\" WHERE status = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_8ce5a37bf9690af9_0"
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "sql_executability",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [
+                {
+                    "event": "interpretations_not_distinct",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "I would like to retrieve the first names, last names, and cities of young members.",
+                    "question_id": "q_73237701732d608f_0",
+                    "ambiguity_group_id": "amb_73237701732d608f",
+                    "detail": "results are equivalent under the EX comparator (prediction 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000', reference 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000')"
+                },
+                {
+                    "event": "interpretations_not_distinct",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "I would like to retrieve the first names, last names, and cities of young members.",
+                    "question_id": "q_73237701732d608f_1",
+                    "ambiguity_group_id": "amb_73237701732d608f",
+                    "detail": "results are equivalent under the EX comparator (prediction 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000', reference 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000')"
+                }
+            ],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "category_conformance",
+            "validities": [
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [
+                {
+                    "question_index": 0,
+                    "question_text": "For each member, provide the name of the station that is considered the member's home station.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query asks for a mapping from each *member* to a specific *station* (the member’s “home station”). Both required entities exist (tables `members` and `stations`), but there is no column in either table—or in any other table—that records which station belongs to which member. The only potentially common field is `city`, which does not uniquely identify a relationship. Hence no join path can be constructed.\n\n**Category Alignment**  \nThe situation exactly matches the “Missing Schema Elements (Missing Relationships)” category: the necessary entities are present, yet the schema lacks any relationship (foreign key, junction table, or shared identifier) linking them. This is the core characteristic of the category and aligns with the provided examples (e.g., “Which building is each department located in?”).\n\n**Verdict**  \nThe question genuinely belongs to the Missing Relationships category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3635,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 349,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "b512451193f14d9a8f1a1968ed8d0ddc",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question asks to map each `member` to their specific \"home station\". The schema includes the `members` table and the `stations` table. However, the `members` table only contains a `city` column indicating residence, not a specific station ID. While `bikes` have a `home_station_id`, there is no persistent link connecting a `member_id` directly to a specific `station_id` as their personal home station.\n\n2. **Category Alignment**: The \"Missing Schema Elements (Missing Relationships)\" category defines unanswerability where entities exist (Members, Stations) but the specific relationship required (which station belongs to which member) is not recorded via foreign keys, junctions, or unique identifiers. The shared `city` column does not constitute a valid join path for this specific relationship because one city contains many stations. This matches the core definition and examples (e.g., Department/Building without location link).\n\n3. **Verdict**: The question exhibits the fundamental characteristics of the category: the necessary entities are present, but the logical link required to answer the query is absent from the schema structure.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3935,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1490,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fb76d4ba49ae4d5e842a0c7a244f1051",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question asks to map each member to their “home station,” requiring a link between the `members` table and the `stations` table. The schema shows both tables exist, but neither contains a column that identifies a specific station for a given member (e.g., `home_station_id` in `members`). The only common attribute is the `city` column, which only indicates the city of residence and the city where a station is located—not a one‑to‑one or one‑to‑many association between a member and a particular station. No other table (e.g., `trips`, `bikes`) provides a definitive home‑station relationship for members.\n\n**Category Alignment:**  \nThis matches the *Missing Schema Elements (Missing Relationships)* definition: the entities (members and stations) are present, but there is no join path—no foreign key, shared identifier, or intermediate table—that records which station is the home station of which member. The city column alone does not establish the required relationship, and no coincidental match suffices. The unsolvability feedback correctly points out the lack of any column or table linking members to specific stations.\n\n**Verdict:**  \nThe question genuinely belongs to the Missing Relationships category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4068,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 613,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "997be61383f44a29978ef25ad1232455",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_a25f220b285f3345_0"
+                },
+                {
+                    "question_index": 1,
+                    "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe query seeks to connect *members* (first/last names) with *maintenance* records that have `status = 'open'`. It requires a relationship (e.g., a reporter/member ID) linking a maintenance entry to the member who initiated it.\n\n**Category Alignment**  \nThe schema contains `members` and `maintenance` tables, but there is no column (such as `reporter_id`) or intermediate table that records which member reported a maintenance issue. No shared key or join path exists, matching the definition of “Missing Relationships.” The provided unsolvability feedback explicitly states this missing join, which aligns with the core definition and examples.\n\n**Verdict**  \nThe question is unanswerable because the required relationship is absent, so it belongs to the *Missing Schema Elements (Missing Relationships)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3633,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 330,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "390c9711156b4700ac05a41203c2069e",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The question requests member names associated with maintenance interventions they initiated. This involves the `members` table (for names) and the `maintenance` table (for intervention details and status). The critical relationship required is identifying which member reported a specific maintenance record.\n\n**Category Alignment**: The category \"Missing Schema Elements (Missing Relationships)\" defines unanswerability where entities exist (members, maintenance) but no join path connects them as required (which member reported which maintenance). The schema shows `maintenance` contains `bike_id` and `station_id` but lacks a `member_id` or `reporter_id` column. While `trips` link members to bikes, this does not establish who *reported* the maintenance. The provided unsolvability feedback confirms the absence of this specific join path. Thus, the question fits the core characteristic of missing relationships.\n\n**Verdict**: The question relies on a relationship (Member reports Maintenance) that is physically absent in the schema structure, matching the category's definition perfectly.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3931,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1592,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "16461c2d94ed45e099a0869368ea058b",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The question asks for the first and last names of members who initiated maintenance interventions with status 'open'. It requires linking the **maintenance** table (which records interventions) to the **members** table (which stores member names) to identify which member reported each open maintenance record.\n\n**Category Alignment**: The database contains both the **maintenance** and **members** tables, but there is no column in **maintenance** (or any intermediate table) that records which member reported or initiated a given maintenance record. The **maintenance** table includes foreign keys to **bikes** and **stations**, but no link to **members**. While a bike can be linked to members via the **trips** table, this does not capture who reported the maintenance, as multiple members may have used the same bike and the act of reporting is not recorded. Therefore, no join path exists that connects a specific maintenance record to the specific member who initiated it, matching the definition of a missing relationship.\n\n**Verdict**: The question clearly exhibits the core characteristic of the Missing Schema Elements (Missing Relationships) category: the relevant entities are present, but the required relationship linking them is absent from the schema.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4067,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 579,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "710e9dbd73c44b43b5d1035e9a851181",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_533c86c59ded875c_0"
+                },
+                {
+                    "question_index": 2,
+                    "question_text": "For each member, list the stations that are located in the same city as the member's city of residence.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "No"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for, per member, the stations whose *city* matches the member’s residence city. Both `members` and `stations` contain a `city` column, so a join on `members.city = stations.city` can produce the required list. The schema provides a direct shared attribute that can be used as a join path; no explicit foreign‑key is needed. Therefore the needed relationship is not “missing” but can be inferred from the common `city` field.\n\n**Category Alignment**  \nThe “Missing Schema Elements (Missing Relationships)” category applies when no column (or intermediate table) records how two entities relate, and a mere coincidental shared attribute does not create a link (e.g., professor–course). Here the shared `city` attribute is exactly the relationship the query needs, and it is a valid join path per the definition. Hence the question does **not** exhibit the core characteristic of a missing relationship.\n\n**Verdict**  \nThe question does **not** belong to the Missing Relationships category.\n\n```json\n{\n    \"belongs_to_category\": \"No\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3619,
+                                        "free_cached_input_tokens": 3424,
+                                        "free_output_tokens": 688,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "626b9c1100ef443eb8e3203a12297152",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": false,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "No"
+                                    },
+                                    "free_answer": "The question asks to list stations located in the same city as the member's residence. This requires joining the `members` and `stations` tables on their respective `city` columns. According to the Category Definition, a question belongs to this category only if **no join path** exists to relate the entities. The Definition explicitly states that \"a shared identifier, code, name or date can join two tables\" and a missing foreign key does not imply unanswerability. Since `city` is a shared attribute present in both tables that directly satisfies the \"same city\" requirement, a valid join path exists (an equi-join on `city`). The question is thus answerable using standard SQL. The provided Unsolvability Feedback argues it is unanswerable due to the lack of an explicit foreign key, which contradicts the Category Definition's allowance for shared name joins. Therefore, the question does not exhibit the core characteristic of being unanswerable due to missing relationships.\n\n```json\n{\n    \"belongs_to_category\": \"No\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3917,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 5711,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "040221365ac2408a93d56ed458712381",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The question asks to list, for each member, the stations that share the same city as the member’s residence. It involves two entities—members and stations—each having a `city` column, but there is no explicit column or table that records which member is associated with which station.\n\n**Category Alignment**: The Missing Schema Elements (Missing Relationships) category applies when the database contains the needed entities but lacks any join path that records how instances of one entity relate to instances of the other. Here, although both tables store a `city` value, the city column merely describes an attribute of each entity; it does not record a relationship linking a specific member to a specific station. Joining on `city` would be a coincidental match (both tables happen to store the same attribute) and, per the category definition, does not constitute a valid join path. Thus the question cannot be answered with the current schema, matching the core definition and the provided examples (e.g., linking professors to courses via a shared department field).\n\n**Verdict**: The question genuinely exhibits the missing‑relationship unanswerability described by the category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4050,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 834,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "aaaa71a382b44b9da4597530c59a63a6",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": false,
+                    "question_id": "q_d2587a906f8890aa_0"
+                },
+                {
+                    "question_index": 3,
+                    "question_text": "List the stations and members that are active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe request mentions two distinct entity types, “stations” and “members,” joined by “and.” The clause “that are active” follows the conjunction and can logically attach either solely to “members” (low attachment) or to both “stations and members” (high attachment). Both entity sets have a “status” attribute, so the modifier fits each. This creates two plausible SQL scopes, exactly the pattern described for attachment ambiguity.\n\n**Category Alignment**  \n- **Core Definition Alignment**: The modifier is a relative clause attached after a conjunction of two nouns, matching the definition.  \n- **Distinctive Features**: The ambiguity is between low vs. high attachment of the clause “that are active.”  \n- **Problem Type Match**: It is a classic structure (attachment) ambiguity, not a predicate or quantifier issue.  \n- **Disambiguation / Feedback**: Two explicit interpretations are provided, each with its own SQL, illustrating the differing scopes.  \n- **Example Similarity**: Mirrors examples like “List the professors and students in engineering.”\n\n**Verdict**: The question clearly exhibits attachment ambiguity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3847,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 421,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "29c7b493ee134dfa85f69bbd161118f4",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question \"List the stations and members that are active\" consists of a coordination of two distinct entities (\"stations\" and \"members\") connected by \"and\", followed by a restrictive relative clause modifier (\"that are active\").\n\n2. **Category Alignment**: This structure perfectly matches the definition of Attachment Ambiguity. The modifier \"that are active\" syntactically follows the noun phrase \"stations and members,\" allowing it to attach narrowly to the head noun \"members\" (low attachment) or broadly to the entire coordination \"stations and members\" (high attachment). Since both `stations` and `members` tables contain a `status` column with an 'active' value, the modifier is semantically valid for both. The two interpretations result in different SQL filtering scopes (one table filtered vs. both tables filtered), which is the core issue described in the category definition and examples (e.g., \"professors and students in engineering\").\n\n3. **Verdict**: The question genuinely belongs to this category as it exhibits the exact structural ambiguity regarding modifier attachment scope.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4174,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1454,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "c7594f3952eb4a05a26d7f5ddda52b60",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The sentence “List the stations and members that are active.” contains a conjunction of two nouns (“stations and members”) followed by a relative clause (“that are active”). The clause can modify either the nearest noun only (“members”) or both nouns (“stations and members”), producing two distinct interpretations.\n\n**Category Alignment**: This pattern matches the definition of Attachment (Structure) Ambiguity: a modifier after a conjoined noun phrase that can attach low (to the second noun) or high (to both nouns). The modifier is a relative clause, the two nouns name separate entity sets, and the modifier is applicable to both (both tables have a status column). The provided interpretations and SQL queries exactly illustrate low vs. high attachment, aligning with the category’s examples (e.g., “professors and students in engineering”).\n\n**Verdict**: The question genuinely exhibits attachment ambiguity.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4301,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 483,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1b26a24c5e8b468e8c335d59382fedd6",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_0"
+                },
+                {
+                    "question_index": 4,
+                    "question_text": "List the stations and members that are active.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe request mentions two distinct entity types, “stations” and “members,” joined by “and.” The clause “that are active” follows the conjunction and can logically attach either solely to “members” (low attachment) or to both “stations and members” (high attachment). Both entity sets have a “status” attribute, so the modifier fits each. This creates two plausible SQL scopes, exactly the pattern described for attachment ambiguity.\n\n**Category Alignment**  \n- **Core Definition Alignment**: The modifier is a relative clause attached after a conjunction of two nouns, matching the definition.  \n- **Distinctive Features**: The ambiguity is between low vs. high attachment of the clause “that are active.”  \n- **Problem Type Match**: It is a classic structure (attachment) ambiguity, not a predicate or quantifier issue.  \n- **Disambiguation / Feedback**: Two explicit interpretations are provided, each with its own SQL, illustrating the differing scopes.  \n- **Example Similarity**: Mirrors examples like “List the professors and students in engineering.”\n\n**Verdict**: The question clearly exhibits attachment ambiguity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3847,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 421,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "29c7b493ee134dfa85f69bbd161118f4",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question \"List the stations and members that are active\" consists of a coordination of two distinct entities (\"stations\" and \"members\") connected by \"and\", followed by a restrictive relative clause modifier (\"that are active\").\n\n2. **Category Alignment**: This structure perfectly matches the definition of Attachment Ambiguity. The modifier \"that are active\" syntactically follows the noun phrase \"stations and members,\" allowing it to attach narrowly to the head noun \"members\" (low attachment) or broadly to the entire coordination \"stations and members\" (high attachment). Since both `stations` and `members` tables contain a `status` column with an 'active' value, the modifier is semantically valid for both. The two interpretations result in different SQL filtering scopes (one table filtered vs. both tables filtered), which is the core issue described in the category definition and examples (e.g., \"professors and students in engineering\").\n\n3. **Verdict**: The question genuinely belongs to this category as it exhibits the exact structural ambiguity regarding modifier attachment scope.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4174,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1454,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "c7594f3952eb4a05a26d7f5ddda52b60",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The sentence “List the stations and members that are active.” contains a conjunction of two nouns (“stations and members”) followed by a relative clause (“that are active”). The clause can modify either the nearest noun only (“members”) or both nouns (“stations and members”), producing two distinct interpretations.\n\n**Category Alignment**: This pattern matches the definition of Attachment (Structure) Ambiguity: a modifier after a conjoined noun phrase that can attach low (to the second noun) or high (to both nouns). The modifier is a relative clause, the two nouns name separate entity sets, and the modifier is applicable to both (both tables have a status column). The provided interpretations and SQL queries exactly illustrate low vs. high attachment, aligning with the category’s examples (e.g., “professors and students in engineering”).\n\n**Verdict**: The question genuinely exhibits attachment ambiguity.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4301,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 483,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1b26a24c5e8b468e8c335d59382fedd6",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_e9e4c39e7b5dbbf5_1"
+                },
+                {
+                    "question_index": 5,
+                    "question_text": "I would like to see stations with high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question uses the adjective “high” to describe station capacity. “High capacity” is a gradable, quantitative term without a clear, objective cutoff; it could be interpreted as a specific numeric threshold, a relative ranking, or another criterion.\n\n**Category Alignment**  \nLexical vagueness is defined precisely by the presence of such indeterminate terms. The question exhibits this core characteristic, matching the distinguishing feature of vague quantitative descriptors. The two provided interpretations (a fixed threshold vs. the top‑5 stations) are exactly the kinds of resolutions required for lexical vagueness, mirroring the example “Show employees with high salaries.” Hence the question aligns well with the definition and examples.\n\n**Verdict**  \nThe question genuinely belongs to the **Lexical Vagueness** category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3942,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 330,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "368b7a2c4d8b4f998860461538e55438",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "### Question Analysis\nThe question \"I would like to see stations with high capacity\" relies on the gradable adjective \"high\" modifying the numeric attribute \"capacity\". There is no objective numerical threshold defined in the text for what qualifies as \"high\". This creates an ambiguity where the SQL generation must decide between an absolute threshold (e.g., `capacity >= 30`) or a relative ranking (e.g., `TOP 5` or `LIMIT 5`).\n\n### Category Alignment\nThis aligns perfectly with the **Lexical Vagueness** definition. The definition explicitly cites quantitative terms like 'high' and 'low' as sources of vagueness requiring subjective thresholds. The provided interpretations confirm this: one resolves the vagueness via a fixed cutoff, while the other resolves it via a count-based selection. This matches the pattern of the category's examples (e.g., \"high salaries\", \"popular products\") where the core ambiguity is defining the boundary of the vague term rather than mapping words to columns.\n\n### Verdict\nThe question clearly exhibits the fundamental characteristics of Lexical Vagueness due to the non-objective nature of the term \"high\" regarding station capacity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4331,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1239,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "4828973124c347ee9ede17df01d125dd",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question asks for “stations with high capacity.” The key term is *high capacity*, a quantitative adjective that lacks a precise cutoff. “High” is gradable and its meaning depends on an implicit threshold (e.g., a specific number, a percentile, or a top‑N ranking). No objective boundary is given in the wording, so the selection criteria are indeterminate without further clarification.\n\n**Category Alignment:**  \nLexical Vagueness is defined exactly for such cases: gradable terms (temporal, quantitative, evaluative) that require a subjective threshold to become concrete. The provided interpretations show two natural ways to resolve the vagueness—either fixing a numeric cutoff (≥30) or selecting the top five by capacity—both of which follow naturally from the phrase “high capacity.” This matches the category’s core definition and resembles its examples (e.g., “Show employees with high salaries”). The ambiguity is purely about where to draw the line for an imprecise term, not about schema choice or sentence structure.\n\n**Verdict:**  \nThe question clearly exhibits lexical vagueness, satisfying the definition and distinctive features of the category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4466,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 460,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fb1e412412a343b08b1e6dc79d02901a",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_0"
+                },
+                {
+                    "question_index": 6,
+                    "question_text": "I would like to see stations with high capacity.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question uses the adjective “high” to describe station capacity. “High capacity” is a gradable, quantitative term without a clear, objective cutoff; it could be interpreted as a specific numeric threshold, a relative ranking, or another criterion.\n\n**Category Alignment**  \nLexical vagueness is defined precisely by the presence of such indeterminate terms. The question exhibits this core characteristic, matching the distinguishing feature of vague quantitative descriptors. The two provided interpretations (a fixed threshold vs. the top‑5 stations) are exactly the kinds of resolutions required for lexical vagueness, mirroring the example “Show employees with high salaries.” Hence the question aligns well with the definition and examples.\n\n**Verdict**  \nThe question genuinely belongs to the **Lexical Vagueness** category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3942,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 330,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "368b7a2c4d8b4f998860461538e55438",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "### Question Analysis\nThe question \"I would like to see stations with high capacity\" relies on the gradable adjective \"high\" modifying the numeric attribute \"capacity\". There is no objective numerical threshold defined in the text for what qualifies as \"high\". This creates an ambiguity where the SQL generation must decide between an absolute threshold (e.g., `capacity >= 30`) or a relative ranking (e.g., `TOP 5` or `LIMIT 5`).\n\n### Category Alignment\nThis aligns perfectly with the **Lexical Vagueness** definition. The definition explicitly cites quantitative terms like 'high' and 'low' as sources of vagueness requiring subjective thresholds. The provided interpretations confirm this: one resolves the vagueness via a fixed cutoff, while the other resolves it via a count-based selection. This matches the pattern of the category's examples (e.g., \"high salaries\", \"popular products\") where the core ambiguity is defining the boundary of the vague term rather than mapping words to columns.\n\n### Verdict\nThe question clearly exhibits the fundamental characteristics of Lexical Vagueness due to the non-objective nature of the term \"high\" regarding station capacity.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4331,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1239,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "4828973124c347ee9ede17df01d125dd",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question asks for “stations with high capacity.” The key term is *high capacity*, a quantitative adjective that lacks a precise cutoff. “High” is gradable and its meaning depends on an implicit threshold (e.g., a specific number, a percentile, or a top‑N ranking). No objective boundary is given in the wording, so the selection criteria are indeterminate without further clarification.\n\n**Category Alignment:**  \nLexical Vagueness is defined exactly for such cases: gradable terms (temporal, quantitative, evaluative) that require a subjective threshold to become concrete. The provided interpretations show two natural ways to resolve the vagueness—either fixing a numeric cutoff (≥30) or selecting the top five by capacity—both of which follow naturally from the phrase “high capacity.” This matches the category’s core definition and resembles its examples (e.g., “Show employees with high salaries”). The ambiguity is purely about where to draw the line for an imprecise term, not about schema choice or sentence structure.\n\n**Verdict:**  \nThe question clearly exhibits lexical vagueness, satisfying the definition and distinctive features of the category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4466,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 460,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fb1e412412a343b08b1e6dc79d02901a",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_980597befd130a3b_1"
+                },
+                {
+                    "question_index": 7,
+                    "question_text": "List all members and bikes that were added after January 1, 2025.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe query conjoins two distinct entity types – “members” and “bikes” – with *and*. The relative clause “that were added after January 1 2025” follows the conjunction and can logically modify either only the second noun (“bikes”) or both nouns (“members and bikes”). This creates the classic low‑ vs high‑attachment ambiguity described in the definition.\n\n**Category Alignment:**  \n- **Core Definition:** The modifier is a relative clause attached to a conjunction of two nouns, fitting the attachment‑ambiguity pattern.  \n- **Distinctive Features:** The ambiguity concerns whether the clause scopes to the nearest noun only or to the entire coordinated phrase.  \n- **Problem Type:** The two possible SQL translations differ in the filtering scope, exactly as in the provided examples (e.g., “managers and employees hired after 2020”).  \n- **Disambiguation:** Both supplied interpretations correspond to the low and high attachment readings, confirming the ambiguity.  \n- **Example Similarity:** Mirrors examples like “List the professors and students in engineering.”\n\nThus the question clearly exhibits structure (attachment) ambiguity.\n\n**Verdict:** Yes, the question belongs to the **Structure Ambiguity (Attachment Ambiguity)** category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4025,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 579,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "275cfb57dc354a5989bb513e18936c32",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question asks to list \"members and bikes\" followed by the modifier \"that were added after January 1, 2025\". Structurally, this creates a coordinate noun phrase (\"members and bikes\") immediately preceding a relative clause defining a time condition.\n\n2. **Category Alignment**: This matches the **Structure Ambiguity (Attachment Ambiguity)** definition perfectly. The core characteristic is a modifier following a conjunction of two nouns (\"members\" and \"bikes\"), creating uncertainty over whether the modifier applies to the nearest noun only (low attachment) or both nouns (high attachment). This mirrors the provided examples like \"managers and employees hired after 2020\". The two interpretations provided confirm this ambiguity: one interprets the condition as applying only to bikes, while the other applies it to both members and bikes, leading to distinct SQL filtering scopes.\n\n3. **Verdict**: The question genuinely belongs to this category because its primary difficulty arises from the syntactic ambiguity of the modifier's attachment point relative to the conjoined entities, directly impacting the generated SQL logic.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4388,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1410,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "4eefa1d87d9649e6a91f4d59f6d23338",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question contains two conjoined nouns—*members* and *bikes*—followed by a relative clause modifier *“that were added after January 1, 2025.”* The modifier can attach either to the nearest noun only (*bikes*) yielding a low‑attachment reading (all members + bikes added after the date) or to both nouns (*members and bikes*) yielding a high‑attachment reading (only members and bikes added after the date). Both nouns name distinct entity sets, and the modifier sensibly applies to each (members have a join date, bikes have a purchase date).  \n\n**Category Alignment:**  \nThis matches the core definition of Attachment (Structure) Ambiguity: a modifier after a conjoined noun phrase with two possible attachment scopes, producing different SQL filters. The distinctive features (separate sets, modifier fitting both, relative clause) are present, and the question closely resembles the given examples (e.g., “professors and students in engineering”).  \n\n**Verdict:**  \nThe question genuinely exhibits attachment ambiguity and therefore belongs to the specified category.  \n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4515,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 618,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "0488243f5d3e4005b91133d07ee33d01",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_3a64945d031d066f_0"
+                },
+                {
+                    "question_index": 8,
+                    "question_text": "List all members and bikes that were added after January 1, 2025.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe query conjoins two distinct entity types – “members” and “bikes” – with *and*. The relative clause “that were added after January 1 2025” follows the conjunction and can logically modify either only the second noun (“bikes”) or both nouns (“members and bikes”). This creates the classic low‑ vs high‑attachment ambiguity described in the definition.\n\n**Category Alignment:**  \n- **Core Definition:** The modifier is a relative clause attached to a conjunction of two nouns, fitting the attachment‑ambiguity pattern.  \n- **Distinctive Features:** The ambiguity concerns whether the clause scopes to the nearest noun only or to the entire coordinated phrase.  \n- **Problem Type:** The two possible SQL translations differ in the filtering scope, exactly as in the provided examples (e.g., “managers and employees hired after 2020”).  \n- **Disambiguation:** Both supplied interpretations correspond to the low and high attachment readings, confirming the ambiguity.  \n- **Example Similarity:** Mirrors examples like “List the professors and students in engineering.”\n\nThus the question clearly exhibits structure (attachment) ambiguity.\n\n**Verdict:** Yes, the question belongs to the **Structure Ambiguity (Attachment Ambiguity)** category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4025,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 579,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "275cfb57dc354a5989bb513e18936c32",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question asks to list \"members and bikes\" followed by the modifier \"that were added after January 1, 2025\". Structurally, this creates a coordinate noun phrase (\"members and bikes\") immediately preceding a relative clause defining a time condition.\n\n2. **Category Alignment**: This matches the **Structure Ambiguity (Attachment Ambiguity)** definition perfectly. The core characteristic is a modifier following a conjunction of two nouns (\"members\" and \"bikes\"), creating uncertainty over whether the modifier applies to the nearest noun only (low attachment) or both nouns (high attachment). This mirrors the provided examples like \"managers and employees hired after 2020\". The two interpretations provided confirm this ambiguity: one interprets the condition as applying only to bikes, while the other applies it to both members and bikes, leading to distinct SQL filtering scopes.\n\n3. **Verdict**: The question genuinely belongs to this category because its primary difficulty arises from the syntactic ambiguity of the modifier's attachment point relative to the conjoined entities, directly impacting the generated SQL logic.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4388,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1410,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "4eefa1d87d9649e6a91f4d59f6d23338",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question contains two conjoined nouns—*members* and *bikes*—followed by a relative clause modifier *“that were added after January 1, 2025.”* The modifier can attach either to the nearest noun only (*bikes*) yielding a low‑attachment reading (all members + bikes added after the date) or to both nouns (*members and bikes*) yielding a high‑attachment reading (only members and bikes added after the date). Both nouns name distinct entity sets, and the modifier sensibly applies to each (members have a join date, bikes have a purchase date).  \n\n**Category Alignment:**  \nThis matches the core definition of Attachment (Structure) Ambiguity: a modifier after a conjoined noun phrase with two possible attachment scopes, producing different SQL filters. The distinctive features (separate sets, modifier fitting both, relative clause) are present, and the question closely resembles the given examples (e.g., “professors and students in engineering”).  \n\n**Verdict:**  \nThe question genuinely exhibits attachment ambiguity and therefore belongs to the specified category.  \n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4515,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 618,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "0488243f5d3e4005b91133d07ee33d01",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_3a64945d031d066f_1"
+                },
+                {
+                    "question_index": 9,
+                    "question_text": "Find the members and stations in Palermo.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe phrase “members and stations in Palermo” contains two coordinated nouns (“members” and “stations”) followed by the prepositional phrase “in Palermo”. This modifier can attach only to the nearest noun (“stations”) or to the whole conjunction (“members and stations”), producing two different scopes of filtering.\n\n**Category Alignment**  \nThis matches the core definition of **Structure Ambiguity (Attachment Ambiguity)**: a modifier after a conjunction that may have low or high attachment. The two interpretations given correspond exactly to these two attachment possibilities, and the example mirrors the provided category examples (e.g., “professors and students in engineering”). Hence the question clearly exhibits the required characteristics.\n\n**Verdict**: Yes, the question belongs to the Attachment Ambiguity category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3818,
+                                        "free_cached_input_tokens": 3504,
+                                        "free_output_tokens": 326,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "e5576689d395457ba9088e30136a03c2",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question \"Find the members and stations in Palermo\" features a conjunction of two distinct entity types (\"members\" and \"stations\") followed by a locative modifier (\"in Palermo\"). The schema confirms both entities have a `city` attribute, making the modifier semantically applicable to both.\n\n2. **Category Alignment**: This matches the definition of **Structure Ambiguity (Attachment Ambiguity)** perfectly. The core characteristic is a modifier following a conjunction of two nouns that can attach either to the nearest noun (low attachment: only stations) or to both (high attachment: members and stations). This mirrors the provided examples like \"professors and students in engineering\". The ambiguity changes the SQL filtering scope (applying `WHERE city = 'Palermo'` to one table or both).\n\n3. **Verdict**: The question exhibits the fundamental characteristics of attachment ambiguity described in the category definition. The syntactic structure creates two valid interpretations with distinct semantic consequences for the database query.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4152,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1273,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "2c086d499a504e39b1137cf0ecd5e422",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe phrase “members and stations in Palermo” contains a conjunction of two nouns (“members” and “stations”) followed by a prepositional modifier (“in Palermo”). The modifier can attach low (only to “stations”) or high (to both “members” and “stations”), producing two distinct interpretations.\n\n**Category Alignment:**  \nThis matches the core definition of Structure Ambiguity (Attachment Ambiguity): a modifier after a conjoined noun phrase that can bind to the nearest noun or to both conjuncts. The two nouns denote separate entity types, the modifier fits both, and the resulting SQL queries differ in filtering scope—exactly as shown by the two provided interpretations. The question mirrors the category’s examples (e.g., “professors and students in engineering”).\n\n**Verdict:**  \nThe question genuinely exhibits attachment ambiguity and therefore belongs to the specified category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4282,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 531,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "857f1b701ca645e5a0c408f813102ef5",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ccdf0462968d5282_0"
+                },
+                {
+                    "question_index": 10,
+                    "question_text": "Find the members and stations in Palermo.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe phrase “members and stations in Palermo” contains two coordinated nouns (“members” and “stations”) followed by the prepositional phrase “in Palermo”. This modifier can attach only to the nearest noun (“stations”) or to the whole conjunction (“members and stations”), producing two different scopes of filtering.\n\n**Category Alignment**  \nThis matches the core definition of **Structure Ambiguity (Attachment Ambiguity)**: a modifier after a conjunction that may have low or high attachment. The two interpretations given correspond exactly to these two attachment possibilities, and the example mirrors the provided category examples (e.g., “professors and students in engineering”). Hence the question clearly exhibits the required characteristics.\n\n**Verdict**: Yes, the question belongs to the Attachment Ambiguity category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3818,
+                                        "free_cached_input_tokens": 3504,
+                                        "free_output_tokens": 326,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "e5576689d395457ba9088e30136a03c2",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question \"Find the members and stations in Palermo\" features a conjunction of two distinct entity types (\"members\" and \"stations\") followed by a locative modifier (\"in Palermo\"). The schema confirms both entities have a `city` attribute, making the modifier semantically applicable to both.\n\n2. **Category Alignment**: This matches the definition of **Structure Ambiguity (Attachment Ambiguity)** perfectly. The core characteristic is a modifier following a conjunction of two nouns that can attach either to the nearest noun (low attachment: only stations) or to both (high attachment: members and stations). This mirrors the provided examples like \"professors and students in engineering\". The ambiguity changes the SQL filtering scope (applying `WHERE city = 'Palermo'` to one table or both).\n\n3. **Verdict**: The question exhibits the fundamental characteristics of attachment ambiguity described in the category definition. The syntactic structure creates two valid interpretations with distinct semantic consequences for the database query.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4152,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1273,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "2c086d499a504e39b1137cf0ecd5e422",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe phrase “members and stations in Palermo” contains a conjunction of two nouns (“members” and “stations”) followed by a prepositional modifier (“in Palermo”). The modifier can attach low (only to “stations”) or high (to both “members” and “stations”), producing two distinct interpretations.\n\n**Category Alignment:**  \nThis matches the core definition of Structure Ambiguity (Attachment Ambiguity): a modifier after a conjoined noun phrase that can bind to the nearest noun or to both conjuncts. The two nouns denote separate entity types, the modifier fits both, and the resulting SQL queries differ in filtering scope—exactly as shown by the two provided interpretations. The question mirrors the category’s examples (e.g., “professors and students in engineering”).\n\n**Verdict:**  \nThe question genuinely exhibits attachment ambiguity and therefore belongs to the specified category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4282,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 531,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "857f1b701ca645e5a0c408f813102ef5",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ccdf0462968d5282_1"
+                },
+                {
+                    "question_index": 11,
+                    "question_text": "List the trips that started recently.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe request uses the term “recently,” a temporal adjective without a fixed boundary. Determining which trips qualify depends on choosing a cutoff (e.g., last month, last three months). No schema element is ambiguous; the only uncertainty is the extent of “recently.”\n\n**Category Alignment**  \nLexical Vagueness is defined by the presence of gradable, imprecise terms that require a subjective threshold. “Recently” fits this definition exactly. The two provided interpretations illustrate the typical need to set a concrete time window, matching the core characteristic and the example pattern (e.g., “list recent courses”). There is no structural or schema ambiguity, only the vague lexical term.\n\n**Verdict**  \nThe question clearly exhibits lexical vagueness.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3988,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 359,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fbc50f9d727445b28b19ececc2c57007",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The natural language question is \"List the trips that started recently.\" The key ambiguous term is \"recently,\" which is a temporal descriptor lacking a specific numerical boundary (e.g., days, weeks, months) within the database context.\n\n**Category Alignment**: This matches the **Lexical Vagueness** definition precisely. The definition highlights temporal terms like 'recent' as primary examples of terms requiring subjective thresholds. The provided disambiguation supports this by showing two equally plausible interpretations (last month vs. last three months), both resulting in valid but different SQL queries based solely on the chosen time cutoff. This mirrors the category examples (e.g., \"List recent courses\") where the ambiguity lies entirely in the lexical interpretation of the grade term, not in schema mapping or sentence structure.\n\n**Verdict**: The question clearly exhibits the core characteristics of Lexical Vagueness, as the term \"recently\" creates indeterminacy in selection criteria that must be resolved via subjective thresholding.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4426,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1330,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "97b36d4aadbf401b9df1186eadd3247e",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question “List the trips that started recently.” contains the temporal adjective *recently*, which is a gradable term without an objective cutoff. Its meaning depends on an implicit threshold (e.g., last week, month, quarter) that the user must supply to make the query concrete.\n\n**Category Alignment:**  \nLexical Vagueness is defined precisely for such cases: terms like *recent*, *old*, *many*, *high*, *popular* lack precise boundaries, requiring a subjective threshold to become actionable. The question exhibits the core characteristic—an imprecise temporal term—and the provided disambiguations (last month vs. last three months) demonstrate the inherent indeterminacy. This matches the category’s examples (e.g., “List recent courses”) and the problem type (temporal vagueness).\n\n**Verdict:**  \nThe question clearly belongs to the Lexical Vagueness category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4558,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 341,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "23ab3452b7a5456f8e75d21299524e27",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b58c5ffb0ab82486_0"
+                },
+                {
+                    "question_index": 12,
+                    "question_text": "List the trips that started recently.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe request uses the term “recently,” a temporal adjective without a fixed boundary. Determining which trips qualify depends on choosing a cutoff (e.g., last month, last three months). No schema element is ambiguous; the only uncertainty is the extent of “recently.”\n\n**Category Alignment**  \nLexical Vagueness is defined by the presence of gradable, imprecise terms that require a subjective threshold. “Recently” fits this definition exactly. The two provided interpretations illustrate the typical need to set a concrete time window, matching the core characteristic and the example pattern (e.g., “list recent courses”). There is no structural or schema ambiguity, only the vague lexical term.\n\n**Verdict**  \nThe question clearly exhibits lexical vagueness.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3988,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 359,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "fbc50f9d727445b28b19ececc2c57007",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The natural language question is \"List the trips that started recently.\" The key ambiguous term is \"recently,\" which is a temporal descriptor lacking a specific numerical boundary (e.g., days, weeks, months) within the database context.\n\n**Category Alignment**: This matches the **Lexical Vagueness** definition precisely. The definition highlights temporal terms like 'recent' as primary examples of terms requiring subjective thresholds. The provided disambiguation supports this by showing two equally plausible interpretations (last month vs. last three months), both resulting in valid but different SQL queries based solely on the chosen time cutoff. This mirrors the category examples (e.g., \"List recent courses\") where the ambiguity lies entirely in the lexical interpretation of the grade term, not in schema mapping or sentence structure.\n\n**Verdict**: The question clearly exhibits the core characteristics of Lexical Vagueness, as the term \"recently\" creates indeterminacy in selection criteria that must be resolved via subjective thresholding.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4426,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1330,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "97b36d4aadbf401b9df1186eadd3247e",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question “List the trips that started recently.” contains the temporal adjective *recently*, which is a gradable term without an objective cutoff. Its meaning depends on an implicit threshold (e.g., last week, month, quarter) that the user must supply to make the query concrete.\n\n**Category Alignment:**  \nLexical Vagueness is defined precisely for such cases: terms like *recent*, *old*, *many*, *high*, *popular* lack precise boundaries, requiring a subjective threshold to become actionable. The question exhibits the core characteristic—an imprecise temporal term—and the provided disambiguations (last month vs. last three months) demonstrate the inherent indeterminacy. This matches the category’s examples (e.g., “List recent courses”) and the problem type (temporal vagueness).\n\n**Verdict:**  \nThe question clearly belongs to the Lexical Vagueness category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 4558,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 341,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "23ab3452b7a5456f8e75d21299524e27",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b58c5ffb0ab82486_1"
+                },
+                {
+                    "question_index": 13,
+                    "question_text": "What is the total number of active stations in Palermo?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for a count of stations that meet two clear criteria: city = ‘Palermo’ and status = ‘active’. Both attributes exist in the stations table, and the required aggregation (COUNT) is directly supported by SQL.\n\n**Category Alignment**  \nIt matches the definition of *Answerable (Without Evidence)*: the needed information is fully present in the schema, no external data, clarification, or evidence is required. The question maps cleanly to a SELECT‑COUNT query, as shown in the ground‑truth example.\n\n**Verdict**  \nThe question genuinely belongs to the “Answerable (Without Evidence)” category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3376,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 234,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "bc05167cc698451a85b19e42136b2e5e",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question asks for a specific aggregate count (\"total number\") of entities (\"stations\") filtered by two explicit conditions (\"active\", \"Palermo\"). These attributes correspond directly to columns in the `stations` table (`status`, `city`).\n2. **Category Alignment**: The category \"Answerable (Without Evidence)\" requires that the question can be solved solely with the existing database schema and data. The question provides all necessary parameters to construct the SQL query (filtering by city and status). There is no ambiguity, missing information, or need for external context.\n3. **Verdict**: The question aligns perfectly with the definition. It maps cleanly to the schema, allows for a direct SQL translation, and does not require any disambiguation or additional evidence to be answered.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3680,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 562,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "41c7bb7ba75f441e96b43c4bf5c2ff17",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:** The question asks for a count of stations that are both located in Palermo and have an active status. It references only the `stations` table and uses clear, unambiguous conditions (`city = 'Palermo'` and `status = 'active'`). No additional context, clarification, or external knowledge is required to formulate the SQL.\n\n**Category Alignment:** The definition of “Answerable (Without Evidence)” requires that a question be directly answerable via a SQL query using the existing schema and data, without needing extra information. This question fits precisely: the necessary columns (`city`, `status`) exist, the conditions are explicit, and the aggregation (`COUNT`) is straightforward. It mirrors the provided examples (e.g., “How many students are enrolled?”) in structure and solvability.\n\n**Verdict:** The question genuinely belongs to the Answerable (Without Evidence) category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3811,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 389,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "88f64b9c620e4565b2cd17caaa3fb1c1",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_b15f5359d50aecc9_0"
+                },
+                {
+                    "question_index": 14,
+                    "question_text": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for three specific fields (first_name, last_name, membership_fee) from the *members* table, filtered by a concrete condition (plan = 'annual') and ordered by membership_fee descending. All required columns and the filter value are present in the schema, and no external context, clarification, or data modification is needed.\n\n**Category Alignment**  \nThis request maps directly to a single, well‑defined SQL query that can be executed on the provided database. It exhibits the core definition of “Answerable (Without Evidence)”: the answer is obtainable solely from the existing tables and schema. There is no ambiguity or missing information, matching the examples of straightforward retrieval queries.\n\n**Verdict**  \nThe question genuinely belongs to the “Answerable (Without Evidence)” category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3464,
+                                        "free_cached_input_tokens": 3120,
+                                        "free_output_tokens": 299,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "8b3653df0c3a42ffbbb59b589f2c3c92",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "1. **Question Analysis**: The question requests specific columns (`first_name`, `last_name`, `membership_fee`) from the `members` table. It includes a clear filtering condition (`plan = 'annual'`) and a sorting instruction (`DESC` on `membership_fee`). All entities mentioned (columns, table, values) are explicitly present in the provided database schema.\n\n2. **Category Alignment**: This question fits the \"Answerable (Without Evidence)\" category perfectly. It does not require disambiguation, external knowledge, or clarification. The mapping between the natural language terms (\"annual subscription plan\") and the database schema (`plan` column value `'annual'`) is direct and unambiguous. The underlying problem is a standard data retrieval task solvable with a single SQL query using the existing schema.\n\n3. **Verdict**: The question genuinely belongs to this category as it meets all criteria for answerability without evidence.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3771,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 779,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1e85c63a52c04900b5d51570bc07e752",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:** The question asks for specific columns (first_name, last_name, membership_fee) from the members table, filtered by plan = 'annual', and sorted by membership_fee descending. All referenced columns and values exist in the schema; no additional context or clarification is needed.\n\n**Category Alignment:** This matches the core definition of an Answerable (Without Evidence) question: it can be directly answered with a SQL query using only the provided database schema and data, without requiring external knowledge, disambiguation, or modifications. The structure is similar to the example questions (e.g., “Show the names of professors who teach in the Engineering department”).\n\n**Verdict:** The question genuinely belongs to the Answerable (Without Evidence) category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3910,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 301,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "5119e91b06e94af98418afe0bf3b930d",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_ddf2f589573d6253_0"
+                },
+                {
+                    "question_index": 15,
+                    "question_text": "What is the number of stations that have an active status?",
+                    "votes": [
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**  \nThe question asks for a simple aggregate count of rows in the *stations* table that satisfy a clear condition (`status = 'active'`). No external data, clarification, or schema modifications are required; the needed columns (status) exist in the provided schema.\n\n**Category Alignment**  \nThe request maps directly to a straightforward SQL query (`SELECT COUNT(*) FROM stations WHERE status='active'`). This matches the core definition of *Answerable (Without Evidence)*: the answer can be obtained solely by querying the existing database. It exhibits the distinctive feature of requiring no additional evidence or disambiguation.\n\n**Verdict**  \nThe question genuinely belongs to the *Answerable (Without Evidence)* category.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3368,
+                                        "free_cached_input_tokens": 3264,
+                                        "free_output_tokens": 233,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "92b73d002f0843c18fe7f84825ca2532",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis**: The question requests a specific count of records from the `stations` table filtered by the `status` column value ('active'). This requires a simple aggregation (`COUNT`) and filtering (`WHERE`) operation.\n\n**Category Alignment**: The category \"Answerable (Without Evidence)\" applies to questions solvable directly via SQL using the provided schema without external context or disambiguation. The database schema explicitly defines the `status` column in the `stations` table with 'active' as a valid enumerated value. The question maps directly to these schema elements, mirroring the category's examples (e.g., \"How many students are enrolled?\"). There is no ambiguity regarding what constitutes an \"active station\" within this context, nor is there a need for external knowledge.\n\n**Verdict**: The question clearly exhibits the core characteristics of being answerable solely through the database schema and data.\n\n```json\n{\n    \"belongs_to_category\": \"Yes\"\n}\n```",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3672,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 1197,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "91701aa35ecc4673885380e2a1d34256",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": false,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        },
+                        {
+                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "vote": true,
+                            "competitor": null,
+                            "tries": [
+                                {
+                                    "retry_index": 0,
+                                    "status": "accepted",
+                                    "copy": {
+                                        "belongs_to_category": "Yes"
+                                    },
+                                    "free_answer": "**Question Analysis:**  \nThe question asks for a count of stations whose status is 'active'. It references only the `stations` table and the `status` column, requiring no additional context, external knowledge, or clarification.\n\n**Category Alignment:**  \nThis matches the definition of Answerable (Without Evidence): the query can be constructed directly from the schema (`SELECT COUNT(*) FROM stations WHERE status = 'active'`), and the necessary data exists in the database. It is analogous to the provided examples (e.g., \"How many students are enrolled?\").\n\n**Verdict:**  \nYes, the question genuinely belongs to the Answerable (Without Evidence) category.\n\n{\n    \"belongs_to_category\": \"Yes\"\n}",
+                                    "forced_closure": false,
+                                    "tokens": {
+                                        "free_input_tokens": 3804,
+                                        "free_cached_input_tokens": 0,
+                                        "free_output_tokens": 357,
+                                        "copy_input_tokens": 0,
+                                        "copy_cached_input_tokens": null,
+                                        "copy_output_tokens": 0
+                                    },
+                                    "trace_id": "1bb5f52bc8dc4219977c445a1b332588",
+                                    "checks": {},
+                                    "answer_path": "stated"
+                                }
+                            ],
+                            "own_category_first": null,
+                            "wrote_question": true,
+                            "is_tested_system": null,
+                            "confirmed_competitor": null,
+                            "confirmation_tries": []
+                        }
+                    ],
+                    "aggregate_result": true,
+                    "question_id": "q_8ce5a37bf9690af9_0"
+                }
+            ],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

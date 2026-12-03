@@ -1,0 +1,10 @@
+original_column_name,column_name,column_description,data_format,value_description
+bike_id,bike id,unique identifier of the bike,integer,
+serial_code,serial code,serial code painted on the frame,text,format: BK-NNNN
+bike_type,bike type,type of bike,text,classic (muscle) or electric (e-bike)
+model,model,commercial model name,text,
+battery_capacity,battery capacity,capacity of the e-bike battery in watt-hours,integer,NULL for classic bikes; not related to the station capacity
+home_station_id,home station id,station the bike is assigned to for rebalancing,integer,bikes can be picked up and dropped off at any station of the city
+purchase_date,purchase date,date the company bought the bike,date,format: YYYY-MM-DD
+price,price,"purchase price of the bike paid by the company, in EUR",real,
+status,status,current status of the bike,text,"available, in_use, maintenance, retired"

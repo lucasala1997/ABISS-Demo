@@ -1,0 +1,9 @@
+models_dir = "/home/luca-sala/abiss-live/models"
+
+[databases]
+uploaded = "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/db"
+
+[generation]
+tensor_parallel_size = 2
+gpu_memory_utilization = 0.9
+verbose = true

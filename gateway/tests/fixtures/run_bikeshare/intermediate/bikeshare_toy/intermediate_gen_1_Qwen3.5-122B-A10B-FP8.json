@@ -1,0 +1,394 @@
+{
+    "format_version": 11,
+    "label": "gen_1_Qwen3.5-122B-A10B-FP8",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_ddf2f589573d6253_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List all members and bikes that were added after January 1, 2025.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, NULL AS bike_serial FROM members UNION ALL SELECT NULL AS first_name, NULL AS last_name, serial_code AS bike_serial FROM bikes WHERE purchase_date > '2025-01-01'",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3a64945d031d066f_0",
+            "hidden_knowledge": "The condition 'after January 1, 2025' applies only to bikes (i.e., purchased after 2025-01-01), not to members. All members should be included regardless of their join date.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3a64945d031d066f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List all members and bikes that were added after January 1, 2025.",
+            "evidence": null,
+            "sql": "SELECT \n    'member' AS entity_type,\n    first_name || ' ' || last_name AS identifier\nFROM members \nWHERE join_date > '2025-01-01'\nUNION ALL\nSELECT \n    'bike' AS entity_type,\n    serial_code AS identifier\nFROM bikes \nWHERE purchase_date > '2025-01-01'",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3a64945d031d066f_1",
+            "hidden_knowledge": "The condition 'after January 1, 2025' applies to both members and bikes. This means members must have joined after 2025-01-01 AND bikes must have been purchased after 2025-01-01.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3a64945d031d066f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to retrieve the first names, last names, and cities of young members.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_73237701732d608f_0",
+            "hidden_knowledge": "In this specific context, the term young members refers to individuals born in the year 2000 or later.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_73237701732d608f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to retrieve the first names, last names, and cities of young members.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_73237701732d608f_1",
+            "hidden_knowledge": "Alternatively, the term young members is defined as individuals who are 25 years of age or younger relative to the current year 2025.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_73237701732d608f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_533c86c59ded875c_0",
+            "hidden_knowledge": "The database schema includes the 'members' table and the 'maintenance' table, both of which store relevant entities. However, there is no join path connecting a specific maintenance record to the specific member who reported it. The 'maintenance' table contains identifiers for 'bike_id' and 'station_id', but it lacks a foreign key or any column (such as 'reporter_id') linking to the 'member_id'. While 'trips' link members to bikes, multiple members may ride the same bike, and the act of reporting a mechanical issue is not recorded against a user account. Therefore, no sequence of joins on matching values can determine which member requested the repair.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_ddf2f589573d6253_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order."
+                    },
+                    "free_answer": "{\n    \"question\": \"Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3772,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 2727,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "16e8f258f14c49059f51c3f674a80804",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_3a64945d031d066f_0",
+                "q_3a64945d031d066f_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List all members and bikes that were added after January 1, 2025.",
+                        "hidden_knowledge_last_only": "The condition 'after January 1, 2025' applies only to bikes (i.e., purchased after 2025-01-01), not to members. All members should be included regardless of their join date.",
+                        "hidden_knowledge_all_elements": "The condition 'after January 1, 2025' applies to both members and bikes. This means members must have joined after 2025-01-01 AND bikes must have been purchased after 2025-01-01."
+                    },
+                    "free_answer": "```json\n{\n    \"question\": \"List all members and bikes that were added after January 1, 2025.\",\n    \"hidden_knowledge_last_only\": \"The condition 'after January 1, 2025' applies only to bikes (i.e., purchased after 2025-01-01), not to members. All members should be included regardless of their join date.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'after January 1, 2025' applies to both members and bikes. This means members must have joined after 2025-01-01 AND bikes must have been purchased after 2025-01-01.\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4229,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1650,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "424bca37e2834314b76ae1a94e6db76b",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_73237701732d608f_0",
+                "q_73237701732d608f_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to retrieve the first names, last names, and cities of young members.",
+                        "hidden_knowledge_first_interpretation": "In this specific context, the term young members refers to individuals born in the year 2000 or later.",
+                        "hidden_knowledge_second_interpretation": "Alternatively, the term young members is defined as individuals who are 25 years of age or younger relative to the current year 2025."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to retrieve the first names, last names, and cities of young members.\",\n    \"hidden_knowledge_first_interpretation\": \"In this specific context, the term young members refers to individuals born in the year 2000 or later.\",\n    \"hidden_knowledge_second_interpretation\": \"Alternatively, the term young members is defined as individuals who are 25 years of age or younger relative to the current year 2025.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4121,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 2454,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "c473b1f885a1451aa0f1d9714b443259",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_533c86c59ded875c_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
+                        "feedback": "The database schema includes the 'members' table and the 'maintenance' table, both of which store relevant entities. However, there is no join path connecting a specific maintenance record to the specific member who reported it. The 'maintenance' table contains identifiers for 'bike_id' and 'station_id', but it lacks a foreign key or any column (such as 'reporter_id') linking to the 'member_id'. While 'trips' link members to bikes, multiple members may ride the same bike, and the act of reporting a mechanical issue is not recorded against a user account. Therefore, no sequence of joins on matching values can determine which member requested the repair."
+                    },
+                    "free_answer": "{\n    \"question\": \"Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.\",\n    \"feedback\": \"The database schema includes the 'members' table and the 'maintenance' table, both of which store relevant entities. However, there is no join path connecting a specific maintenance record to the specific member who reported it. The 'maintenance' table contains identifiers for 'bike_id' and 'station_id', but it lacks a foreign key or any column (such as 'reporter_id') linking to the 'member_id'. While 'trips' link members to bikes, multiple members may ride the same bike, and the act of reporting a mechanical issue is not recorded against a user account. Therefore, no sequence of joins on matching values can determine which member requested the repair.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4107,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 6601,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "c4bb3ab58ddd4adb897794713db6e03c",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_ddf2f589573d6253_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3320,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 293,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "1165b3dfbffe482db1920fc69736e50f",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_3a64945d031d066f_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT first_name, last_name, NULL AS bike_serial FROM members UNION ALL SELECT NULL AS first_name, NULL AS last_name, serial_code AS bike_serial FROM bikes WHERE purchase_date > '2025-01-01'"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT first_name, last_name, NULL AS bike_serial FROM members UNION ALL SELECT NULL AS first_name, NULL AS last_name, serial_code AS bike_serial FROM bikes WHERE purchase_date > '2025-01-01'\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3381,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 2308,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "13b9f712ba4b433799348e70fc260f53",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_3a64945d031d066f_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT \n    'member' AS entity_type,\n    first_name || ' ' || last_name AS identifier\nFROM members \nWHERE join_date > '2025-01-01'\nUNION ALL\nSELECT \n    'bike' AS entity_type,\n    serial_code AS identifier\nFROM bikes \nWHERE purchase_date > '2025-01-01'"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT \\n    'member' AS entity_type,\\n    first_name || ' ' || last_name AS identifier\\nFROM members \\nWHERE join_date > '2025-01-01'\\nUNION ALL\\nSELECT \\n    'bike' AS entity_type,\\n    serial_code AS identifier\\nFROM bikes \\nWHERE purchase_date > '2025-01-01'\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3388,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1177,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "9399e61e0f8244e38ce260c2eeb836df",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_73237701732d608f_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3353,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 456,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "3fb8f18f69384996bec19a9b7d5a17ca",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_73237701732d608f_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3360,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 569,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "a7c4766dc8894608bcd314f770a70384",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

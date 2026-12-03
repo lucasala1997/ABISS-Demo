@@ -1,0 +1,16 @@
+kind = "generation"
+description = "ABISS experiment against the resident server (exp-resident-multidb)"
+
+[protocol]
+db_name = "uploaded"
+db_ids = ["bikeshare_toy", "healthtech_toy"]
+model_names = ["gpt-oss-120b"]
+n_samples = 1
+styles = ["formal"]
+difficulties = ["simple"]
+categories = ["AnswerableWithoutEvidence", "StructureAmbiguityAttachment", "LexicalVagueness", "MissingSchemaRelationships"]
+seed = 42
+generator_max_tokens = 8192
+validator_max_tokens = 8192
+copy_max_tokens = 2048
+sampling_overrides = "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json"

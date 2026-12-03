@@ -1,0 +1,9 @@
+{
+  "meta": { "schema_version": "0.1.0", "title": "deliberately broken fixture", "timings_are_estimates": "yes" },
+  "models": { "council": [], "agents": [], "demo_default_agent": "nobody" },
+  "styles": ["formal"],
+  "difficulties": ["simple"],
+  "taxonomy": { "types": [], "categories": [] },
+  "validation_stages": [{ "id": 1, "name": "Duplicate removal", "applies_to": ["sometimes"], "uses_council": false }],
+  "examples": [{ "id": "ex_broken", "status": "selected_provisional", "subcategory": "scope", "type": "ambiguous" }]
+}

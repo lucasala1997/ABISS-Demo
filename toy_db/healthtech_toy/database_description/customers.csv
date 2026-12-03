@@ -1,0 +1,10 @@
+original_column_name,column_name,column_description,data_format,value_description
+customer_id,customer id,unique identifier of the customer organisation,integer,
+name,customer name,"name of the hospital, clinic, diagnostic center or laboratory (fictional)",text,
+customer_type,customer type,kind of organisation,text,"hospital, clinic, diagnostic_center, lab"
+ownership,ownership,public (national health service) or private organisation,text,"public, private"
+city,city,city where the customer is located,text,
+region,region,Italian region where the customer is located,text,same vocabulary as departments.region
+beds,beds,number of beds of the organisation,integer,NULL for diagnostic centers and laboratories
+account_owner_id,account owner id,sales employee currently responsible for the customer,integer,may differ from contracts.signed_by_id
+status,status,customer status in the CRM (status at the snapshot date 2025-12-15),text,active = has a contract that is active or signed; churned = only expired or terminated contracts; prospect = no contract yet

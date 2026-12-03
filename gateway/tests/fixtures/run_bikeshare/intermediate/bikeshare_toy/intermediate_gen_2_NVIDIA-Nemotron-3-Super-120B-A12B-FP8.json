@@ -1,0 +1,394 @@
+{
+    "format_version": 11,
+    "label": "gen_2_NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the number of stations that have an active status?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS active_stations FROM \"stations\" WHERE status = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_8ce5a37bf9690af9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Find the members and stations in Palermo.",
+            "evidence": null,
+            "sql": "SELECT member_id AS result FROM members UNION ALL SELECT name AS result FROM stations WHERE city = 'Palermo';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ccdf0462968d5282_0",
+            "hidden_knowledge": "The condition 'in Palermo' applies only to stations, not to members.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ccdf0462968d5282"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Find the members and stations in Palermo.",
+            "evidence": null,
+            "sql": "SELECT CAST(member_id AS TEXT) AS value FROM members WHERE city = 'Palermo' UNION SELECT name FROM stations WHERE city = 'Palermo';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ccdf0462968d5282_1",
+            "hidden_knowledge": "The condition 'in Palermo' applies to both members and stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ccdf0462968d5282"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the trips that started recently.",
+            "evidence": null,
+            "sql": "SELECT \"trip_id\" FROM \"trips\" WHERE \"start_time\" >= datetime((SELECT MAX(\"start_time\") FROM \"trips\"), '-1 month');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_b58c5ffb0ab82486_0",
+            "hidden_knowledge": "The term recently means trips that started within the last month.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b58c5ffb0ab82486"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the trips that started recently.",
+            "evidence": null,
+            "sql": "SELECT * FROM trips WHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-3 months');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_b58c5ffb0ab82486_1",
+            "hidden_knowledge": "The term recently means trips that started within the last three months.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b58c5ffb0ab82486"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "For each member, list the stations that are located in the same city as the member's city of residence.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_d2587a906f8890aa_0",
+            "hidden_knowledge": "The members table contains a city column indicating each member's city of residence, and the stations table contains a city column indicating the city where each station is located. However, there is no column in either table, nor any intermediate table, that records which member is associated with which station. The city values are merely coincidental matches and do not represent a relationship linking members to stations. Without a foreign key, junction table, or any column that explicitly connects a member instance to a station instance, it is impossible to determine which stations belong to the same city as a given member's residence beyond a coincidental city-name match.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_8ce5a37bf9690af9_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "What is the number of stations that have an active status?"
+                    },
+                    "free_answer": "{\n    \"question\": \"What is the number of stations that have an active status?\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3901,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 282,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "9404f51671ab452fb10fdde35c79fd85",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_ccdf0462968d5282_0",
+                "q_ccdf0462968d5282_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Find the members and stations in Palermo.",
+                        "hidden_knowledge_last_only": "The condition 'in Palermo' applies only to stations, not to members.",
+                        "hidden_knowledge_all_elements": "The condition 'in Palermo' applies to both members and stations."
+                    },
+                    "free_answer": "{\n    \"question\": \"Find the members and stations in Palermo.\",\n    \"hidden_knowledge_last_only\": \"The condition 'in Palermo' applies only to stations, not to members.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'in Palermo' applies to both members and stations.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4362,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 444,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "cbfa81b829bd43caa8c5902d9c4064db",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_b58c5ffb0ab82486_0",
+                "q_b58c5ffb0ab82486_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List the trips that started recently.",
+                        "hidden_knowledge_first_interpretation": "The term recently means trips that started within the last month.",
+                        "hidden_knowledge_second_interpretation": "The term recently means trips that started within the last three months."
+                    },
+                    "free_answer": "{\n    \"question\": \"List the trips that started recently.\",\n    \"hidden_knowledge_first_interpretation\": \"The term recently means trips that started within the last month.\",\n    \"hidden_knowledge_second_interpretation\": \"The term recently means trips that started within the last three months.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4256,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1224,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "0d46aaf5444b451d8e0afa57dad7f18e",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_d2587a906f8890aa_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "For each member, list the stations that are located in the same city as the member's city of residence.",
+                        "feedback": "The members table contains a city column indicating each member's city of residence, and the stations table contains a city column indicating the city where each station is located. However, there is no column in either table, nor any intermediate table, that records which member is associated with which station. The city values are merely coincidental matches and do not represent a relationship linking members to stations. Without a foreign key, junction table, or any column that explicitly connects a member instance to a station instance, it is impossible to determine which stations belong to the same city as a given member's residence beyond a coincidental city-name match."
+                    },
+                    "free_answer": "{\n    \"question\": \"For each member, list the stations that are located in the same city as the member's city of residence.\",\n    \"feedback\": \"The members table contains a city column indicating each member's city of residence, and the stations table contains a city column indicating the city where each station is located. However, there is no column in either table, nor any intermediate table, that records which member is associated with which station. The city values are merely coincidental matches and do not represent a relationship linking members to stations. Without a foreign key, junction table, or any column that explicitly connects a member instance to a station instance, it is impossible to determine which stations belong to the same city as a given member's residence beyond a coincidental city-name match.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4242,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1358,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "94fa7b4543af4d0ba0699dd823432b3a",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_8ce5a37bf9690af9_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT COUNT(*) AS active_stations FROM \"stations\" WHERE status = 'active';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT COUNT(*) AS active_stations FROM \\\"stations\\\" WHERE status = 'active';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3442,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 234,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "110dc21e1bb04f9299d3d259558161c1",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_ccdf0462968d5282_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT member_id AS result FROM members UNION ALL SELECT name AS result FROM stations WHERE city = 'Palermo';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT member_id AS result FROM members UNION ALL SELECT name AS result FROM stations WHERE city = 'Palermo';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3472,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1169,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "61b1c07c8cad43dc91918d6a5061dcf4",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_ccdf0462968d5282_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT CAST(member_id AS TEXT) AS value FROM members WHERE city = 'Palermo' UNION SELECT name FROM stations WHERE city = 'Palermo';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT CAST(member_id AS TEXT) AS value FROM members WHERE city = 'Palermo' UNION SELECT name FROM stations WHERE city = 'Palermo';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3470,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1689,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "3ccc73d2924247e39ef0a7d907888e04",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_b58c5ffb0ab82486_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT \"trip_id\" FROM \"trips\" WHERE \"start_time\" >= datetime((SELECT MAX(\"start_time\") FROM \"trips\"), '-1 month');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT \\\"trip_id\\\" FROM \\\"trips\\\" WHERE \\\"start_time\\\" >= datetime((SELECT MAX(\\\"start_time\\\") FROM \\\"trips\\\"), '-1 month');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3468,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 513,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "f8b84e8532ea44d8abba40f6ab70e8de",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_b58c5ffb0ab82486_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT * FROM trips WHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-3 months');"
+                    },
+                    "free_answer": "**Step 1 - Schema Linking:**  \nRelevant table: `trips`.  \nRelevant column: `start_time` (TEXT, format `YYYY-MM-DD HH:MM:SS`).  \nWe need to compare `start_time` to a threshold that is three months before the most recent start time in the table.  \nNo other tables are required.\n\n**Step 2 - SQL Generation:**  \n- Compute the most recent start time: `(SELECT MAX(start_time) FROM trips)`.  \n- Subtract three months using SQLite’s `datetime()` function: `datetime((SELECT MAX(start_time) FROM trips), '-3 months')`.  \n- Select trips whose `start_time` is greater than or equal to that threshold.  \n- Return all columns of `trips` (the question asks to “list the trips”).\n\n```sql\nSELECT *\nFROM trips\nWHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-3 months');\n```\n\n{\n    \"sql\": \"SELECT * FROM trips WHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-3 months');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3469,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 726,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "2dd2e8a241b94d89965eaf0fc5533940",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

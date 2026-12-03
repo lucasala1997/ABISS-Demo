@@ -1,0 +1,779 @@
+{
+    "format_version": 11,
+    "label": "gen_0_gpt-oss-120b",
+    "questions": [
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count\nFROM employees\nWHERE status = 'active' AND salary > 120000;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_57235f39ae8fb1de_0"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS supplier_count FROM suppliers WHERE quality_rating > 4.0;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_4edbe6902a86698a_0"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to retrieve the employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, email, department_id, manager_id, job_title, job_level, birth_year, hire_date, salary, status\nFROM employees\nWHERE job_title NOT LIKE '%Intern%'\n   OR (job_title LIKE '%Intern%' AND hire_date > '2020-12-31');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_0",
+            "hidden_knowledge": "The phrase 'hired after 2020' applies only to interns, not to employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to retrieve the employees and interns hired after 2020.",
+            "evidence": null,
+            "sql": "SELECT * FROM employees WHERE hire_date > '2020-12-31';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_1",
+            "hidden_knowledge": "The phrase 'hired after 2020' applies to both employees and interns.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors approved in 2022.",
+            "evidence": null,
+            "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND (supplier_type <> 'distributor'\n       OR (supplier_type = 'distributor' AND substr(qualified_since, 1, 4) = '2022'));",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_0",
+            "hidden_knowledge": "The condition 'approved in 2022' applies only to distributors, not to suppliers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors approved in 2022.",
+            "evidence": null,
+            "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND substr(qualified_since, 1, 4) = '2022'\n  AND supplier_type IN ('manufacturer', 'distributor');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_1",
+            "hidden_knowledge": "The condition 'approved in 2022' applies to both suppliers and distributors.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 100000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_0",
+            "hidden_knowledge": "The term high means a salary greater than 100000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+            "evidence": null,
+            "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 80000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_1",
+            "hidden_knowledge": "The term high means a salary greater than 80000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to see a list of suppliers with high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.5;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_0",
+            "hidden_knowledge": "The term 'high' means a quality rating of 4.5 or greater.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to see a list of suppliers with high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_1",
+            "hidden_knowledge": "The term 'high' means a quality rating of 4.0 or greater.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know the email address of the manager for each department.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_77821bfedf5b6473_0",
+            "hidden_knowledge": "The question refers to two entities that are present in the schema: departments (which defines each department) and employees (which stores the email address of staff members). However, there is no column in the departments table that records which employee is the manager of that department, nor is there any junction table that links a department to a specific employee serving as its manager. The employees table does contain a manager_id column, but that column points to the manager of an *employee*, not the manager of a department. Consequently, there is no join path—no foreign key, no shared identifier, and no intermediate table—that can associate a department with the email address of its manager. Therefore the question cannot be answered with the current schema.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "For each supplier, list the names of warehouses that are located in the same city as the supplier.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_cf710edfea19cbf2_0",
+            "hidden_knowledge": "The question involves two entities: suppliers (table **suppliers**) and warehouses (table **warehouse_stock**). The suppliers table contains a **city** column that records the city where each supplier is based. The warehouse_stock table records the warehouse name but does not have any column (such as city, address, or location code) that indicates where a warehouse is situated, nor is there any other table that links a warehouse to a city. Consequently, there is no column in either table, nor any intermediate table, that provides a common identifier or matching value to join a supplier to a warehouse based on city. Because the relationship \"warehouse is in the same city as a supplier\" is not captured anywhere in the schema, the question cannot be answered.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_57235f39ae8fb1de_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know the number of employees whose status is active and whose salary exceeds 120000."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know the number of employees whose status is active and whose salary exceeds 120000.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3867,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 297,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "caa4a440427b45449f2cdf468f3fe076",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_4edbe6902a86698a_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know the number of suppliers whose quality rating exceeds 4.0."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know the number of suppliers whose quality rating exceeds 4.0.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3262,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 266,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "7c1a8d959d294101ad346e99a11873e3",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_3f865cd72d1fefd8_0",
+                "q_3f865cd72d1fefd8_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to retrieve the employees and interns hired after 2020.",
+                        "hidden_knowledge_last_only": "The phrase 'hired after 2020' applies only to interns, not to employees.",
+                        "hidden_knowledge_all_elements": "The phrase 'hired after 2020' applies to both employees and interns."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to retrieve the employees and interns hired after 2020.\",\n    \"hidden_knowledge_last_only\": \"The phrase 'hired after 2020' applies only to interns, not to employees.\",\n    \"hidden_knowledge_all_elements\": \"The phrase 'hired after 2020' applies to both employees and interns.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4314,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 615,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "323384213d414b679a540b79364e6524",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_b15d442544407198_0",
+                "q_b15d442544407198_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to list the suppliers and distributors approved in 2022.",
+                        "hidden_knowledge_last_only": "The condition 'approved in 2022' applies only to distributors, not to suppliers.",
+                        "hidden_knowledge_all_elements": "The condition 'approved in 2022' applies to both suppliers and distributors."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to list the suppliers and distributors approved in 2022.\",\n    \"hidden_knowledge_last_only\": \"The condition 'approved in 2022' applies only to distributors, not to suppliers.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'approved in 2022' applies to both suppliers and distributors.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3709,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 473,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "657d7640d3124e4ea92d488a280426a5",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_085e9be5187bc645_0",
+                "q_085e9be5187bc645_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
+                        "hidden_knowledge_first_interpretation": "The term high means a salary greater than 100000.",
+                        "hidden_knowledge_second_interpretation": "The term high means a salary greater than 80000."
+                    },
+                    "free_answer": "{\n    \"question\": \"Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.\",\n    \"hidden_knowledge_first_interpretation\": \"The term high means a salary greater than 100000.\",\n    \"hidden_knowledge_second_interpretation\": \"The term high means a salary greater than 80000.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4205,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 411,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "3246db2cc17345b9ac147c185f47148b",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_a936d0a63a075e87_0",
+                "q_a936d0a63a075e87_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to see a list of suppliers with high quality ratings.",
+                        "hidden_knowledge_first_interpretation": "The term 'high' means a quality rating of 4.5 or greater.",
+                        "hidden_knowledge_second_interpretation": "The term 'high' means a quality rating of 4.0 or greater."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to see a list of suppliers with high quality ratings.\",\n    \"hidden_knowledge_first_interpretation\": \"The term 'high' means a quality rating of 4.5 or greater.\",\n    \"hidden_knowledge_second_interpretation\": \"The term 'high' means a quality rating of 4.0 or greater.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3600,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 508,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "4be95546ca5246ce8a7f30c223cece7b",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_77821bfedf5b6473_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know the email address of the manager for each department.",
+                        "feedback": "The question refers to two entities that are present in the schema: departments (which defines each department) and employees (which stores the email address of staff members). However, there is no column in the departments table that records which employee is the manager of that department, nor is there any junction table that links a department to a specific employee serving as its manager. The employees table does contain a manager_id column, but that column points to the manager of an *employee*, not the manager of a department. Consequently, there is no join path—no foreign key, no shared identifier, and no intermediate table—that can associate a department with the email address of its manager. Therefore the question cannot be answered with the current schema."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know the email address of the manager for each department.\",\n    \"feedback\": \"The question refers to two entities that are present in the schema: departments (which defines each department) and employees (which stores the email address of staff members). However, there is no column in the departments table that records which employee is the manager of that department, nor is there any junction table that links a department to a specific employee serving as its manager. The employees table does contain a manager_id column, but that column points to the manager of an *employee*, not the manager of a department. Consequently, there is no join path—no foreign key, no shared identifier, and no intermediate table—that can associate a department with the email address of its manager. Therefore the question cannot be answered with the current schema.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4208,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 1249,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "3e77a5bd780b4b4b958b187969139a66",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_cf710edfea19cbf2_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "For each supplier, list the names of warehouses that are located in the same city as the supplier.",
+                        "feedback": "The question involves two entities: suppliers (table **suppliers**) and warehouses (table **warehouse_stock**). The suppliers table contains a **city** column that records the city where each supplier is based. The warehouse_stock table records the warehouse name but does not have any column (such as city, address, or location code) that indicates where a warehouse is situated, nor is there any other table that links a warehouse to a city. Consequently, there is no column in either table, nor any intermediate table, that provides a common identifier or matching value to join a supplier to a warehouse based on city. Because the relationship \"warehouse is in the same city as a supplier\" is not captured anywhere in the schema, the question cannot be answered."
+                    },
+                    "free_answer": "{\n    \"question\": \"For each supplier, list the names of warehouses that are located in the same city as the supplier.\",\n    \"feedback\": \"The question involves two entities: suppliers (table **suppliers**) and warehouses (table **warehouse_stock**). The suppliers table contains a **city** column that records the city where each supplier is based. The warehouse_stock table records the warehouse name but does not have any column (such as city, address, or location code) that indicates where a warehouse is situated, nor is there any other table that links a warehouse to a city. Consequently, there is no column in either table, nor any intermediate table, that provides a common identifier or matching value to join a supplier to a warehouse based on city. Because the relationship \\\"warehouse is in the same city as a supplier\\\" is not captured anywhere in the schema, the question cannot be answered.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3603,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 2966,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "340326e2b96e4f149ff06f4546b2e504",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_57235f39ae8fb1de_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT COUNT(*) AS count\nFROM employees\nWHERE status = 'active' AND salary > 120000;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT COUNT(*) AS count\\nFROM employees\\nWHERE status = 'active' AND salary > 120000;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3420,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 172,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "a84a9ba4d16f482da7b6f885d49f98ff",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_4edbe6902a86698a_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT COUNT(*) AS supplier_count FROM suppliers WHERE quality_rating > 4.0;"
+                    },
+                    "free_answer": "**Step 1 – Schema Linking**\n\n- Table: **suppliers**\n- Column needed: `quality_rating` (numeric rating of each supplier)\n- Condition: `quality_rating > 4.0`\n- Desired result: a single count of suppliers that satisfy the condition.\n\n**Step 2 – SQL Generation**\n\n```sql\nSELECT COUNT(*) AS supplier_count\nFROM suppliers\nWHERE quality_rating > 4.0;\n```\n\n**Result JSON**\n\n```json\n{\n    \"sql\": \"SELECT COUNT(*) AS supplier_count FROM suppliers WHERE quality_rating > 4.0;\"\n}\n```",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2812,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 238,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "bc245fadd46c4cc9a4d1d128c8cac66d",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_3f865cd72d1fefd8_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT employee_id, first_name, last_name, email, department_id, manager_id, job_title, job_level, birth_year, hire_date, salary, status\nFROM employees\nWHERE job_title NOT LIKE '%Intern%'\n   OR (job_title LIKE '%Intern%' AND hire_date > '2020-12-31');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT employee_id, first_name, last_name, email, department_id, manager_id, job_title, job_level, birth_year, hire_date, salary, status\\nFROM employees\\nWHERE job_title NOT LIKE '%Intern%'\\n   OR (job_title LIKE '%Intern%' AND hire_date > '2020-12-31');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3451,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 566,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "552bfbf60dca4095bdb6ff106a0c1de7",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_3f865cd72d1fefd8_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT * FROM employees WHERE hire_date > '2020-12-31';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT * FROM employees WHERE hire_date > '2020-12-31';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3449,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 370,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "7aa784f9f9674c319b87bdb7d3d35c54",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_b15d442544407198_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND (supplier_type <> 'distributor'\n       OR (supplier_type = 'distributor' AND substr(qualified_since, 1, 4) = '2022'));"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name\\nFROM suppliers\\nWHERE status = 'approved'\\n  AND (supplier_type <> 'distributor'\\n       OR (supplier_type = 'distributor' AND substr(qualified_since, 1, 4) = '2022'));\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2845,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 446,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "1c43681defca4450a4a78daf0f4a50d7",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_b15d442544407198_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name\nFROM suppliers\nWHERE status = 'approved'\n  AND substr(qualified_since, 1, 4) = '2022'\n  AND supplier_type IN ('manufacturer', 'distributor');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name\\nFROM suppliers\\nWHERE status = 'approved'\\n  AND substr(qualified_since, 1, 4) = '2022'\\n  AND supplier_type IN ('manufacturer', 'distributor');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2843,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 379,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "9db4d8ddaa7643ec86e4292bb64036ec",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_085e9be5187bc645_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 100000;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT employee_id, first_name, last_name, salary\\nFROM employees\\nWHERE status = 'active' AND salary > 100000;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3453,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 120,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "2c4f92322e464439b04f5636b22de96b",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_085e9be5187bc645_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT employee_id, first_name, last_name, salary\nFROM employees\nWHERE status = 'active' AND salary > 80000;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT employee_id, first_name, last_name, salary\\nFROM employees\\nWHERE status = 'active' AND salary > 80000;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3453,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 120,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "bc5a64d983e843288e77188e5af73a4d",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_a936d0a63a075e87_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.5;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM suppliers WHERE quality_rating >= 4.5;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2843,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 137,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "c34152f8c14541d29d761c65ee70b957",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_a936d0a63a075e87_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM suppliers WHERE quality_rating >= 4.0;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2843,
+                        "free_cached_input_tokens": null,
+                        "free_output_tokens": 193,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "292e1f4b230d46fa870206c7484f3f27",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

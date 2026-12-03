@@ -1,0 +1,779 @@
+{
+    "format_version": 11,
+    "label": "gen_0_gpt-oss-120b",
+    "questions": [
+        {
+            "db_id": "healthtech",
+            "question": "What is the average annual_budget of departments that have office_city equal to 'Milano'?",
+            "evidence": null,
+            "sql": "SELECT AVG(annual_budget) AS avg_annual_budget\nFROM departments\nWHERE office_city = 'Milano';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_57235f39ae8fb1de_0"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "How many purchase orders have a status of open?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count\nFROM purchase_orders\nWHERE status = 'open';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_4edbe6902a86698a_0"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the active and inactive customers with more than 100 beds.",
+            "evidence": null,
+            "sql": "SELECT name FROM customers WHERE status = 'active' OR (status = 'inactive' AND beds > 100);",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_0",
+            "hidden_knowledge": "The condition 'with more than 100 beds' applies only to the inactive customers, not to the active customers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Please list the active and inactive customers with more than 100 beds.",
+            "evidence": null,
+            "sql": "SELECT name FROM customers WHERE beds > 100 AND status IN ('active', 'inactive');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_3f865cd72d1fefd8_1",
+            "hidden_knowledge": "The condition 'with more than 100 beds' applies to both the active and the inactive customers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3f865cd72d1fefd8"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE supplier_type <> 'distributor' OR (supplier_type = 'distributor' AND quality_rating > 4.0);",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_0",
+            "hidden_knowledge": "The condition 'with a quality rating above 4.0' applies only to distributors, not to suppliers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating > 4.0 AND supplier_type IN ('manufacturer','distributor');",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15d442544407198_1",
+            "hidden_knowledge": "The condition 'with a quality rating above 4.0' applies to both suppliers and distributors.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b15d442544407198"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know which employees have high salaries.",
+            "evidence": null,
+            "sql": "SELECT employee_id FROM employees WHERE salary > 120000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_0",
+            "hidden_knowledge": "The term high refers to salaries greater than 120000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "I would like to know which employees have high salaries.",
+            "evidence": null,
+            "sql": "SELECT employee_id FROM employees WHERE salary > 80000;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_085e9be5187bc645_1",
+            "hidden_knowledge": "The term high refers to salaries greater than 80000.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_085e9be5187bc645"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list all suppliers that have high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_0",
+            "hidden_knowledge": "In this context, the term high means a quality rating of at least 4.0.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "I would like to list all suppliers that have high quality ratings.",
+            "evidence": null,
+            "sql": "SELECT name FROM (\n    SELECT name,\n           PERCENT_RANK() OVER (ORDER BY quality_rating) AS pr\n    FROM suppliers\n) AS ranked\nWHERE pr >= 0.8;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "complex",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a936d0a63a075e87_1",
+            "hidden_knowledge": "In this context, the term high means a quality rating that places the supplier in the top 20 percent of all quality ratings.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_a936d0a63a075e87"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "Identify the employee who approves the annual budget for each department.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_77821bfedf5b6473_0",
+            "hidden_knowledge": "The question involves two entities: departments (table **departments**) and employees (table **employees**). While the schema records which employees belong to a department via employees.department_id, it does not contain any column that designates a specific employee as the approver of a department's annual_budget. No foreign key, bridge table, or shared identifier captures the relationship \"budget approver\" between a department and an employee. Consequently, there is no join path that can link a department to its budget‑approving employee, making the question impossible to answer with the current database.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "For the production batch with code 'PB-2025-001', list the name of the supplier associated with each quality check performed on that batch.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_cf710edfea19cbf2_0",
+            "hidden_knowledge": "The entities involved are the production batch (table production_batches) and the supplier (table suppliers). Quality checks are stored in the table quality_checks, which contains a batch_id column that links a check to a production batch, and a purchase_order_id column that links a check to a purchase order. However, the purchase_order_id values for quality checks that reference batch 'PB-2025-001' are NULL (as in the example row with check_id 1). Consequently, there is no column in any table that records which specific supplier is related to a quality check tied to a batch. No intermediate table captures a relationship between a batch and a supplier, and the existing foreign‑key‑like paths (batch → quality_checks → purchase_orders → suppliers) cannot be traversed because the purchase_order_id is missing. Therefore the database lacks any join path that can associate a supplier with each quality check for that batch, making the question unanswerable.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_57235f39ae8fb1de_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "What is the average annual_budget of departments that have office_city equal to 'Milano'?"
+                    },
+                    "free_answer": "{\n    \"question\": \"What is the average annual_budget of departments that have office_city equal to 'Milano'?\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3867,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 342,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "1929ef203995460e825dfcfa3e5c3dc4",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_4edbe6902a86698a_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "How many purchase orders have a status of open?"
+                    },
+                    "free_answer": "{\n    \"question\": \"How many purchase orders have a status of open?\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3262,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 334,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "849518fd79af461e91fc962747731041",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_3f865cd72d1fefd8_0",
+                "q_3f865cd72d1fefd8_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Please list the active and inactive customers with more than 100 beds.",
+                        "hidden_knowledge_last_only": "The condition 'with more than 100 beds' applies only to the inactive customers, not to the active customers.",
+                        "hidden_knowledge_all_elements": "The condition 'with more than 100 beds' applies to both the active and the inactive customers."
+                    },
+                    "free_answer": "{\n    \"question\": \"Please list the active and inactive customers with more than 100 beds.\",\n    \"hidden_knowledge_last_only\": \"The condition 'with more than 100 beds' applies only to the inactive customers, not to the active customers.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'with more than 100 beds' applies to both the active and the inactive customers.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4314,
+                        "free_cached_input_tokens": 112,
+                        "free_output_tokens": 710,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "e8040e88c98c45eeb02bc693c1a001c7",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_b15d442544407198_0",
+                "q_b15d442544407198_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
+                        "hidden_knowledge_last_only": "The condition 'with a quality rating above 4.0' applies only to distributors, not to suppliers.",
+                        "hidden_knowledge_all_elements": "The condition 'with a quality rating above 4.0' applies to both suppliers and distributors."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to list the suppliers and distributors with a quality rating above 4.0.\",\n    \"hidden_knowledge_last_only\": \"The condition 'with a quality rating above 4.0' applies only to distributors, not to suppliers.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'with a quality rating above 4.0' applies to both suppliers and distributors.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3709,
+                        "free_cached_input_tokens": 112,
+                        "free_output_tokens": 501,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "9de62b9243c74853b5f7c76a1f21468a",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_085e9be5187bc645_0",
+                "q_085e9be5187bc645_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to know which employees have high salaries.",
+                        "hidden_knowledge_first_interpretation": "The term high refers to salaries greater than 120000.",
+                        "hidden_knowledge_second_interpretation": "The term high refers to salaries greater than 80000."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to know which employees have high salaries.\",\n    \"hidden_knowledge_first_interpretation\": \"The term high refers to salaries greater than 120000.\",\n    \"hidden_knowledge_second_interpretation\": \"The term high refers to salaries greater than 80000.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4205,
+                        "free_cached_input_tokens": 3136,
+                        "free_output_tokens": 462,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "d1b84a6fdc0849e5b97c019e4dbfb15a",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_a936d0a63a075e87_0",
+                "q_a936d0a63a075e87_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to list all suppliers that have high quality ratings.",
+                        "hidden_knowledge_first_interpretation": "In this context, the term high means a quality rating of at least 4.0.",
+                        "hidden_knowledge_second_interpretation": "In this context, the term high means a quality rating that places the supplier in the top 20 percent of all quality ratings."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to list all suppliers that have high quality ratings.\",\n    \"hidden_knowledge_first_interpretation\": \"In this context, the term high means a quality rating of at least 4.0.\",\n    \"hidden_knowledge_second_interpretation\": \"In this context, the term high means a quality rating that places the supplier in the top 20 percent of all quality ratings.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3600,
+                        "free_cached_input_tokens": 2528,
+                        "free_output_tokens": 548,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "96355e92f9c441d383c0f34bce57dbf5",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_77821bfedf5b6473_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "Identify the employee who approves the annual budget for each department.",
+                        "feedback": "The question involves two entities: departments (table **departments**) and employees (table **employees**). While the schema records which employees belong to a department via employees.department_id, it does not contain any column that designates a specific employee as the approver of a department's annual_budget. No foreign key, bridge table, or shared identifier captures the relationship \"budget approver\" between a department and an employee. Consequently, there is no join path that can link a department to its budget‑approving employee, making the question impossible to answer with the current database."
+                    },
+                    "free_answer": "{\n    \"question\": \"Identify the employee who approves the annual budget for each department.\",\n    \"feedback\": \"The question involves two entities: departments (table **departments**) and employees (table **employees**). While the schema records which employees belong to a department via employees.department_id, it does not contain any column that designates a specific employee as the approver of a department's annual_budget. No foreign key, bridge table, or shared identifier captures the relationship \\\"budget approver\\\" between a department and an employee. Consequently, there is no join path that can link a department to its budget‑approving employee, making the question impossible to answer with the current database.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4208,
+                        "free_cached_input_tokens": 3136,
+                        "free_output_tokens": 4034,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "dd7d95e11a484f2e89c3517518eaf1bb",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_cf710edfea19cbf2_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "For the production batch with code 'PB-2025-001', list the name of the supplier associated with each quality check performed on that batch.",
+                        "feedback": "The entities involved are the production batch (table production_batches) and the supplier (table suppliers). Quality checks are stored in the table quality_checks, which contains a batch_id column that links a check to a production batch, and a purchase_order_id column that links a check to a purchase order. However, the purchase_order_id values for quality checks that reference batch 'PB-2025-001' are NULL (as in the example row with check_id 1). Consequently, there is no column in any table that records which specific supplier is related to a quality check tied to a batch. No intermediate table captures a relationship between a batch and a supplier, and the existing foreign‑key‑like paths (batch → quality_checks → purchase_orders → suppliers) cannot be traversed because the purchase_order_id is missing. Therefore the database lacks any join path that can associate a supplier with each quality check for that batch, making the question unanswerable."
+                    },
+                    "free_answer": "{\n    \"question\": \"For the production batch with code 'PB-2025-001', list the name of the supplier associated with each quality check performed on that batch.\",\n    \"feedback\": \"The entities involved are the production batch (table production_batches) and the supplier (table suppliers). Quality checks are stored in the table quality_checks, which contains a batch_id column that links a check to a production batch, and a purchase_order_id column that links a check to a purchase order. However, the purchase_order_id values for quality checks that reference batch 'PB-2025-001' are NULL (as in the example row with check_id 1). Consequently, there is no column in any table that records which specific supplier is related to a quality check tied to a batch. No intermediate table captures a relationship between a batch and a supplier, and the existing foreign‑key‑like paths (batch → quality_checks → purchase_orders → suppliers) cannot be traversed because the purchase_order_id is missing. Therefore the database lacks any join path that can associate a supplier with each quality check for that batch, making the question unanswerable.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3603,
+                        "free_cached_input_tokens": 2528,
+                        "free_output_tokens": 5133,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "0387bed35da44e3db120e6b2b9c9f0ff",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_57235f39ae8fb1de_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT AVG(annual_budget) AS avg_annual_budget\nFROM departments\nWHERE office_city = 'Milano';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT AVG(annual_budget) AS avg_annual_budget\\nFROM departments\\nWHERE office_city = 'Milano';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3418,
+                        "free_cached_input_tokens": 64,
+                        "free_output_tokens": 147,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "ed39cfaf177d466b82c36ffc09874fdd",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_4edbe6902a86698a_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT COUNT(*) AS count\nFROM purchase_orders\nWHERE status = 'open';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT COUNT(*) AS count\\nFROM purchase_orders\\nWHERE status = 'open';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2804,
+                        "free_cached_input_tokens": 64,
+                        "free_output_tokens": 99,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "fc7aa40c05544cd78478910e541fc5d7",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_3f865cd72d1fefd8_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM customers WHERE status = 'active' OR (status = 'inactive' AND beds > 100);"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM customers WHERE status = 'active' OR (status = 'inactive' AND beds > 100);\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3454,
+                        "free_cached_input_tokens": 80,
+                        "free_output_tokens": 381,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "fd7d59f2a8f147ac8532f3230e7cefd8",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_3f865cd72d1fefd8_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM customers WHERE beds > 100 AND status IN ('active', 'inactive');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM customers WHERE beds > 100 AND status IN ('active', 'inactive');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3451,
+                        "free_cached_input_tokens": 3408,
+                        "free_output_tokens": 317,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "d8cfa92980d5477f82380cdb61cc099d",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_b15d442544407198_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM suppliers WHERE supplier_type <> 'distributor' OR (supplier_type = 'distributor' AND quality_rating > 4.0);"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM suppliers WHERE supplier_type <> 'distributor' OR (supplier_type = 'distributor' AND quality_rating > 4.0);\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2853,
+                        "free_cached_input_tokens": 80,
+                        "free_output_tokens": 370,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "c5787a02fae440be8dd62c950165c687",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_b15d442544407198_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM suppliers WHERE quality_rating > 4.0 AND supplier_type IN ('manufacturer','distributor');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM suppliers WHERE quality_rating > 4.0 AND supplier_type IN ('manufacturer','distributor');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2851,
+                        "free_cached_input_tokens": 2816,
+                        "free_output_tokens": 479,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "b419a0df0bff4bc195d1dfba6590debd",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_085e9be5187bc645_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT employee_id FROM employees WHERE salary > 120000;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT employee_id FROM employees WHERE salary > 120000;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3440,
+                        "free_cached_input_tokens": 3376,
+                        "free_output_tokens": 300,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "883f94e42aac4181b56cd11d3ba84384",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_085e9be5187bc645_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT employee_id FROM employees WHERE salary > 80000;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT employee_id FROM employees WHERE salary > 80000;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3440,
+                        "free_cached_input_tokens": 3408,
+                        "free_output_tokens": 384,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "e6abce32049a411e88893fa2a6f7924f",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_a936d0a63a075e87_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM suppliers WHERE quality_rating >= 4.0;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2844,
+                        "free_cached_input_tokens": 2784,
+                        "free_output_tokens": 211,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "9af348092d3449559958d36acf0df16d",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "sql",
+            "question_ids": [
+                "q_a936d0a63a075e87_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT name FROM (\n    SELECT name,\n           PERCENT_RANK() OVER (ORDER BY quality_rating) AS pr\n    FROM suppliers\n) AS ranked\nWHERE pr >= 0.8;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT name FROM (\\n    SELECT name,\\n           PERCENT_RANK() OVER (ORDER BY quality_rating) AS pr\\n    FROM suppliers\\n) AS ranked\\nWHERE pr >= 0.8;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 2851,
+                        "free_cached_input_tokens": 2800,
+                        "free_output_tokens": 546,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "dcd44c4a69f54be18f39659f37bab9c9",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

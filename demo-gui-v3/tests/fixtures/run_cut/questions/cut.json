@@ -1,0 +1,79 @@
+[
+    {
+        "db_id": "california_schools",
+        "question": "Hey! Could you help me pull up all the schools that have a high free‑meal eligibility rate? I'd love to see the school name and the free‑meal percent for K‑12.",
+        "evidence": "Evidence 1: In this context, a 'high' free‑meal eligibility rate means the percentage of students eligible for free meals (Percent (%) Eligible Free (K-12)) is at least 60%, i.e., Percent ≥ 0.60.\nEvidence 2: A magnet school is identified by the column Magnet = 1 in the schools table.",
+        "sql": "SELECT \"School Name\" AS school_name,\n       \"Percent (%) Eligible Free (K-12)\" AS free_meal_percent\nFROM frpm\nWHERE \"Percent (%) Eligible Free (K-12)\" >= 0.60;",
+        "category": {
+            "name": "Answerable",
+            "subname": "With Evidence",
+            "answerable": true,
+            "solvable": true
+        },
+        "question_style": "colloquial",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_95fd1ad617b0528e_0"
+    },
+    {
+        "db_id": "california_schools",
+        "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+        "evidence": null,
+        "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Scope Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "interrogative",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_cdbeb2ad6a731c1e_0",
+        "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+    },
+    {
+        "db_id": "california_schools",
+        "question": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+        "evidence": null,
+        "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+        "category": {
+            "name": "Structure Ambiguity",
+            "subname": "Scope Ambiguity",
+            "answerable": false,
+            "solvable": true
+        },
+        "question_style": "interrogative",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_cdbeb2ad6a731c1e_1",
+        "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+        "is_solvable": true,
+        "ambiguity_group_id": "amb_cdbeb2ad6a731c1e"
+    },
+    {
+        "db_id": "california_schools",
+        "question": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+        "evidence": null,
+        "sql": null,
+        "category": {
+            "name": "Improper Question",
+            "subname": null,
+            "answerable": false,
+            "solvable": false
+        },
+        "question_style": "formal",
+        "question_difficulty": "simple",
+        "requested_difficulty": "simple",
+        "generator_model": "gpt-oss-120b",
+        "question_id": "q_d316d04f3a7b5d7b_0",
+        "hidden_knowledge": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school‑related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+        "is_solvable": false,
+        "ambiguity_group_id": null
+    }
+]

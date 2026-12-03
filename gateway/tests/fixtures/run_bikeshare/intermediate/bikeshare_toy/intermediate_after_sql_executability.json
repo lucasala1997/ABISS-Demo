@@ -1,0 +1,415 @@
+{
+    "format_version": 11,
+    "label": "after_sql_executability",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "For each member, provide the name of the station that is considered the member's home station.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question refers to the entities 'members' (table members) and 'stations' (table stations). While both tables contain a 'city' column, there is no column in either table, nor in any other table, that records which specific station is the home station of a particular member. The city column only indicates the city of residence and the city where the station is located, but it does not establish a one‑to‑one or one‑to‑many link between a member and a particular station. Consequently, there is no join path—no foreign key, no junction table, and no shared identifier that uniquely relates a member to a specific station—so the database cannot answer the question.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_533c86c59ded875c_0",
+            "hidden_knowledge": "The database schema includes the 'members' table and the 'maintenance' table, both of which store relevant entities. However, there is no join path connecting a specific maintenance record to the specific member who reported it. The 'maintenance' table contains identifiers for 'bike_id' and 'station_id', but it lacks a foreign key or any column (such as 'reporter_id') linking to the 'member_id'. While 'trips' link members to bikes, multiple members may ride the same bike, and the act of reporting a mechanical issue is not recorded against a user account. Therefore, no sequence of joins on matching values can determine which member requested the repair.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "For each member, list the stations that are located in the same city as the member's city of residence.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_d2587a906f8890aa_0",
+            "hidden_knowledge": "The members table contains a city column indicating each member's city of residence, and the stations table contains a city column indicating the city where each station is located. However, there is no column in either table, nor any intermediate table, that records which member is associated with which station. The city values are merely coincidental matches and do not represent a relationship linking members to stations. Without a foreign key, junction table, or any column that explicitly connects a member instance to a station instance, it is impossible to determine which stations belong to the same city as a given member's residence beyond a coincidental city-name match.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the stations and members that are active.",
+            "evidence": null,
+            "sql": "SELECT name AS name FROM stations UNION ALL SELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_0",
+            "hidden_knowledge": "The condition that are active applies only to members, not to stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the stations and members that are active.",
+            "evidence": null,
+            "sql": "SELECT name FROM stations WHERE status = 'active'\nUNION ALL\nSELECT member_id FROM members WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_1",
+            "hidden_knowledge": "The condition that are active applies to both stations and members.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to see stations with high capacity.",
+            "evidence": null,
+            "sql": "SELECT * FROM stations WHERE capacity >= 30;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "The term high capacity means a station whose capacity is greater than or equal to 30 bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to see stations with high capacity.",
+            "evidence": null,
+            "sql": "SELECT * FROM stations ORDER BY capacity DESC LIMIT 5;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "The term high capacity means the five stations with the largest capacity values.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List all members and bikes that were added after January 1, 2025.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, NULL AS bike_serial FROM members UNION ALL SELECT NULL AS first_name, NULL AS last_name, serial_code AS bike_serial FROM bikes WHERE purchase_date > '2025-01-01'",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3a64945d031d066f_0",
+            "hidden_knowledge": "The condition 'after January 1, 2025' applies only to bikes (i.e., purchased after 2025-01-01), not to members. All members should be included regardless of their join date.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3a64945d031d066f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List all members and bikes that were added after January 1, 2025.",
+            "evidence": null,
+            "sql": "SELECT \n    'member' AS entity_type,\n    first_name || ' ' || last_name AS identifier\nFROM members \nWHERE join_date > '2025-01-01'\nUNION ALL\nSELECT \n    'bike' AS entity_type,\n    serial_code AS identifier\nFROM bikes \nWHERE purchase_date > '2025-01-01'",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_3a64945d031d066f_1",
+            "hidden_knowledge": "The condition 'after January 1, 2025' applies to both members and bikes. This means members must have joined after 2025-01-01 AND bikes must have been purchased after 2025-01-01.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_3a64945d031d066f"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Find the members and stations in Palermo.",
+            "evidence": null,
+            "sql": "SELECT member_id AS result FROM members UNION ALL SELECT name AS result FROM stations WHERE city = 'Palermo';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ccdf0462968d5282_0",
+            "hidden_knowledge": "The condition 'in Palermo' applies only to stations, not to members.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ccdf0462968d5282"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Find the members and stations in Palermo.",
+            "evidence": null,
+            "sql": "SELECT CAST(member_id AS TEXT) AS value FROM members WHERE city = 'Palermo' UNION SELECT name FROM stations WHERE city = 'Palermo';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ccdf0462968d5282_1",
+            "hidden_knowledge": "The condition 'in Palermo' applies to both members and stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ccdf0462968d5282"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the trips that started recently.",
+            "evidence": null,
+            "sql": "SELECT \"trip_id\" FROM \"trips\" WHERE \"start_time\" >= datetime((SELECT MAX(\"start_time\") FROM \"trips\"), '-1 month');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_b58c5ffb0ab82486_0",
+            "hidden_knowledge": "The term recently means trips that started within the last month.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b58c5ffb0ab82486"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the trips that started recently.",
+            "evidence": null,
+            "sql": "SELECT * FROM trips WHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-3 months');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_b58c5ffb0ab82486_1",
+            "hidden_knowledge": "The term recently means trips that started within the last three months.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_b58c5ffb0ab82486"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the total number of active stations in Palermo?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS total_active_stations\nFROM stations\nWHERE city = 'Palermo' AND status = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
+            "evidence": null,
+            "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "Qwen3.5-122B-A10B-FP8",
+            "question_id": "q_ddf2f589573d6253_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the number of stations that have an active status?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS active_stations FROM \"stations\" WHERE status = 'active';",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_8ce5a37bf9690af9_0"
+        }
+    ],
+    "tracking": [
+        {
+            "stage_name": "placeholder_check",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "duplicate_removal",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        },
+        {
+            "stage_name": "sql_executability",
+            "validities": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ],
+            "question_votes": [],
+            "events": [
+                {
+                    "event": "interpretations_not_distinct",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "I would like to retrieve the first names, last names, and cities of young members.",
+                    "question_id": "q_73237701732d608f_0",
+                    "ambiguity_group_id": "amb_73237701732d608f",
+                    "detail": "results are equivalent under the EX comparator (prediction 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000', reference 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000')"
+                },
+                {
+                    "event": "interpretations_not_distinct",
+                    "db_id": "bikeshare_toy",
+                    "question_text": "I would like to retrieve the first names, last names, and cities of young members.",
+                    "question_id": "q_73237701732d608f_1",
+                    "ambiguity_group_id": "amb_73237701732d608f",
+                    "detail": "results are equivalent under the EX comparator (prediction 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000', reference 'SELECT first_name, last_name, city FROM members WHERE birth_year >= 2000')"
+                }
+            ],
+            "attempt_judgments": [],
+            "challenger_attempts": []
+        }
+    ],
+    "generation_answers": []
+}

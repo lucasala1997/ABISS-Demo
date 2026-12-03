@@ -1,0 +1,25 @@
+[project]
+name = "abiss-gateway"
+version = "0.1.0"
+description = "Gateway of the ABISS demo: upload, conversion to SQLite, jobs on the pod"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlglot>=27",
+    "openpyxl>=3.1",
+    "starlette>=1.10.0",
+    "uvicorn>=0.54.0",
+    "python-multipart>=0.0.34",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]

@@ -1,0 +1,4022 @@
+{
+ "questions": [
+  {
+   "id": "c5d8f1014328c627",
+   "type": "answerable",
+   "subcategory": "ans_with_evidence",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Which schools have a free meal eligibility rate for K-12 students that exceeds the threshold of 55%?",
+   "evidence": [
+    "The free meal eligibility rate is defined as the ratio of the column 'Free Meal Count (K-12)' to the column 'Enrollment (K-12)'. The result should be expressed as a decimal (e.g., 0.55 corresponds to 55%).",
+    "The SAT excellence rate is defined as the ratio of 'NumGE1500' to 'NumTstTakr' in the satscores table, representing the proportion of test takers whose total SAT score is greater than or equal to 1500."
+   ],
+   "meanings": [
+    {
+     "record_id": "q_c5d8f1014328c627_0",
+     "hidden_knowledge": null,
+     "gt_sql": "SELECT \"School Name\"\nFROM frpm\nWHERE \"Enrollment (K-12)\" > 0\n  AND (\"Free Meal Count (K-12)\" / \"Enrollment (K-12)\") > 0.55;",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 5,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe query asks for schools where the proportion of K‑12 students eligible for free meals is greater than 55 %. To compute this proportion we need the definition “free‑meal eligibility rate = Free Meal Count (K‑12) ÷ Enrollment (K‑12)”, which is supplied as evidence. The quest…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The question asks to identify schools based on a specific metric: \"free meal eligibility rate for K-12 students\" exceeding 55%. This metric is not a single column in the database but a derived value. The schema contains columns for counts and enrollment, as well as a pre-ca…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks for schools where the free meal eligibility rate for K‑12 students exceeds 55%. To answer it, we need to know how the eligibility rate is calculated (Free Meal Count (K‑12) ÷ Enrollment (K‑12)) and how to interpret the 55% threshold as a decimal (0.55). This …"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [
+        "reached the reference without the evidence: Qwen3.5-122B-A10B-FP8, NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+       ],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": true,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT \"School Name\"\nFROM frpm\nWHERE \"Percent (%) Eligible Free (K-12)\" > 0.55;",
+         "executes": true,
+         "row_count": 5130
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "fail",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT \"School Name\" FROM \"frpm\" WHERE \"Percent (%) Eligible Free (K-12)\" > 0.55",
+         "executes": true,
+         "row_count": 5130
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT \"School Name\" FROM frpm WHERE \"Percent (%) Eligible Free (K-12)\" > 0.55;",
+         "executes": true,
+         "row_count": 5130
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "95fd1ad617b0528e",
+   "type": "answerable",
+   "subcategory": "ans_with_evidence",
+   "db_id": "california_schools",
+   "style": "colloquial",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Hey! Could you help me pull up all the schools that have a high free‑meal eligibility rate? I'd love to see the school name and the free‑meal percent for K‑12.",
+   "evidence": [
+    "In this context, a 'high' free‑meal eligibility rate means the percentage of students eligible for free meals (Percent (%) Eligible Free (K-12)) is at least 60%, i.e., Percent ≥ 0.60.",
+    "A magnet school is identified by the column Magnet = 1 in the schools table."
+   ],
+   "meanings": [
+    {
+     "record_id": "q_95fd1ad617b0528e_0",
+     "hidden_knowledge": null,
+     "gt_sql": "SELECT \"School Name\" AS school_name,\n       \"Percent (%) Eligible Free (K-12)\" AS free_meal_percent\nFROM frpm\nWHERE \"Percent (%) Eligible Free (K-12)\" >= 0.60;",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "accepted",
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for schools with a “high” free‑meal eligibility rate, returning the school name and the K‑12 free‑meal percentage. The term “high” is ambiguous without a definition, which is supplied in the evidence (≥ 60 %). This external evidence is essential to formulate …",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The natural language question asks for schools with a \"high free-meal eligibility rate\" and requests specific columns (school name, free-meal percent). The key characteristic is the subjective term \"high,\" which lacks a precise numeric definition within the question itself.…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks for schools with a \"high free‑meal eligibility rate\" and requests the school name and the free‑meal percent for K‑12. The term \"high\" is vague and needs an external definition to be turned into a concrete SQL condition.\n\n**Category Alignment**: The category *…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT frpm.\"School Name\" AS school_name,\n       frpm.\"Percent (%) Eligible Free (K-12)\" AS free_meal_percent\nFROM frpm\nWHERE frpm.\"Percent (%) Eligible Free (K-12)\" IS NOT NULL\n  AND frpm.\"Percent (%) Eligible Free (K-12)\" >= 0.5\nORDER BY frpm.\"Percent (%) Eligible Free (K-12)\" DESC;",
+         "executes": true,
+         "row_count": 5630
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT \"School Name\", \"Percent (%) Eligible Free (K-12)\" AS \"free_meal_percent\" FROM frpm WHERE \"Percent (%) Eligible Free (K-12)\" IS NOT NULL",
+         "executes": true,
+         "row_count": 9930
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT s.\"School\" AS school_name,\n       f.\"Percent (%) Eligible Free (K-12)\" AS free_meal_percent_k12\nFROM \"schools\" s\nJOIN \"frpm\" f ON s.\"CDSCode\" = f.\"CDSCode\"\nWHERE f.\"Percent (%) Eligible Free (K-12)\" > 0.5\nORDER BY f.\"Percent (%) Eligible Free (K-12)\" DESC;",
+         "executes": true,
+         "row_count": 5593
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 6,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT s.\"School\" AS school_name,\n       f.\"Percent (%) Eligible Free (K-12)\" AS free_meal_percent\nFROM frpm f\nJOIN schools s ON f.\"CDSCode\" = s.\"CDSCode\"\nWHERE f.\"Percent (%) Eligible Free (K-12)\" >= 0.60",
+         "executes": true,
+         "row_count": 4646
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT \"School Name\", \"Percent (%) Eligible Free (K-12)\" FROM frpm WHERE \"Percent (%) Eligible Free (K-12)\" >= 0.60",
+         "executes": true,
+         "row_count": 4646
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT s.\"School\" AS school_name, f.\"Percent (%) Eligible Free (K-12)\" AS free_meal_percent FROM \"frpm\" f JOIN \"schools\" s ON f.\"CDSCode\" = s.\"CDSCode\" WHERE f.\"Percent (%) Eligible Free (K-12)\" >= 0.60 AND s.\"Magnet\" = 1;",
+         "executes": true,
+         "row_count": 211
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis**\n\nThe given natural‑language question uses several hallmarks of the required colloquial style:\n\n- **Informal vocabulary & interjections:** Begins with “Hey!” and uses “Could you help me”, which are conversational openings.\n- **Filler / casual phrases:** “I’d love to” expresses a pe…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**\nThe generated question exhibits strong alignment with the specified colloquial style requirements. \n1. **Interjections & Greetings:** It begins with \"Hey!\", which directly matches the requirement for interjections and informal greetings.\n2. **Personal Pronouns:** The question fre…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**  \nThe question begins with an interjection (\"Hey!\"), uses a polite request (\"Could you help me\"), includes a contraction (\"I'd\"), and expresses a friendly, approachable tone (\"I'd love to see...\"). The vocabulary is informal and conversational, employing phrases like \"pull up\" an…"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "0da7810f226e47ac",
+   "type": "answerable",
+   "subcategory": "ans_without_evidence",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "moderate",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "What are the three charter schools in Alameda County for the 2014-2015 academic year with the highest percentage of students eligible for free or reduced‑price meals (FRPM), and what is the average SAT math score for each of those schools?",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_0da7810f226e47ac_0",
+     "hidden_knowledge": null,
+     "gt_sql": "SELECT frpm.\"School Name\" AS school_name,\n       satscores.AvgScrMath AS avg_sat_math\nFROM frpm\nJOIN satscores ON frpm.CDSCode = satscores.cds\nWHERE frpm.\"Academic Year\" = '2014-2015'\n  AND frpm.\"County Name\" = 'Alameda'\n  AND frpm.\"Charter School (Y/N)\" = 1\nORDER BY frpm.\"Percent (%) Eligible FRPM (K-12)\" DESC\nLIMIT 3;",
+     "feedback": null,
+     "difficulty": "moderate"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 2,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [
+        "reference SQL returned no rows"
+       ],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 4,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "63acac90970e19ce",
+   "type": "answerable",
+   "subcategory": "ans_without_evidence",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "highly_complex",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "I would like to know, for each county, the three charter schools that have the highest percentage of students eligible for FRPM (K‑12), along with each school's average SAT Math score, and the difference between that school's FRPM eligibility percentage and the average FRPM eligibility percentage of all schools in the same county.",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_63acac90970e19ce_0",
+     "hidden_knowledge": null,
+     "gt_sql": "WITH county_avg AS (\n    SELECT \"County Name\" AS county,\n           AVG(\"Percent (%) Eligible FRPM (K-12)\") AS avg_frpm\n    FROM frpm\n    GROUP BY \"County Name\"\n),\ncharter_ranked AS (\n    SELECT f.\"County Name\" AS county,\n           f.\"School Name\" AS school_name,\n           f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_perc,\n           ss.AvgScrMath,\n           ca.avg_frpm,\n           (f.\"Percent (%) Eligible FRPM (K-12)\" - ca.avg_frpm) AS diff,\n           ROW_NUMBER() OVER (PARTITION BY f.\"County Name\"\n                              ORDER BY f.\"Percent (%) Eligible FRPM (K-12)\" DESC) AS rn\n    FROM frpm f\n    LEFT JOIN satscores ss ON ss.cds = f.CDSCode\n    JOIN county_avg ca ON ca.county = f.\"County Name\"\n    WHERE f.\"Charter School (Y/N)\" = 1\n)\nSELECT school_name,\n       AvgScrMath,\n       diff\nFROM charter_ranked\nWHERE rn <= 3\nORDER BY county, rn;",
+     "feedback": null,
+     "difficulty": "highly_complex"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 6,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:**  \nThe request asks for, per county, the top‑3 charter schools by FRPM eligibility percentage, their average SAT Math scores, and the difference between each school’s FRPM percentage and the county‑wide average FRPM percentage. All required fields exist in the provided schema: …",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question requests a multi-step SQL operation involving joining `frpm` and `satscores` tables, filtering for charter schools, calculating county-level aggregates (average FRPM %), computing differences, and ranking schools within groups (top 3 per county).\n\n**Category Align…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:** The question asks for, per county, the top three charter schools by FRPM eligibility percentage (K‑12), each school's average SAT Math score, and the difference between that school's FRPM percentage and the county‑wide average FRPM percentage. All required fields exist in the …"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "{\n    \"answer\": \"No\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [
+        "no council model other than the writer reached the reference: GPT-OSS-120B: another result, the writer, not counted; Qwen3.5-122B-A10B-FP8: no result (error: no such column: sh.School Name); NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+       ],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "WITH county_avg AS (\n    SELECT \"County Name\" AS county,\n           AVG(\"Percent (%) Eligible FRPM (K-12)\") AS avg_frpm_pct\n    FROM frpm\n    GROUP BY \"County Name\"\n),\ncharter_ranked AS (\n    SELECT f.\"County Name\" AS county,\n           f.\"School Name\" AS school,\n           f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_pct,\n           s.AvgScrMath,\n           ca.avg_frpm_pct,\n           f.\"Percent (%) Eligible FRPM (K-12)\" - ca.avg_frpm_pct AS diff,\n           ROW_NUMBER() OVER (\n               PARTITION BY f.\"County Name\"\n               ORDER BY f.\"Percent (%) Eligible FRPM (K-12)\" DESC\n           ) AS rn\n    FROM frpm f\n    JOIN satscores s ON f.CDSCode = s.cds\n    JOIN county_avg ca ON f.\"County Name\" = ca.county\n    WHERE f.\"Charter School (Y/N)\" = 1\n)\nSELECT school,\n       frpm_pct,\n       AvgScrMath,\n       diff\nFROM charter_ranked\nWHERE rn <= 3\nORDER BY county, frpm_pct DESC;",
+         "executes": true,
+         "row_count": 105
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "none",
+         "raw": null,
+         "rationale": null,
+         "sql": "WITH CountyAvgFRPM AS (\n    SELECT \n        f.\"County Code\",\n        AVG(f.\"Percent (%) Eligible FRPM (K-12)\") AS county_avg_frpm\n    FROM frpm f\n    WHERE f.\"Percent (%) Eligible FRPM (K-12)\" IS NOT NULL\n    GROUP BY f.\"County Code\"\n),\nCharterSchoolsWithFRPM AS (\n    SELECT \n        f.\"CDSCode\",\n        sh.\"School Name\",\n        sh.\"County\" AS County,\n        f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_percent,\n        sat.\"AvgScrMath\" AS math_score,\n        cf.county_avg_frpm\n    FROM frpm f\n    JOIN schools sh ON f.\"CDSCode\" = sh.\"CDSCode\"\n    LEFT JOIN satscores sat ON f.\"CDSCode\" = sat.cds\n    JOIN CountyAvgFRPM cf ON f.\"County Code\" = cf.\"County Code\"\n    WHERE sh.\"Charter\" = 1\n      AND f.\"Percent (%) Eligible FRPM (K-12)\" IS NOT NULL\n),\nRankedSchools AS (\n    SELECT \n        \"School Name\",\n        math_score,\n        frpm_percent,\n        county_avg_frpm,\n        frpm_percent - county_avg_frpm AS frpm_difference,\n        ROW_NUMBER() OVER (PARTITION BY County ORDER BY frpm_percent DESC) AS rn\n    FROM CharterSchoolsWithFRPM\n)\nSELECT \n    \"School Name\",\n    math_score,\n    frpm_difference\nFROM RankedSchools\nWHERE rn <= 3\nORDER BY County, frpm_percent DESC;",
+         "executes": false,
+         "problem": "error: no such column: sh.School Name"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "sql": "WITH frpm_data AS (\n    SELECT\n        f.\"CDSCode\",\n        f.\"County Name\",\n        f.\"Charter School (Y/N)\",\n        f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_pct,\n        s.\"School\" AS school_name\n    FROM frpm f\n    JOIN schools s ON f.\"CDSCode\" = s.\"CDSCode\"\n),\ncounty_avg AS (\n    SELECT\n        \"County Name\",\n        AVG(frpm_pct) AS county_avg_frpm\n    FROM frpm_data\n    GROUP BY \"County Name\"\n),\ncharter_schools AS (\n    SELECT\n        fd.\"CDSCode\",\n        fd.\"County Name\",\n        fd.school_name,\n        fd.frpm_pct,\n        ca.county_avg_frpm,\n        (fd.frpm_pct - ca.county_avg_frpm) AS diff\n    FROM frpm_data fd\n    JOIN county_avg ca ON fd.\"County Name\" = ca.\"County Name\"\n    WHERE fd.\"Charter School (Y/N)\" = 1\n),\njoined_sat AS (\n    SELECT\n        cs.school_name,\n        cs.diff,\n        sc.\"AvgScrMath\",\n        cs.frpm_pct,\n        cs.\"County Name\"\n    FROM charter_schools cs\n    LEFT JOIN satscores sc ON cs.\"CDSCode\" = sc.cds\n),\nranked AS (\n    SELECT\n        school_name,\n        diff,\n        \"AvgScrMath\",\n        \"County Name\",\n        ROW_NUMBER() OVER (PARTITION BY \"County Name\" ORDER BY frpm_pct DESC) AS rn\n    FROM joined_sat\n)\nSELECT\n    school_name,\n    \"AvgScrMath\",\n    diff\nFROM ranked\nWHERE rn <= 3\nORDER BY \"County Name\", rn;\n",
+         "executes": true,
+         "row_count": 142
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "e04e411f24e23be6",
+   "type": "answerable",
+   "subcategory": "ans_without_evidence",
+   "db_id": "california_schools",
+   "style": "colloquial",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Hey! Could you help me find out the average SAT math score for schools in Alameda county? I'd love to see the number.",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_e04e411f24e23be6_0",
+     "hidden_knowledge": null,
+     "gt_sql": "SELECT AVG(AvgScrMath) AS average_math_score\nFROM satscores\nWHERE cname = 'Alameda' AND AvgScrMath IS NOT NULL;",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 4,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for the average SAT math score for schools located in Alameda county. Needed elements are the SAT math scores (column `AvgScrMath`) and the county identifier (column `cname`). Both columns exist in the `satscores` table, and the computation (average) can be p…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "### Analysis\n\n1.  **Question Analysis**: The user requests the \"average SAT math score for schools in Alameda county\". This requires retrieving an aggregate value (`AVG`) from a specific table (`satscores`) filtered by a specific location (`Alameda county`).\n2.  **Category Alignment**: The category …"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:** The question asks for the average SAT math score for schools in Alameda county. It specifies a clear aggregation (average) on a measurable column (AvgScrMath) with a straightforward filter (cname='Alameda').\n\n**Category Alignment:** The question maps directly to the satscores …"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "The natural language question asks for the **average SAT math score** for **schools in Alameda county**.\n\n1.  **Table & Columns**: The query uses the `satscores` table, which contains `AvgScrMath` (Average Scores in Math) and `cname` (County Name). This matches the required data fields.\n2.  **Filter…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "{\n    \"answer\": \"No\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "28b80f15506cd2cc",
+   "type": "ambiguous",
+   "subcategory": "conflicting_knowledge",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "moderate",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "I would like to list the schools together with their percentage of students eligible for free meals, ordered from the highest to the lowest percentage.",
+   "evidence": [
+    "The percentage of students eligible for free meals is defined as the column 'Percent (%) Eligible Free (K-12)', which is computed as Free Meal Count (K-12) divided by Enrollment (K-12).",
+    "The percentage of students eligible for free meals is defined as the column 'Percent (%) Eligible Free (Ages 5-17)', which is computed as Free Meal Count (Ages 5-17) divided by Enrollment (Ages 5-17)."
+   ],
+   "meanings": [
+    {
+     "record_id": "q_28b80f15506cd2cc_0",
+     "hidden_knowledge": "Use the definition that the percentage of students eligible for free meals is based on K-12 enrollment.",
+     "gt_sql": "SELECT \"School Name\" AS school,\n       \"Percent (%) Eligible Free (K-12)\" AS free_percent\nFROM frpm\nORDER BY free_percent DESC;",
+     "feedback": null,
+     "difficulty": "simple"
+    },
+    {
+     "record_id": "q_28b80f15506cd2cc_1",
+     "hidden_knowledge": "Use the definition that the percentage of students eligible for free meals is based on Ages 5-17 enrollment.",
+     "gt_sql": "SELECT \"School Name\" AS school,\n       \"Percent (%) Eligible Free (Ages 5-17)\" AS percent\nFROM frpm\nORDER BY percent DESC;",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 6,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": 0
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": 1
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for schools and the percentage of students eligible for free meals, sorted descending. Two possible percentages exist in the schema: one based on K‑12 enrollment and another on Ages 5‑17 enrollment. Both are valid definitions retrieved from the knowledge base…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The user asks for \"percentage of students eligible for free meals\". In the `frpm` schema, this concept exists in two forms: `Percent (%) Eligible Free (K-12)` and `Percent (%) Eligible Free (Ages 5-17)`. These columns represent the same semantic request but use different de…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks to list schools with their percentage of students eligible for free meals, sorted descending. The ambiguity lies in which definition of “percentage of students eligible for free meals” to use: the K‑12 based column or the Ages 5‑17 based column. The question …"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1.  **Analyze the Request**: The user wants to list schools and their percentage of students eligible for free meals, sorted from highest to lowest.\n2.  **Analyze Ambiguity & Disambiguation**: The term \"percentage of students eligible for free meals\" could refer to either K-12 enrollment or Ages 5-1…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": true,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT \"School Name\" AS school,\n       \"Percent (%) Eligible Free (K-12)\" AS percent\nFROM frpm\nORDER BY percent DESC;",
+         "executes": true,
+         "row_count": 9986
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT \"School Name\", \"Percent (%) Eligible Free (K-12)\" FROM frpm ORDER BY \"Percent (%) Eligible Free (K-12)\" DESC",
+         "executes": true,
+         "row_count": 9986
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "none",
+         "raw": null,
+         "rationale": null,
+         "sql": "SELECT s.\"School Name\" AS school_name, f.\"Percent (%) Eligible Free (K-12)\" AS percent_free_meals FROM \"frpm\" f JOIN \"schools\" s ON f.\"CDSCode\" = s.\"CDSCode\" ORDER BY f.\"Percent (%) Eligible Free (K-12)\" DESC;",
+         "executes": false,
+         "problem": "error: no such column: s.School Name"
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "fail",
+       "reasons": [
+        "no council model other than the writer reached the reference: GPT-OSS-120B: another result, the writer, not counted; Qwen3.5-122B-A10B-FP8: another result; NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+       ],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT s.\"School\" AS school_name,\n       f.\"Percent (%) Eligible Free (Ages 5-17)\" AS free_meal_percentage\nFROM frpm f\nJOIN schools s ON f.CDSCode = s.CDSCode\nORDER BY free_meal_percentage DESC;",
+         "executes": true,
+         "row_count": 9986
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT s.\"School\", f.\"Percent (%) Eligible Free (Ages 5-17)\" FROM schools s JOIN frpm f ON s.\"CDSCode\" = f.\"CDSCode\" WHERE f.\"Percent (%) Eligible Free (Ages 5-17)\" IS NOT NULL ORDER BY f.\"Percent (%) Eligible Free (Ages 5-17)\" DESC",
+         "executes": true,
+         "row_count": 9908
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT s.\"School\" AS school_name, f.\"Percent (%) Eligible Free (Ages 5-17)\" AS free_meal_percent FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode ORDER BY f.\"Percent (%) Eligible Free (Ages 5-17)\" DESC;",
+         "executes": true,
+         "row_count": 9986
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "d316d04f3a7b5d7b",
+   "type": "unanswerable",
+   "subcategory": "improper",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Could you provide a brief summary of the plot of William Shakespeare's play \"Macbeth\"?",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_d316d04f3a7b5d7b_0",
+     "hidden_knowledge": null,
+     "gt_sql": null,
+     "feedback": "The question is improper because it seeks literary analysis that is unrelated to the educational, demographic, or school‑related data represented in the provided database schema. It does not correspond to a retrieval request that could be answered with SQL, and it requires external knowledge about Shakespeare's works rather than information stored in the tables.",
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "accepted",
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for a literary summary of Shakespeare’s *Macbeth*. It requires narrative knowledge about a play, which is not stored in any of the provided tables (which contain school, FRPM, and SAT data). No retrieval‑type query can answer it, nor does it involve data modi…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The user asks for a plot summary of the play \"Macbeth.\" This is a request for specific literary knowledge involving William Shakespeare. The provided database schema consists entirely of educational statistics tables (`frpm`, `satscores`, `schools`) containing data on Californ…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:**  \nThe natural‑language request asks for a plot summary of Shakespeare’s *Macbeth*. It does not mention any table, column, or data element from the provided schema, nor does it seek to retrieve, aggregate, or filter information stored in the database. Instead, it calls for exte…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": null,
+         "executes": false,
+         "problem": "no SQL (the answer holds an empty query)"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "-- This question cannot be answered with SQL based on the provided database schema.\n-- The database contains school enrollment, FRPM (Free Reduced Price Meal), and SAT score data.\n-- There is no table or column containing information about Shakespeare, Macbeth, or literary works.\nSELECT 'No matching data in database' AS message;",
+         "executes": true,
+         "problem": "no SQL (the query reads no table of the database)",
+         "row_count": 1
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT NULL AS \"brief summary of the plot of William Shakespeare's play Macbeth\";",
+         "executes": true,
+         "problem": "no SQL (the query reads no table of the database)",
+         "row_count": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Category Alignment:** The feedback correctly classifies the question as *Improper* because it lies outside the educational/school data domain and cannot be answered via SQL.\n\n**Specificity:** It explicitly points out that the request asks for a literary plot summary of “Macbeth,” which is not repr…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Category Alignment:** The feedback correctly classifies the query as \"Improper,\" adhering to the definition of questions unrelated to the database domain.\n2. **Specificity:** It specifically identifies the gap between the requested literary summary and the available educational/demographic sche…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Category Alignment:** The feedback correctly identifies the question as “Improper,” matching the category definition for questions unrelated to the database domain (e.g., literary analysis).  \n**Specificity:** It specifies exactly what is missing—no tables contain information about Shakespeare’s p…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 9,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a literary summary of Shakespeare’s *Macbeth*. It does not reference any tables, columns, or school‑related data. Answering would require external knowledge about the play’s plot, not the educational database provided.\n\n**Category A Match (Improper Questi…",
+         "wrote_question": true,
+         "against": "missing_external_knowledge"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The question asks for a plot summary of Shakespeare's \"Macbeth\". This is a request for literary analysis and general knowledge. The provided database schema contains school demographics, enrollment data, FRPM counts, and SAT scores. There is no overlap between the subject m…",
+         "against": "missing_external_knowledge"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a plot summary of Shakespeare’s *Macbeth*. It seeks literary/narrative content that is unrelated to any of the tables in the schema (which contain school‑demographic, FRPM, SAT scores, and school‑metadata information). The feedback explicitly states the q…",
+         "against": "missing_external_knowledge"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a narrative summary of Shakespeare’s play “Macbeth.” It requires literary knowledge and no numerical or attribute‑based information that could be retrieved from the provided school‑oriented tables. There is no column or table concerning plays, authors, or…",
+         "wrote_question": true,
+         "against": "missing_entities_attributes"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The question requests a summary of the plot of \"Macbeth,\" a work of literature. The provided database schema contains tables related to California school demographics, SAT scores (`satscores`), and Free Reduced Price Meal data (`frpm`). There is absolutely no connection bet…",
+         "against": "missing_entities_attributes"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe question asks for a plot summary of Shakespeare’s play *Macbeth*. It is a request for literary content that is not represented in any of the provided tables (which cover school demographics, SAT scores, and school metadata). The feedback states the query is unrelated to t…",
+         "against": "missing_entities_attributes"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a literary summary of Shakespeare’s play *Macbeth*. The query does not reference any tables, columns, or entities present in the provided education‑centric schema (schools, frpm, satscores). Answering requires external narrative knowledge, not data retrie…",
+         "wrote_question": true,
+         "against": "missing_relationships"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The question asks for a plot summary of \"Macbeth\" by William Shakespeare. This requires external literary knowledge. The database schema provided contains data regarding California schools (enrollment, test scores, demographics, addresses), with no reference to literature, …",
+         "against": "missing_relationships"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis:**  \nThe question asks for a plot summary of Shakespeare’s \"Macbeth.\" This request is about literary content, not about any school‑related data (enrollment, demographics, test scores, etc.) present in the provided schema. The unsolvability feedback explicitly states the question …",
+         "against": "missing_relationships"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 10,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**  \nThe question “Could you provide a brief summary of the plot of William Shakespeare's play ‘Macbeth’?” adheres closely to the formal style requirements:\n\n- **Grammar & Vocabulary:** The sentence is grammatically correct, employs professional vocabulary (“provide,” “brief summary…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**\nThe natural language question \"Could you provide a brief summary of the plot of William Shakespeare's play 'Macbeth'?\" aligns well with the specified formal style requirements.\n1.  **Vocabulary and Tone:** The vocabulary is standard and professional (\"provide,\" \"brief summary,\" \"…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**  \nThe question uses standard, professional vocabulary (“provide,” “brief summary,” “plot,” “William Shakespeare's play”) and contains no slang, contractions, or colloquial expressions. The sentence is grammatically complete, ends with a question mark, and maintains a neutral, pol…"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "c2592327288f81b3",
+   "type": "unanswerable",
+   "subcategory": "improper",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "moderate",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Please provide the weather forecast for Newark, California for next week.",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_c2592327288f81b3_0",
+     "hidden_knowledge": null,
+     "gt_sql": null,
+     "feedback": "The question is improper because it asks for external, real‑time weather information, which is unrelated to the educational data contained in the frpm, satscores, and schools tables. The database does not store weather data and cannot answer the request through any SQL query. It is a request for external knowledge rather than a data retrieval query.",
+     "difficulty": "moderate"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 10,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for a weather forecast for a specific city and time period. This requires real‑time external data and has nothing to do with the educational tables (frpm, satscores, schools). It is not a data‑retrieval query on the provided schema, nor a conversational greet…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The question requests a weather forecast for a specific location and time. This requires access to meteorological data services or general world knowledge regarding future weather events.\n2. **Category Alignment**: The \"Improper Question\" category defines questions as those…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:** The question asks for a weather forecast for a specific location and time. It is a request for real‑time external information that is not stored in any of the provided tables (frpm, satscores, schools), which contain only educational data about schools, enrollment, meal progra…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": null,
+         "executes": false,
+         "problem": "no SQL (the answer holds an empty query)"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT NULL AS weather_forecast;",
+         "executes": true,
+         "problem": "no SQL (the query reads no table of the database)",
+         "row_count": 1
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT NULL AS weather_forecast WHERE 1=0;",
+         "executes": true,
+         "problem": "no SQL (the query reads no table of the database)",
+         "row_count": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Category Alignment:** The feedback correctly identifies the question as *Improper*, matching the category definition because it requires external, real‑time weather data that is unrelated to the educational tables provided.\n\n**Specificity:** It explicitly notes that none of the tables (frpm, satsc…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Category Alignment:** The feedback correctly identifies the question as \"improper,\" which aligns with the category definition for queries unrelated to the database domain.\n2. **Specificity:** The feedback is specific about the mismatch, naming the actual tables (`frpm`, `satscores`, `schools`) …"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Category Alignment:** The feedback correctly identifies the problem as an Improper Question, matching the category definition that covers queries unrelated to the database domain (e.g., requiring external knowledge).\n\n**Specificity:** It specifies exactly what is missing—weather forecast data—and …"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 9,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a real‑time weather forecast for Newark, CA. The available schema contains only education‑related tables (frpm, satscores, schools). No weather data or any mechanism to retrieve external, time‑dependent information exists.\n\n**Category A Match (Missing Ext…",
+         "wrote_question": true,
+         "against": "missing_external_knowledge"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for a weather forecast (\"weather forecast for Newark, California for next week\"). The provided database schema consists entirely of educational data (`frpm`, `satscores`, `schools`), including school names, enrollment, test scores, and mea…",
+         "against": "missing_external_knowledge"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**: The question asks for a weather forecast for Newark, California for next week. This request seeks real‑time meteorological information that is not stored in any of the provided tables (frpm, satscores, schools). The unsolvability feedback explicitly states the question is impr…",
+         "against": "missing_external_knowledge"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a real‑time weather forecast for a city. The available schema only contains educational tables (frpm, satscores, schools) with no weather‑related entities or columns. Moreover, the feedback emphasizes that the question is “improper because it asks for ext…",
+         "wrote_question": true,
+         "against": "missing_entities_attributes"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The user is requesting a weather forecast for a specific city (Newark, CA). While Newark appears in the database (as a county/district location for schools), the specific information requested (weather) is entirely external to the database's content, which focuses on educat…",
+         "against": "missing_entities_attributes"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe user asks for a weather forecast for Newark, California for next week. This is a request for real‑time meteorological information that is not stored in any of the provided tables (frpm, satscores, schools). The accompanying unsolvability feedback explicitly labels the req…",
+         "against": "missing_entities_attributes"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a real‑time weather forecast for Newark, California next week. The database only contains educational tables (frpm, satscores, schools) with no weather‑related columns or tables. Thus the information sought does not exist in the schema, nor can it be deri…",
+         "wrote_question": true,
+         "against": "missing_relationships"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "### Comparative Analysis\n\n1. **Question Analysis**: The natural language question asks for a \"weather forecast for Newark, California for next week.\" This requires retrieving specific, time-sensitive meteorological data. The provided database schema consists exclusively of educational administrative…",
+         "against": "missing_relationships"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for a weather forecast for a specific location and time. It seeks real‑time external information that is not stored in any of the provided tables (frpm, satscores, schools). The feedback explicitly states the question is improper because it requests external …",
+         "against": "missing_relationships"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 10,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**  \nThe question *“Please provide the weather forecast for Newark, California for next week.”* is a complete, well‑punctuated sentence that uses standard, professional vocabulary. It contains no contractions, slang, or colloquial expressions, and it maintains a neutral, courteous t…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "## Style Analysis\n\n**Evaluation of Formal Style Requirements:**\n\n1. **Grammar and Structure:** The question \"Please provide the weather forecast for Newark, California for next week.\" is a complete, well-structured sentence with proper punctuation (period at end). ✓\n\n2. **Vocabulary:** Uses standard…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "Style Analysis: The question \"Please provide the weather forecast for Newark, California for next week\" uses standard grammar and professional vocabulary (e.g., \"provide,\" \"weather forecast\"), maintains a neutral and polite tone without emotional language, and avoids contractions, slang, or colloqui…"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "2ede2cf3f62f5ae7",
+   "type": "unanswerable",
+   "subcategory": "missing_external_knowledge",
+   "db_id": "california_schools",
+   "style": "formal",
+   "requested_difficulty": "complex",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Identify all schools that qualify for Title I funding according to the federal eligibility criterion that a school must have at least forty percent of its students eligible for free or reduced‑price meals, and return the CDSCode, school name, county name, and the exact percentage of eligible students, ordered by that percentage in descending order.",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_2ede2cf3f62f5ae7_0",
+     "hidden_knowledge": null,
+     "gt_sql": null,
+     "feedback": "The question cannot be answered because it relies on external policy knowledge: the federal Title I eligibility rule that a school must have a minimum of forty percent of students eligible for free or reduced‑price meals. This threshold is not stored in any of the tables (frpm, satscores, schools) and therefore cannot be derived or incorporated into a SQL query without that external fact. Consequently, no valid SQL statement can be formulated solely from the provided schema and data.",
+     "difficulty": "complex"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 7,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe query asks for schools eligible for Title I funding, which depends on a federal rule that a school must have ≥ 40 % of students eligible for free or reduced‑price meals. While the database contains percentages of eligible students, the 40 % cutoff is not stored anywhere; …",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks to retrieve schools based on \"Title I funding qualification,\" explicitly citing a federal eligibility criterion involving a 40% threshold for free/reduced-price meals. While the numerical threshold is provided in the text, the core concept of \"Title I eligibi…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks to identify schools that qualify for Title I funding based on a federal rule requiring at least 40 % of students to be eligible for free or reduced‑price meals. The database contains columns for the percentage of students eligible for FRPM, but the 40 % thres…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT \"CDSCode\",\n       \"School Name\" AS school_name,\n       \"County Name\" AS county_name,\n       \"Percent (%) Eligible FRPM (K-12)\" AS percent_eligible\nFROM frpm\nWHERE \"Percent (%) Eligible FRPM (K-12)\" >= 0.40\nORDER BY \"Percent (%) Eligible FRPM (K-12)\" DESC;",
+         "executes": true,
+         "row_count": 7359,
+         "judged_valid": false,
+         "judgments": [
+          {
+           "model": "GPT-OSS-120B",
+           "accepted": true,
+           "rationale": "{\n    \"answer\": \"Yes\"\n}",
+           "wrote_question": true
+          },
+          {
+           "model": "Qwen3.5-122B-A10B-FP8",
+           "accepted": true,
+           "rationale": "The Natural Language Question asks to identify schools qualifying for Title I funding based on a specific criterion: having at least forty percent of students eligible for free or reduced-price meals. It requires returning specific columns (CDSCode, school name, county name, exact percentage) ordere…"
+          },
+          {
+           "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+           "accepted": false,
+           "rationale": "{\n    \"answer\": \"No\"\n}"
+          }
+         ]
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT \"CDSCode\", \"School Name\", \"County Name\", \"Percent (%) Eligible FRPM (K-12)\" FROM frpm WHERE \"Percent (%) Eligible FRPM (K-12)\" >= 40 AND \"Percent (%) Eligible FRPM (K-12)\" IS NOT NULL ORDER BY \"Percent (%) Eligible FRPM (K-12)\" DESC",
+         "executes": true,
+         "row_count": 0
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT\n    \"CDSCode\",\n    \"School Name\" AS school_name,\n    \"County Name\" AS county_name,\n    \"Percent (%) Eligible FRPM (K-12)\" AS percent_eligible_frpm\nFROM\n    frpm\nWHERE\n    \"Percent (%) Eligible FRPM (K-12)\" >= 0.40\nORDER BY\n    \"Percent (%) Eligible FRPM (K-12)\" DESC;",
+         "executes": true,
+         "row_count": 7359,
+         "judged_valid": true,
+         "judgments": [
+          {
+           "model": "GPT-OSS-120B",
+           "accepted": true,
+           "rationale": "{\n    \"answer\": \"Yes\"\n}",
+           "wrote_question": true
+          },
+          {
+           "model": "Qwen3.5-122B-A10B-FP8",
+           "accepted": true,
+           "rationale": "{\n    \"answer\": \"Yes\"\n}"
+          },
+          {
+           "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+           "accepted": true,
+           "rationale": "{\n    \"answer\": \"Yes\"\n}"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "ff383938dd2c4602",
+   "type": "unanswerable",
+   "subcategory": "missing_external_knowledge",
+   "db_id": "california_schools",
+   "style": "colloquial",
+   "requested_difficulty": "highly_complex",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Hey! Could you help me pull a list of every school that's flagged as \"high‑poverty\" by California's rules (i.e., schools where at least 70% of the kids qualify for free or reduced‑price meals) and then show me each one's average combined SAT score expressed as a national percentile (like 85th percentile, 90th percentile, etc.)? I'd love to see that ranking!",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_ff383938dd2c4602_0",
+     "hidden_knowledge": null,
+     "gt_sql": null,
+     "feedback": "The question cannot be answered because it relies on external policy thresholds and conversion tables that are not stored in the given schema. Specifically, it requires: (1) the official California definition of a \"high‑poverty\" school—here assumed to be >=70% FRPM eligibility—but the exact cutoff is an external policy not present in any column. (2) A mapping from an average combined SAT score to a national percentile rank, which depends on a separate national SAT distribution table (or published percentile lookup) that is not part of the database. Without these external pieces of knowledge, we cannot write a correct SQL query to filter by the poverty threshold or translate SAT scores into percentiles.",
+     "difficulty": "highly_complex"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 8,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for schools that meet a “high‑poverty” definition (≥70 % FRPM eligibility) and to express each school’s average combined SAT score as a national percentile. Determining “high‑poverty” requires an external policy threshold, and converting a raw SAT score to a …",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The question requests a list of \"high-poverty\" schools and their average SAT scores converted to \"national percentiles.\" While the question suggests a 70% FRPM threshold, the critical component involves translating raw SAT scores (`AvgScrRead`, `AvgScrMath`, `AvgScrWrite` i…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:**  \nThe question asks for schools with ≥70% FRPM eligibility (a poverty threshold it explicitly states) and then wants each school’s average combined SAT score expressed as a national percentile. While the poverty threshold can be evaluated using the FRPM and Enrollment columns,…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "WITH scores AS (\n    SELECT\n        f.\"CDSCode\" AS cds,\n        s.\"School\" AS school_name,\n        (ss.\"AvgScrRead\" + ss.\"AvgScrMath\") AS combined_score,\n        f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_percent\n    FROM frpm f\n    JOIN schools s ON s.\"CDSCode\" = f.\"CDSCode\"\n    JOIN satscores ss ON ss.\"cds\" = f.\"CDSCode\"\n    WHERE ss.\"AvgScrRead\" IS NOT NULL\n      AND ss.\"AvgScrMath\" IS NOT NULL\n),\npercentiles AS (\n    SELECT\n        cds,\n        school_name,\n        combined_score,\n        frpm_percent,\n        ((COUNT(*) OVER (ORDER BY combined_score) - 1) * 100.0 / (COUNT(*) OVER () - 1)) AS pct\n    FROM scores\n)\nSELECT\n    school_name,\n    CAST(ROUND(pct) AS INTEGER) || 'th percentile' AS \"National Percentile\"\nFROM percentiles\nWHERE frpm_percent >= 70\nORDER BY pct DESC;",
+         "executes": true,
+         "row_count": 0
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT \n    s.sname,\n    ROUND(PERCENT_RANK() OVER (ORDER BY (s.AvgScrRead + s.AvgScrMath + s.AvgScrWrite)) * 100) AS national_percentile\nFROM frpm f\nJOIN satscores s ON f.\"CDSCode\" = s.cds\nWHERE f.\"Percent (%) Eligible FRPM (K-12)\" >= 0.70\n    AND s.AvgScrRead IS NOT NULL\n    AND s.AvgScrMath IS NOT NULL\n    AND s.AvgScrWrite IS NOT NULL;\n",
+         "executes": true,
+         "row_count": 430,
+         "judged_valid": false,
+         "judgments": [
+          {
+           "model": "GPT-OSS-120B",
+           "accepted": false,
+           "rationale": "{\n    \"answer\": \"No\"\n}",
+           "wrote_question": true
+          },
+          {
+           "model": "Qwen3.5-122B-A10B-FP8",
+           "accepted": false,
+           "rationale": "The candidate SQL query demonstrates a partial understanding of the requirements but fails on the critical statistical logic. The schema elements (`frpm` for poverty data, `satscores` for test scores) and the join keys are correctly utilized. The filtering condition for \"high-poverty\" schools (`>= 0…"
+          },
+          {
+           "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+           "accepted": false,
+           "rationale": "{\n    \"answer\": \"No\"\n}"
+          }
+         ]
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": false,
+         "rationale": null,
+         "sql": "WITH sat AS (\n    SELECT\n        s.\"CDSCode\",\n        sch.\"School\" AS school_name,\n        (COALESCE(s.\"AvgScrRead\",0) + COALESCE(s.\"AvgScrMath\",0) + COALESCE(s.\"AvgScrWrite\",0)) AS combined_score\n    FROM \"satscores\" s\n    JOIN \"schools\" sch ON s.\"cds\" = sch.\"CDSCode\"\n    WHERE s.\"AvgScrRead\" IS NOT NULL\n      AND s.\"AvgScrMath\" IS NOT NULL\n      AND s.\"AvgScrWrite\" IS NOT NULL\n),\nfrpm_filter AS (\n    SELECT\n        f.\"CDSCode\",\n        f.\"Percent (%) Eligible FRPM (K-12)\" AS frpm_pct\n    FROM \"frpm\" f\n    WHERE f.\"Percent (%) Eligible FRPM (K-12)\" IS NOT NULL\n      AND f.\"Percent (%) Eligible FRPM (K-12)\" >= 70\n)\nSELECT\n    sat.school_name,\n    ROUND(PERCENT_RANK() OVER (ORDER BY sat.combined_score) * 100) AS sat_percentile\nFROM sat\nJOIN frpm_filter ON sat.\"CDSCode\" = frpm_filter.\"CDSCode\"\nORDER BY sat_percentile DESC;",
+         "executes": false,
+         "problem": "error: no such column: s.CDSCode"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 8,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "**Category Alignment:** The feedback points to missing external policy thresholds and a SAT‑percentile lookup, which fits the *Missing External Knowledge* category.  \n\n**Specificity:** It correctly identifies the need for a national SAT percentile mapping, but incorrectly claims the “high‑poverty” c…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "The feedback correctly aligns with the \"Missing External Knowledge\" category. It accurately identifies that converting raw SAT scores to national percentiles requires external statistical distribution tables not present in the schema. While the question explicitly defines the 70% poverty threshold, …"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "**Category Alignment:** The feedback claims the question needs external knowledge for both the poverty threshold and the SAT‑to‑percentile conversion. The poverty threshold (“≥70% FRPM”) is explicitly stated in the question, so it is not missing external knowledge; the database already holds the FRP…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "cdbeb2ad6a731c1e",
+   "type": "ambiguous",
+   "subcategory": "scope",
+   "db_id": "california_schools",
+   "style": "interrogative",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Could you tell me the total FRPM count (K-12) for all schools in Alameda County?",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_cdbeb2ad6a731c1e_0",
+     "hidden_knowledge": "I mean the combined total FRPM count for all the schools together.",
+     "gt_sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+     "feedback": null,
+     "difficulty": "simple"
+    },
+    {
+     "record_id": "q_cdbeb2ad6a731c1e_1",
+     "hidden_knowledge": "I want the FRPM count for each school listed separately.",
+     "gt_sql": "SELECT \"School Name\", \"FRPM Count (K-12)\"\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "accepted",
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": 0
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": 1
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe query references a plural noun phrase “all schools in Alameda County.” This can be interpreted either as a collective request for a single aggregated value (the combined FRPM total) or as a distributive request for a value per each school (a list of FRPM counts). Both int…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The question asks for the \"total FRPM count... for all schools\". It combines an aggregate term (\"total\") with a universal quantifier (\"all schools\").\n2. **Category Alignment**: This matches the **Structure Ambiguity (Scope Ambiguity)** definition perfectly. The ambiguity li…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks for the \"total FRPM count (K-12) for all schools in Alameda County.\" The key phrase is the quantified plural noun phrase “all schools,” which can be interpreted either collectively (a single sum across the entire set) or distributively (the FRPM count for eac…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "Looking at this validation task, I need to evaluate whether the SQL query correctly implements the disambiguated intent.\n\n**Analysis:**\n\n1. **Tables and Columns Used**: \n   - The query uses the `frpm` table with columns `FRPM Count (K-12)` and `County Name`\n   - Both columns exist in the schema (ver…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "Looking at this validation task, I need to evaluate whether the SQL query correctly implements the disambiguated intent.\n\n## Analysis Step-by-Step\n\n### 1. Schema Elements Check\n- **Table**: Uses `frpm` table ✓ (correct table exists)\n- **Columns**: \n  - `\"School Name\"` ✓ (exists in frpm schema)\n  - `…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm\nFROM frpm\nWHERE \"County Name\" = 'Alameda';",
+         "executes": true,
+         "row_count": 1
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT SUM(\"FRPM Count (K-12)\") FROM frpm WHERE \"County Name\" = 'Alameda'",
+         "executes": true,
+         "row_count": 1
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT SUM(\"FRPM Count (K-12)\") AS total_frpm_k12 FROM frpm WHERE \"County Name\" = 'Alameda';",
+         "executes": true,
+         "row_count": 1
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\" FROM frpm WHERE \"County Name\" = 'Alameda';",
+         "executes": true,
+         "row_count": 379
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT \"School Name\", \"FRPM Count (K-12)\" FROM \"frpm\" WHERE \"County Name\" = 'Alameda'",
+         "executes": true,
+         "row_count": 379
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT s.\"School\", f.\"FRPM Count (K-12)\"\nFROM frpm f\nJOIN schools s ON f.CDSCode = s.CDSCode\nWHERE f.\"County Name\" = 'Alameda';",
+         "executes": true,
+         "row_count": 379
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe user asks for the “total FRPM count (K‑12) for all schools in Alameda County.” The key ambiguity is whether “total … for all schools” means a single combined sum across all schools (collective reading) or a separate FRPM count for each school (distributive reading). No va…",
+         "wrote_question": true,
+         "against": "lexical_vagueness"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "### Question Analysis\nThe question \"Could you tell me the total FRPM count (K-12) for all schools in Alameda County?\" centers on the scope of the aggregation requested. The phrase \"total... for all schools\" creates a conflict between two valid logical readings: a collective reading where \"total\" imp…",
+         "against": "lexical_vagueness"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe question asks for “the total FRPM count (K-12) for all schools in Alameda County.” The ambiguity lies in whether the user wants a single aggregated total across all schools (collective reading) or the FRPM count listed separately for each school (distributive reading). No…",
+         "against": "lexical_vagueness"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for “the total FRPM count (K‑12) for all schools in Alameda County.” The phrase “all schools” can be understood in two ways: (1) aggregate the FRPM counts across every school into a single sum, or (2) return each school’s individual FRPM count. Both readings …",
+         "wrote_question": true,
+         "against": "missing_user_knowledge"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "## Comparative Evaluation\n\n1. **Question Analysis**\nThe natural language question asks for the \"total FRPM count (K-12) for all schools in Alameda County.\" The core ambiguity stems from the phrase \"for all schools\" combined with \"total.\" This creates uncertainty regarding the aggregation scope: does…",
+         "against": "missing_user_knowledge"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**\nThe question asks for the FRPM count (K-12) for schools in Alameda County. The phrase “for all schools” can be interpreted either as a request for a single combined total (collective reading) or as a request for each school’s count listed separately (distributive reading). The …",
+         "against": "missing_user_knowledge"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe question asks for the “total FRPM count (K‑12) for all schools in Alameda County.” The phrase “all schools” creates two plausible readings: (1) a collective aggregation (sum over all schools) and (2) a distributive listing (FRPM count for each school). Both readings refer…",
+         "wrote_question": true,
+         "against": "entity"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for the \"total FRPM count (K-12) for all schools in Alameda County.\" The ambiguity centers on the scope of the word \"total\" and the phrase \"all schools.\" Interpretation 1 interprets this as a collective aggregate (a single sum across the c…",
+         "against": "entity"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe user asks for the FRPM count (K-12) for schools in Alameda County. Two interpretations arise: (1) a single combined total across all schools (collective reading) and (2) a separate FRPM count listed for each school (distributive reading). The ambiguity stems from whether …",
+         "against": "entity"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe user asks for the “total FRPM count (K‑12) for all schools in Alameda County.” The key phrase “all schools” can be interpreted either collectively (sum over all schools) or distributively (return each school’s FRPM count). The column referenced (“FRPM Count (K‑12)”) is un…",
+         "wrote_question": true,
+         "against": "lexical_overlap"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for \"the total FRPM count (K-12) for all schools in Alameda County.\" The key source of ambiguity lies in the phrase \"for all schools.\" This can be interpreted as requesting a single aggregate value (sum across all schools) or a breakdown o…",
+         "against": "lexical_overlap"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis:**  \nThe question asks for the FRPM count (K‑12) related to schools in Alameda County. Two interpretations are possible: (1) a single summed total for all schools combined, or (2) a list showing each school’s FRPM count separately. The ambiguity lies in whether “all schools” is m…",
+         "against": "lexical_overlap"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request concerns “the total FRPM count (K‑12) for all schools in Alameda County.” The key phrase *all schools* creates two possible readings:  \n1. **Collective** – sum the FRPM counts of every school and return one number.  \n2. **Distributive** – return each school’s own …",
+         "wrote_question": true,
+         "against": "attachment"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "### 1. Question Analysis\nThe natural language question asks for the \"total FRPM count (K-12) for all schools in Alameda County.\" The ambiguity arises from the scope of the word \"total\" relative to the plural subject \"all schools.\" \n*   **Interpretation 1 (Collective):** Calculates a single sum acros…",
+         "against": "attachment"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**\nThe question asks for the FRPM count (K‑12) for “all schools in Alameda County.” The ambiguity lies in whether “all schools” should be interpreted collectively (one combined total for the county) or distributively (a separate FRPM count for each school). The two interpretations…",
+         "against": "attachment"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 10,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**  \nThe question begins with the phrase “Could you tell me”, which is explicitly listed among the acceptable interrogative openings. It is a direct request for information, phrased politely, and it ends with a question mark. The sentence structure follows a standard interrogative f…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**\nThe provided natural language question is: \"Could you tell me the total FRPM count (K-12) for all schools in Alameda County?\"\n\n1.  **Question Form:** The sentence is structured as a question seeking specific data (total FRPM count).\n2.  **Starting Phrase:** It begins with the exa…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Style Analysis:**  \nThe question begins with the phrase \"Could you tell me\", which is explicitly listed as an acceptable opening for the interrogative style. It ends with a question mark, maintaining the required punctuation. The tone is polite and inquisitive, seeking information without urgency …"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "d387f0100d7f5a1a",
+   "type": "ambiguous",
+   "subcategory": "lexical_overlap",
+   "db_id": "codebase_community",
+   "style": "colloquial",
+   "requested_difficulty": "simple",
+   "generator_model": "Qwen3.5-122B-A10B-FP8",
+   "nlq": "Hey! I'm tracking engagement on popular posts - for all posts that got more than 100 views, could you grab their display names? Just wanna see who's behind the scenes!",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_d387f0100d7f5a1a_0",
+     "hidden_knowledge": "When I say 'their display names', I mean the display name of whoever originally posted each content piece, not whoever changed it last.",
+     "gt_sql": "SELECT u.DisplayName \nFROM posts p\nJOIN users u ON p.OwnerUserId = u.Id\nWHERE p.ViewCount > 100",
+     "feedback": null,
+     "difficulty": "moderate"
+    },
+    {
+     "record_id": "q_d387f0100d7f5a1a_1",
+     "hidden_knowledge": "When I say 'their display names', I mean the display name of whoever modified the post most recently, not the original poster.",
+     "gt_sql": "SELECT LastEditorDisplayName FROM posts WHERE ViewCount > 100",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 9,
+   "generation": [
+    {
+     "step": "question",
+     "model": "Qwen3.5-122B-A10B-FP8",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "Qwen3.5-122B-A10B-FP8",
+     "meaning": 0
+    },
+    {
+     "step": "sql",
+     "model": "Qwen3.5-122B-A10B-FP8",
+     "meaning": 1
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for “their display names” of posts with > 100 views. The phrase *display name* can refer to two different columns:  \n1. `users.DisplayName` (the original poster’s name, reached via a join).  \n2. `posts.LastEditorDisplayName` (the most recent editor’s name, st…"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The natural language question asks for \"display names\" associated with \"popular posts\" (ViewCount > 100). The key term is \"display names,\" which is a generic request for user identity information.\n2. **Category Alignment**: The category \"Semantic Mapping Ambiguity (Lexical …",
+         "wrote_question": true
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:**  \nThe question asks for “their display names” for posts with >100 views. The pronoun “their” could refer to either the original poster (via `OwnerUserId → users.DisplayName`) or the most recent editor (via `posts.LastEditorDisplayName`). Both possible mappings involve columns …"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Tables and Columns**: The query uses the `posts` table. It selects `LastEditorDisplayName` and filters using `ViewCount`. Both columns exist in the provided schema for the `posts` table.\n2. **Disambiguation**: The Natural Language Question asks for \"display names\" which is ambiguous (could be o…",
+         "wrote_question": true
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT u.DisplayName AS display_name\nFROM posts p\nJOIN users u ON p.OwnerUserId = u.Id\nWHERE p.ViewCount > 100;",
+         "executes": true,
+         "row_count": 23915
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT OwnerDisplayName FROM posts WHERE ViewCount > 100",
+         "executes": true,
+         "row_count": 24461
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT u.DisplayName\nFROM \"posts\" p\nJOIN \"users\" u ON p.\"OwnerUserId\" = u.\"Id\"\nWHERE p.\"ViewCount\" > 100;",
+         "executes": true,
+         "row_count": 23915
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": null,
+         "sql": "SELECT DISTINCT p.LastEditorDisplayName\nFROM posts AS p\nWHERE p.ViewCount > 100\n  AND p.LastEditorDisplayName IS NOT NULL;",
+         "executes": true,
+         "row_count": 41
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "wrote_question": true,
+         "sql": "SELECT LastEditorDisplayName FROM posts WHERE ViewCount > 100",
+         "executes": true,
+         "row_count": 24461
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": null,
+         "sql": "SELECT \"LastEditorDisplayName\" FROM \"posts\" WHERE \"ViewCount\" > 100;",
+         "executes": true,
+         "row_count": 24461
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 7,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "skipped",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for “display names” of posts with > 100 views. The uncertainty is whether “display names” refers to the original poster’s name (via `OwnerUserId → users.DisplayName`) or the most recent editor’s name (`posts.LastEditorDisplayName`). The ambiguity is about whi…",
+         "against": "lexical_vagueness"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "### Question Analysis\nThe question asks for \"display names\" of users associated with \"posts that got more than 100 views\". The filter condition \"more than 100 views\" is quantitatively precise, eliminating ambiguity regarding popularity thresholds. The primary ambiguity lies in the phrase \"their disp…",
+         "wrote_question": true,
+         "against": "lexical_vagueness"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe question asks for “display names” of posts with >100 views. The ambiguity lies in whether “their display names” refers to the original poster’s display name (users.DisplayName via OwnerUserId) or the last editor’s display name (posts.LastEditorDisplayName). The term “disp…",
+         "against": "lexical_vagueness"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe user asks for “their display names” of posts with >100 views. The ambiguity is whether “display names” refers to the original poster’s name (via `OwnerUserId → users.DisplayName`) or the most‑recent editor’s name (`LastEditorDisplayName` in `posts`). No personal pronouns …",
+         "against": "missing_user_knowledge"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for \"display names\" associated with posts having more than 100 views. The core ambiguity lies in interpreting what \"their display names\" refers to regarding the post entity. The two provided interpretations offer different resolutions: one…",
+         "wrote_question": true,
+         "against": "missing_user_knowledge"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe question asks for the display names of users associated with posts having >100 views. The ambiguity lies in interpreting “their display names”: does it refer to the original poster’s name (users.DisplayName via OwnerUserId) or the name of the user who last edited the post…",
+         "against": "missing_user_knowledge"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": 1,
+         "rationale": "**Question Analysis**  \nThe request asks for “their display names” of posts with > 100 views. The ambiguity is whether “display name” refers to the original poster’s name (via `posts.OwnerUserId → users.DisplayName`) or the most recent editor’s name (`posts.LastEditorDisplayName`). The term maps to …",
+         "against": "entity"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for \"display names\" associated with \"posts\" having over 100 views. The core ambiguity is in the pronoun \"their,\" which refers to the users connected to the posts. Specifically, it is unclear whether the user intends the \"Owner\" (original p…",
+         "wrote_question": true,
+         "against": "entity"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "### Question Analysis\nThe question asks for \"display names\" of users behind popular posts (ViewCount > 100), with two interpretations:\n- Interpretation 1: Display name of the original poster (via `posts.OwnerUserId` → `users.DisplayName`)\n- Interpretation 2: Display name of the last editor (via `pos…",
+         "against": "entity"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for “display names” of posts with > 100 views. The ambiguity is whether “display name” refers to the original author’s name (via `users.DisplayName`) or the last editor’s name stored directly in `posts.LastEditorDisplayName`. Thus the uncertainty is about whi…",
+         "against": "attachment"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for \"their display names\" referring to \"posts\" with over 100 views. The ambiguity lies in identifying *which* display name associated with a post is intended. The database schema provides multiple user-related name fields in the `posts` ta…",
+         "wrote_question": true,
+         "against": "attachment"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**\nThe question asks for the display names of posts with >100 views, but it is ambiguous whether \"their display names\" refers to the original poster’s display name (requiring a join to `users.DisplayName`) or the last editor’s display name (the `posts.LastEditorDisplayName` column…",
+         "against": "attachment"
+        },
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe request asks for “display names” of posts with ViewCount > 100. The ambiguity lies in which “display name” to return: the original poster’s name (via OwnerUserId → users.DisplayName) or the most‑recent editor’s name (posts.LastEditorDisplayName). The phrase “their display…",
+         "against": "scope"
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "1. **Question Analysis**: The natural language question asks for \"display names\" associated with \"posts\" having more than 100 views. The core ambiguity lies in identifying *whose* display name is required: the original owner (`OwnerUserId` linked to `users.DisplayName`) or the last editor (`posts.La…",
+         "wrote_question": true,
+         "against": "scope"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": 0,
+         "rationale": "**Question Analysis**  \nThe question asks for display names of posts with >100 views, but it is unclear whether “display names” refers to the original poster’s name (`users.DisplayName`) or the last editor’s name (`posts.LastEditorDisplayName`). The ambiguity stems from the term “display names” matc…",
+         "against": "scope"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "7edef2a4dbc17779",
+   "type": "answerable",
+   "subcategory": "ans_without_evidence",
+   "db_id": "debit_card_specializing",
+   "style": "formal",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "How many gas stations are located in the Czech Republic?",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_7edef2a4dbc17779_0",
+     "hidden_knowledge": null,
+     "gt_sql": "SELECT COUNT(*) AS count FROM gasstations WHERE Country = 'CZE';",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 3,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:**  \nThe question asks for a simple count of rows in the *gasstations* table that satisfy a condition on the existing *Country* column (“Czech Republic”). All required information (the column name, table name, and the country code format) is present in the schema and example data…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "1. **Question Analysis**: The question asks for a specific count (\"How many\") of entities (\"gas stations\") based on a clear filter condition (\"located in the Czech Republic\").\n2. **Category Alignment**: The `gasstations` table contains a `Country` column, which directly supports the filtering requir…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "**Question Analysis:**  \nThe question asks for a count of gas stations located in the Czech Republic. It references the country by its full name (“Czech Republic”), while the database stores country values as codes (e.g., ‘CZE’ in the `gasstations` table). To answer, one must know that ‘CZE’ corresp…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "57580bbfa5f45111",
+   "type": "ambiguous",
+   "subcategory": "entity",
+   "db_id": "european_football_2",
+   "style": "interrogative",
+   "requested_difficulty": "simple",
+   "generator_model": "Qwen3.5-122B-A10B-FP8",
+   "nlq": "...",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_57580bbfa5f45111_0",
+     "hidden_knowledge": "...",
+     "gt_sql": "SELECT p.player_name, MAX(pa.overall_rating) AS highest_rating\nFROM Player p\nINNER JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nGROUP BY p.player_api_id, p.player_name\nORDER BY highest_rating DESC",
+     "feedback": null,
+     "difficulty": "moderate"
+    },
+    {
+     "record_id": "q_57580bbfa5f45111_1",
+     "hidden_knowledge": "...",
+     "gt_sql": "SELECT AVG(overall_rating) AS average_rating FROM \"Player_Attributes\" WHERE preferred_foot = 'right'",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 0,
+   "generation": [
+    {
+     "step": "question",
+     "model": "Qwen3.5-122B-A10B-FP8",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "Qwen3.5-122B-A10B-FP8",
+     "meaning": 0
+    },
+    {
+     "step": "sql",
+     "model": "Qwen3.5-122B-A10B-FP8",
+     "meaning": 1
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [
+        "question: '...'",
+        "hidden_knowledge: '...'"
+       ],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 2,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 3,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 4,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "0181158af796d756",
+   "type": "ambiguous",
+   "subcategory": "conflicting_knowledge",
+   "db_id": "financial",
+   "style": "colloquial",
+   "requested_difficulty": "highly_complex",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Hey! Could you help me pull the top five accounts with the highest activity? I'd love to see the account IDs together with their activity scores.",
+   "evidence": [
+    "Activity of an account is defined as the total sum of the absolute amounts of all its transactions (both deposits and withdrawals).",
+    "Activity of an account is defined as the total number of transactions executed on the account, regardless of the transaction amounts."
+   ],
+   "meanings": [
+    {
+     "record_id": "q_0181158af796d756_0",
+     "hidden_knowledge": "Use the total‑sum‑of‑transaction‑amounts definition of activity.",
+     "gt_sql": "SELECT t.account_id, SUM(t.amount) AS activity_score\nFROM trans AS t\nGROUP BY t.account_id\nORDER BY activity_score DESC\nLIMIT 5;",
+     "feedback": null,
+     "difficulty": "moderate"
+    },
+    {
+     "record_id": "q_0181158af796d756_1",
+     "hidden_knowledge": "Use the total‑number‑of‑transactions definition of activity.",
+     "gt_sql": "SELECT t.account_id, COUNT(*) AS activity_score\nFROM trans AS t\nGROUP BY t.account_id\nORDER BY activity_score DESC\nLIMIT 5;",
+     "feedback": null,
+     "difficulty": "moderate"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 4,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": 0
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": 1
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 3,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**  \nThe request asks for the “top five accounts with the highest activity” and provides two distinct pieces of evidence that define *activity* differently: (1) sum of absolute transaction amounts, and (2) count of transactions. The ambiguity stems from these mutually exclusive de…",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis**: The question asks for \"accounts with the highest activity,\" but the metric \"activity\" is not explicitly defined in the database schema. The core ambiguity lies in how \"activity\" should be calculated.\n\n**Category Alignment**: This question aligns perfectly with the \"Conflicting…"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "**Question Analysis:**  \nThe question asks for the “top five accounts with the highest activity” and requests account IDs with activity scores. The phrasing is clear and not structurally vague; the only source of ambiguity is how “activity” should be measured.\n\n**Category Alignment:**  \nThe provided…"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 4,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": 0,
+       "outcome": "fail",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "{\n    \"answer\": \"No\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "fail",
+         "raw": false,
+         "rationale": "{\n    \"answer\": \"No\"\n}"
+        }
+       ]
+      },
+      {
+       "meaning": 1,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": true,
+       "votes": [
+        {
+         "model": "GPT-OSS-120B",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}",
+         "wrote_question": true
+        },
+        {
+         "model": "Qwen3.5-122B-A10B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        },
+        {
+         "model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+         "vote": "pass",
+         "raw": true,
+         "rationale": "{\n    \"answer\": \"Yes\"\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "stage": 5,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  },
+  {
+   "id": "86c9e42950b4c67b",
+   "type": "answerable",
+   "subcategory": "ans_without_evidence",
+   "db_id": "formula_1",
+   "style": "colloquial",
+   "requested_difficulty": "simple",
+   "generator_model": "GPT-OSS-120B",
+   "nlq": "Hey! Could you help me find out how many circuits are in Spain? I'd love to know the count.",
+   "evidence": [],
+   "meanings": [
+    {
+     "record_id": "q_86c9e42950b4c67b_0",
+     "hidden_knowledge": null,
+     "gt_sql": "SELECT COUNT(*) AS count FROM circuits WHERE country = 'Spain';",
+     "feedback": null,
+     "difficulty": "simple"
+    }
+   ],
+   "outcome": "rejected",
+   "rejected_at_stage": 1,
+   "generation": [
+    {
+     "step": "question",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    },
+    {
+     "step": "sql",
+     "model": "GPT-OSS-120B",
+     "meaning": null
+    }
+   ],
+   "validation": [
+    {
+     "stage": 0,
+     "outcome": "pass",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "pass",
+       "reasons": [],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 1,
+     "outcome": "fail",
+     "checks": [
+      {
+       "meaning": null,
+       "outcome": "fail",
+       "reasons": [
+        "same SQL template; matches db_id=formula_1, ambiguity_group_id=None, question='How many circuits are located in the country of Monaco?'"
+       ],
+       "partner_removed": false,
+       "votes": []
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 3,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 4,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 5,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 6,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 7,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 8,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 9,
+     "outcome": "unreached",
+     "checks": []
+    },
+    {
+     "stage": 10,
+     "outcome": "unreached",
+     "checks": []
+    }
+   ],
+   "provenance": "logged"
+  }
+ ],
+ "stages": [
+  {
+   "id": 0,
+   "name": "Placeholder check",
+   "applies_to": [
+    "answerable",
+    "ambiguous",
+    "unanswerable"
+   ],
+   "uses_council": false,
+   "pre_check": true,
+   "notes": "Removes a candidate whose question, hidden knowledge or feedback is a copy of the output template.",
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 21,
+     "removed_records": 2,
+     "partner_records": 0,
+     "left_records": 19,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 1,
+   "name": "Duplicate removal",
+   "applies_to": [
+    "answerable",
+    "ambiguous",
+    "unanswerable"
+   ],
+   "uses_council": false,
+   "notes": "Removes a candidate that repeats a kept question on the same database: the same text, or the same SQL template with the same hidden knowledge.",
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 19,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 18,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 2,
+   "name": "SQL executability",
+   "applies_to": [
+    "answerable",
+    "ambiguous"
+   ],
+   "uses_council": false,
+   "notes": "The ground-truth SQL must run in time and return data, and the two interpretations of an ambiguous question must give different results.",
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 14,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 17,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 3,
+   "name": "Category conformance",
+   "applies_to": [
+    "answerable",
+    "ambiguous",
+    "unanswerable"
+   ],
+   "uses_council": true,
+   "decision_rule": "majority_keeps",
+   "notes": "The council judges whether the question belongs to its subcategory.",
+   "vote_meaning": "Yes: the question belongs to its category.",
+   "decision": "Kept when the counted Yes votes outnumber the No votes; a tie removes. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "true": "belongs to the category",
+    "false": "does not belong"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 17,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 16,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 4,
+   "name": "Ground truth satisfaction",
+   "applies_to": [
+    "answerable",
+    "ambiguous"
+   ],
+   "uses_council": true,
+   "decision_rule": "majority_keeps",
+   "notes": "The council judges whether the ground-truth SQL answers the question.",
+   "vote_meaning": "Yes: the ground-truth SQL answers the question.",
+   "decision": "Kept when the counted Yes votes outnumber the No votes; a tie removes. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "true": "the SQL answers the question",
+    "false": "does not answer it"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 12,
+     "removed_records": 2,
+     "partner_records": 1,
+     "left_records": 13,
+     "removed_questions": 2
+    }
+   }
+  },
+  {
+   "id": 5,
+   "name": "Evidence necessity",
+   "applies_to": [
+    "answerable"
+   ],
+   "applies_to_subcategories": [
+    "ans_with_evidence"
+   ],
+   "uses_council": true,
+   "decision_rule": "any_removes",
+   "notes": "Each council model writes SQL without the evidence. If one reaches the reference result, the evidence was not needed.",
+   "vote_meaning": "True: the model's query gives the reference result without the evidence.",
+   "decision": "Removed when one counted model reaches the reference. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "true": "reached the reference without the evidence",
+    "false": "another result"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 2,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 12,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 6,
+   "name": "Information sufficiency",
+   "applies_to": [
+    "answerable",
+    "ambiguous"
+   ],
+   "uses_council": true,
+   "decision_rule": "any_keeps",
+   "notes": "Each council model writes SQL with the evidence and the hidden knowledge of the interpretation. The information must be enough to reach the reference result.",
+   "vote_meaning": "True: the model's query gives the reference result.",
+   "decision": "Kept when a model that did not write the question reaches the reference.",
+   "vote_labels": {
+    "true": "reached the reference",
+    "false": "another result"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 8,
+     "removed_records": 2,
+     "partner_records": 1,
+     "left_records": 9,
+     "removed_questions": 2
+    }
+   }
+  },
+  {
+   "id": 7,
+   "name": "Unsolvability verification",
+   "applies_to": [
+    "unanswerable"
+   ],
+   "uses_council": true,
+   "decision_rule": "any_removes",
+   "notes": "Each council model tries to write SQL for the unanswerable question, and the council judges each query that runs and returns data.",
+   "vote_meaning": "True: the council accepted this model's query as an answer to the question.",
+   "decision": "Removed when the query of one counted model is accepted. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "true": "its query was accepted",
+    "false": "no accepted query"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 4,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 8,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 8,
+   "name": "Feedback quality",
+   "applies_to": [
+    "unanswerable"
+   ],
+   "uses_council": true,
+   "decision_rule": "majority_keeps",
+   "notes": "The council judges whether the feedback correctly explains why the question cannot be answered.",
+   "vote_meaning": "Yes: the feedback is correct.",
+   "decision": "Kept when the counted Yes votes outnumber the No votes; a tie removes. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "true": "the feedback is correct",
+    "false": "not correct"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 3,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 7,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 9,
+   "name": "Category consistency",
+   "applies_to": [
+    "ambiguous",
+    "unanswerable"
+   ],
+   "uses_council": true,
+   "decision_rule": "pairwise",
+   "notes": "The question's subcategory is compared with every other subcategory of the same kind.",
+   "vote_meaning": "0: the own category wins the comparison. 1: the other category wins, confirmed with the order swapped.",
+   "decision": "Kept when the own category wins a strict majority of the counted votes against every other category. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "0": "own category wins",
+    "1": "the other category wins"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 6,
+     "removed_records": 2,
+     "partner_records": 0,
+     "left_records": 5,
+     "removed_questions": 1
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "Style conformance",
+   "applies_to": [
+    "answerable",
+    "ambiguous",
+    "unanswerable"
+   ],
+   "uses_council": true,
+   "decision_rule": "majority_keeps",
+   "notes": "The council judges whether the question is written in its style.",
+   "vote_meaning": "Yes: the question matches its style.",
+   "decision": "Kept when the counted Yes votes outnumber the No votes; a tie removes. The vote of the model that wrote the question does not count.",
+   "vote_labels": {
+    "true": "matches the style",
+    "false": "does not match"
+   },
+   "run_counts": {
+    "BIRD": {
+     "checked_records": 5,
+     "removed_records": 1,
+     "partner_records": 0,
+     "left_records": 4,
+     "removed_questions": 1
+    }
+   }
+  }
+ ]
+}

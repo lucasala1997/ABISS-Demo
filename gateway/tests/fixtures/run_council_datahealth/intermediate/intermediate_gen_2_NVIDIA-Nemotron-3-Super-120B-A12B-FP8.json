@@ -1,0 +1,821 @@
+{
+    "format_version": 11,
+    "label": "gen_2_NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+    "questions": [
+        {
+            "db_id": "healthtech",
+            "question": "What is the average annual budget of all departments?",
+            "evidence": null,
+            "sql": "SELECT AVG(annual_budget) AS average_annual_budget FROM departments;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_a16a35041b0aa1bb_0"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "How many suppliers have a quality rating greater than 4.0?",
+            "evidence": null,
+            "sql": "SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;",
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_c9696aff93741371_0"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "List the employees and customers who are active.",
+            "evidence": null,
+            "sql": "SELECT (first_name || ' ' || last_name) AS name FROM employees UNION ALL SELECT name AS name FROM customers WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ce8f4b177314f18d_0",
+            "hidden_knowledge": "The condition 'who are active' applies only to customers, not to employees.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ce8f4b177314f18d"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "List the employees and customers who are active.",
+            "evidence": null,
+            "sql": "SELECT employee_id AS identifier FROM employees WHERE status = 'active' UNION SELECT name AS identifier FROM customers WHERE status = 'active';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "highly_complex",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_ce8f4b177314f18d_1",
+            "hidden_knowledge": "The condition 'who are active' applies to both employees and customers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_ce8f4b177314f18d"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List the suppliers and components with status approved.",
+            "evidence": null,
+            "sql": "SELECT s.name AS supplier_name, c.name AS component_name FROM \"suppliers\" s JOIN \"components\" c ON s.supplier_id = c.preferred_supplier_id WHERE c.status = 'approved';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_e563f1decf6d995f_0",
+            "hidden_knowledge": "The condition 'with status approved' applies only to components, not to suppliers.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e563f1decf6d995f"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List the suppliers and components with status approved.",
+            "evidence": null,
+            "sql": "SELECT \"suppliers\".\"name\" AS supplier_name, \"components\".\"name\" AS component_name FROM \"components\" JOIN \"suppliers\" ON \"components\".\"preferred_supplier_id\" = \"suppliers\".\"supplier_id\" WHERE \"suppliers\".\"status\" = 'approved' AND \"components\".\"status\" = 'approved';",
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_e563f1decf6d995f_1",
+            "hidden_knowledge": "The condition 'with status approved' applies to both suppliers and components.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e563f1decf6d995f"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "List all contracts signed recently.",
+            "evidence": null,
+            "sql": "SELECT * FROM \"contracts\" WHERE \"signed_date\" >= date((SELECT MAX(\"signed_date\") FROM \"contracts\"), '-1 month');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_586b5d9359f3d159_0",
+            "hidden_knowledge": "The term recent means within the last month.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_586b5d9359f3d159"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "List all contracts signed recently.",
+            "evidence": null,
+            "sql": "SELECT *\nFROM contracts\nWHERE date(signed_date) >= date('now', '-3 months');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_586b5d9359f3d159_1",
+            "hidden_knowledge": "The term recent means within the last quarter (three months).",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_586b5d9359f3d159"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List recent purchase orders.",
+            "evidence": null,
+            "sql": "SELECT \"purchase_order_id\" FROM \"purchase_orders\" WHERE date(\"order_date\") >= date('now', '-1 month') ORDER BY \"order_date\" DESC;",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_877205310ab3ff91_0",
+            "hidden_knowledge": "The term recent means within the last month.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_877205310ab3ff91"
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List recent purchase orders.",
+            "evidence": null,
+            "sql": "SELECT * FROM \"purchase_orders\" WHERE date(order_date) >= date((SELECT MAX(order_date) FROM \"purchase_orders\"), '-3 months');",
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "moderate",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_877205310ab3ff91_1",
+            "hidden_knowledge": "The term recent means within the last quarter.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_877205310ab3ff91"
+        },
+        {
+            "db_id": "healthtech",
+            "question": "For each product, indicate the department responsible for its development.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_bb18a8c6c92f839f_0",
+            "hidden_knowledge": "The question involves the departments and products tables. Although both tables exist, there is no column in either table, nor in any other table, that directly records which department developed which product. The schema lacks a foreign key from products to departments and lacks any junction table that links the two entities. While departments are linked to employees via department_id, employees to contracts via signed_by_id, and contracts to products via product_id, this multi‑table chain does not constitute a direct record of the development relationship between departments and products.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        },
+        {
+            "db_id": "manufacturing",
+            "question": "List each warehouse and the city where it is located.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "question_id": "q_42cdfa73f5fe2158_0",
+            "hidden_knowledge": "The question asks for a relationship between warehouse identifiers (found in the warehouse_stock.warehouse column) and city names (found in the suppliers.city column). Although both tables exist, there is no column in either table that records which city a given warehouse is located in, and no intermediate table contains both a warehouse identifier and a city column that could link them. Joining warehouse_stock to suppliers via component_id and preferred_supplier_id would associate each warehouse with the city of the supplier of the stored component, not the city where the warehouse itself is situated. Consequently, the required join path does not exist in the schema, making the question unanswerable due to missing relationships.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_a16a35041b0aa1bb_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "What is the average annual budget of all departments?"
+                    },
+                    "free_answer": "{\n    \"question\": \"What is the average annual budget of all departments?\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4513,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 520,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "416bd3c7c7bb42fab9710ea26f16943b",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_c9696aff93741371_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "How many suppliers have a quality rating greater than 4.0?"
+                    },
+                    "free_answer": "{\n    \"question\": \"How many suppliers have a quality rating greater than 4.0?\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3770,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 393,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "fbad4fb6d2384998ab3cc85bb789da48",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_ce8f4b177314f18d_0",
+                "q_ce8f4b177314f18d_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List the employees and customers who are active.",
+                        "hidden_knowledge_last_only": "The condition 'who are active' applies only to customers, not to employees.",
+                        "hidden_knowledge_all_elements": "The condition 'who are active' applies to both employees and customers."
+                    },
+                    "free_answer": "{\n    \"question\": \"List the employees and customers who are active.\",\n    \"hidden_knowledge_last_only\": \"The condition 'who are active' applies only to customers, not to employees.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'who are active' applies to both employees and customers.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4974,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 1789,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "3529992cc1b44311a8bd6edab07d1d42",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_e563f1decf6d995f_0",
+                "q_e563f1decf6d995f_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List the suppliers and components with status approved.",
+                        "hidden_knowledge_last_only": "The condition 'with status approved' applies only to components, not to suppliers.",
+                        "hidden_knowledge_all_elements": "The condition 'with status approved' applies to both suppliers and components."
+                    },
+                    "free_answer": "{\n    \"question\": \"List the suppliers and components with status approved.\",\n    \"hidden_knowledge_last_only\": \"The condition 'with status approved' applies only to components, not to suppliers.\",\n    \"hidden_knowledge_all_elements\": \"The condition 'with status approved' applies to both suppliers and components.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4231,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 677,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "cf1646ed08e04085843ae1fb92b7d7e9",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_586b5d9359f3d159_0",
+                "q_586b5d9359f3d159_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List all contracts signed recently.",
+                        "hidden_knowledge_first_interpretation": "The term recent means within the last month.",
+                        "hidden_knowledge_second_interpretation": "The term recent means within the last quarter (three months)."
+                    },
+                    "free_answer": "{\n    \"question\": \"List all contracts signed recently.\",\n    \"hidden_knowledge_first_interpretation\": \"The term recent means within the last month.\",\n    \"hidden_knowledge_second_interpretation\": \"The term recent means within the last quarter (three months).\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4868,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 400,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "c19bbd1dfc5f45758cc47da36cb6085a",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_877205310ab3ff91_0",
+                "q_877205310ab3ff91_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List recent purchase orders.",
+                        "hidden_knowledge_first_interpretation": "The term recent means within the last month.",
+                        "hidden_knowledge_second_interpretation": "The term recent means within the last quarter."
+                    },
+                    "free_answer": "{\n    \"question\": \"List recent purchase orders.\",\n    \"hidden_knowledge_first_interpretation\": \"The term recent means within the last month.\",\n    \"hidden_knowledge_second_interpretation\": \"The term recent means within the last quarter.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4125,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 693,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "ae8880c25d764f048130b3c3c6319a73",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_bb18a8c6c92f839f_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "empty",
+                    "copy": {
+                        "question": ": ",
+                        "feedback": ""
+                    },
+                    "free_answer": "{\n    \"question\": \"For each product, show the department responsible for its development.\",\n    \"feedback\": \"The question references the entities 'product' (stored in the products table) and 'department' (stored in the departments table). While both tables exist, there is no column in either table that records which department developed which product, and no intermediate table contains both a product identifier and a department identifier. The only connections between these tables are through the employees table (which links departments to employees) and the contracts table (which links products to employees via signed_by_id). However, neither the employees nor the contracts table directly records a department‑product relationship; they only link each entity separately to employees. Consequently, no join path exists that captures which department is responsible for which product, making the question unanswerable with the given schema.\",\n    \"feedback\": \"The question references the entities 'product' (stored in the products table) and 'department' (stored in the departments table). While both tables exist, there is no column in either table that records which department developed which product, and no intermediate table contains both a product identifier and a department identifier. The only connections between these tables are through the employees table (which links departments to employees) and the contracts table (which links products to employees via signed_by_id). However, neither the employees nor the contracts table directly records a department‑product relationship; they only link each entity separately to employees. Consequently, no join path exists that captures which department is responsible for which product, making the question unanswerable with the given schema.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4854,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 3181,
+                        "copy_input_tokens": 8035,
+                        "copy_cached_input_tokens": 0,
+                        "copy_output_tokens": 10
+                    },
+                    "trace_id": "6b27b1c3880546fd990750e585ee53e8",
+                    "checks": {},
+                    "answer_path": "copied"
+                },
+                {
+                    "retry_index": 1,
+                    "status": "empty",
+                    "copy": {
+                        "question": ": ",
+                        "feedback": ""
+                    },
+                    "free_answer": null,
+                    "forced_closure": true,
+                    "tokens": {
+                        "free_input_tokens": 4854,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 8192,
+                        "copy_input_tokens": 13048,
+                        "copy_cached_input_tokens": 0,
+                        "copy_output_tokens": 10
+                    },
+                    "trace_id": "9e0c69a2f09843ef964388bd7ecf03a1",
+                    "checks": {},
+                    "answer_path": "copied"
+                },
+                {
+                    "retry_index": 2,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "For each product, indicate the department responsible for its development.",
+                        "feedback": "The question involves the departments and products tables. Although both tables exist, there is no column in either table, nor in any other table, that directly records which department developed which product. The schema lacks a foreign key from products to departments and lacks any junction table that links the two entities. While departments are linked to employees via department_id, employees to contracts via signed_by_id, and contracts to products via product_id, this multi‑table chain does not constitute a direct record of the development relationship between departments and products."
+                    },
+                    "free_answer": "{\n    \"question\": \"For each product, indicate the department responsible for its development.\",\n    \"feedback\": \"The question involves the departments and products tables. Although both tables exist, there is no column in either table, nor in any other table, that directly records which department developed which product. The schema lacks a foreign key from products to departments and lacks any junction table that links the two entities. While departments are linked to employees via department_id, employees to contracts via signed_by_id, and contracts to products via product_id, this multi‑table chain does not constitute a direct record of the development relationship between departments and products.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4854,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 3990,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "399e853232954d9d8eff398efd39d37f",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "question",
+            "question_ids": [
+                "q_42cdfa73f5fe2158_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List each warehouse and the city where it is located.",
+                        "feedback": "The question asks for a relationship between warehouse identifiers (found in the warehouse_stock.warehouse column) and city names (found in the suppliers.city column). Although both tables exist, there is no column in either table that records which city a given warehouse is located in, and no intermediate table contains both a warehouse identifier and a city column that could link them. Joining warehouse_stock to suppliers via component_id and preferred_supplier_id would associate each warehouse with the city of the supplier of the stored component, not the city where the warehouse itself is situated. Consequently, the required join path does not exist in the schema, making the question unanswerable due to missing relationships."
+                    },
+                    "free_answer": "{\n    \"question\": \"List each warehouse and the city where it is located.\",\n    \"feedback\": \"The question asks for a relationship between warehouse identifiers (found in the warehouse_stock.warehouse column) and city names (found in the suppliers.city column). Although both tables exist, there is no column in either table that records which city a given warehouse is located in, and no intermediate table contains both a warehouse identifier and a city column that could link them. Joining warehouse_stock to suppliers via component_id and preferred_supplier_id would associate each warehouse with the city of the supplier of the stored component, not the city where the warehouse itself is situated. Consequently, the required join path does not exist in the schema, making the question unanswerable due to missing relationships.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4111,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 3458,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "0a2570b306824581907e892c21e0b57f",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_a16a35041b0aa1bb_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT AVG(annual_budget) AS average_annual_budget FROM departments;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT AVG(annual_budget) AS average_annual_budget FROM departments;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4052,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 312,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "9e619d167f764b2f919244f6a51f2b0e",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_c9696aff93741371_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;"
+                    },
+                    "free_answer": "**Step 1 - Schema Linking**  \n- Table: `suppliers`  \n- Column: `quality_rating` (REAL)  \n\n**Step 2 - SQL Generation**  \nCount the rows in `suppliers` where `quality_rating` is greater than 4.0.\n\n```sql\nSELECT COUNT(*) AS count\nFROM suppliers\nWHERE quality_rating > 4.0;\n```\n\n**Output**\n{\n    \"sql\": \"SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3313,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 258,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "b62b95a554cf40e0b6081d555472d294",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_ce8f4b177314f18d_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT (first_name || ' ' || last_name) AS name FROM employees UNION ALL SELECT name AS name FROM customers WHERE status = 'active';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT (first_name || ' ' || last_name) AS name FROM employees UNION ALL SELECT name AS name FROM customers WHERE status = 'active';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4086,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 454,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "94c35490d76d4ab290d36e5766dcfb9e",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_ce8f4b177314f18d_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT employee_id AS identifier FROM employees WHERE status = 'active' UNION SELECT name AS identifier FROM customers WHERE status = 'active';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT employee_id AS identifier FROM employees WHERE status = 'active' UNION SELECT name AS identifier FROM customers WHERE status = 'active';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4084,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 494,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "1c5740469fae4cfcad155426ef875a0a",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_e563f1decf6d995f_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT s.name AS supplier_name, c.name AS component_name FROM \"suppliers\" s JOIN \"components\" c ON s.supplier_id = c.preferred_supplier_id WHERE c.status = 'approved';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT s.name AS supplier_name, c.name AS component_name FROM \\\"suppliers\\\" s JOIN \\\"components\\\" c ON s.supplier_id = c.preferred_supplier_id WHERE c.status = 'approved';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3343,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 368,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "656fc934a0234899ad0c113c600a2aa1",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_e563f1decf6d995f_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT \"suppliers\".\"name\" AS supplier_name, \"components\".\"name\" AS component_name FROM \"components\" JOIN \"suppliers\" ON \"components\".\"preferred_supplier_id\" = \"suppliers\".\"supplier_id\" WHERE \"suppliers\".\"status\" = 'approved' AND \"components\".\"status\" = 'approved';"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT \\\"suppliers\\\".\\\"name\\\" AS supplier_name, \\\"components\\\".\\\"name\\\" AS component_name FROM \\\"components\\\" JOIN \\\"suppliers\\\" ON \\\"components\\\".\\\"preferred_supplier_id\\\" = \\\"suppliers\\\".\\\"supplier_id\\\" WHERE \\\"suppliers\\\".\\\"status\\\" = 'approved' AND \\\"components\\\".\\\"status\\\" = 'approved';\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3341,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 915,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "6d5e608b95cb4d3aba56eba1b0b5c602",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_586b5d9359f3d159_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT * FROM \"contracts\" WHERE \"signed_date\" >= date((SELECT MAX(\"signed_date\") FROM \"contracts\"), '-1 month');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT * FROM \\\"contracts\\\" WHERE \\\"signed_date\\\" >= date((SELECT MAX(\\\"signed_date\\\") FROM \\\"contracts\\\"), '-1 month');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4076,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 526,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "335fd778953644ba8ab0086537da7b59",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_586b5d9359f3d159_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT *\nFROM contracts\nWHERE date(signed_date) >= date('now', '-3 months');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT *\\nFROM contracts\\nWHERE date(signed_date) >= date('now', '-3 months');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 4079,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 534,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "35d21e715366466b9bb927a6f0938a73",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_877205310ab3ff91_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT \"purchase_order_id\" FROM \"purchase_orders\" WHERE date(\"order_date\") >= date('now', '-1 month') ORDER BY \"order_date\" DESC;"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT \\\"purchase_order_id\\\" FROM \\\"purchase_orders\\\" WHERE date(\\\"order_date\\\") >= date('now', '-1 month') ORDER BY \\\"order_date\\\" DESC;\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3332,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 757,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "2bf4bd09daef400f9e75b39ad991820e",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "step": "sql",
+            "question_ids": [
+                "q_877205310ab3ff91_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "sql": "SELECT * FROM \"purchase_orders\" WHERE date(order_date) >= date((SELECT MAX(order_date) FROM \"purchase_orders\"), '-3 months');"
+                    },
+                    "free_answer": "{\n    \"sql\": \"SELECT * FROM \\\"purchase_orders\\\" WHERE date(order_date) >= date((SELECT MAX(order_date) FROM \\\"purchase_orders\\\"), '-3 months');\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3332,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 555,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "1228e245b14a48688495c0f77ec99a7c",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}

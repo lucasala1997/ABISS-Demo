@@ -1,0 +1,249 @@
+{
+    "format_version": 11,
+    "label": "gen_0_gpt-oss-120b_questions",
+    "questions": [
+        {
+            "db_id": "bikeshare_toy",
+            "question": "What is the total number of active stations in Palermo?",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Answerable",
+                "subname": "Without Evidence",
+                "answerable": true,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_b15f5359d50aecc9_0"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the stations and members that are active.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_0",
+            "hidden_knowledge": "The condition that are active applies only to members, not to stations.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "List the stations and members that are active.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Structure Ambiguity",
+                "subname": "Attachment Ambiguity",
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_e9e4c39e7b5dbbf5_1",
+            "hidden_knowledge": "The condition that are active applies to both stations and members.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to see stations with high capacity.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_0",
+            "hidden_knowledge": "The term high capacity means a station whose capacity is greater than or equal to 30 bikes.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "I would like to see stations with high capacity.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Lexical Vagueness",
+                "subname": null,
+                "answerable": false,
+                "solvable": true
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_980597befd130a3b_1",
+            "hidden_knowledge": "The term high capacity means the five stations with the largest capacity values.",
+            "is_solvable": true,
+            "ambiguity_group_id": "amb_980597befd130a3b"
+        },
+        {
+            "db_id": "bikeshare_toy",
+            "question": "For each member, provide the name of the station that is considered the member's home station.",
+            "evidence": null,
+            "sql": null,
+            "category": {
+                "name": "Missing Schema Elements",
+                "subname": "Missing Relationships",
+                "answerable": false,
+                "solvable": false
+            },
+            "question_style": "formal",
+            "question_difficulty": "simple",
+            "requested_difficulty": "simple",
+            "generator_model": "gpt-oss-120b",
+            "question_id": "q_a25f220b285f3345_0",
+            "hidden_knowledge": "The question refers to the entities 'members' (table members) and 'stations' (table stations). While both tables contain a 'city' column, there is no column in either table, nor in any other table, that records which specific station is the home station of a particular member. The city column only indicates the city of residence and the city where the station is located, but it does not establish a one‑to‑one or one‑to‑many link between a member and a particular station. Consequently, there is no join path—no foreign key, no junction table, and no shared identifier that uniquely relates a member to a specific station—so the database cannot answer the question.",
+            "is_solvable": false,
+            "ambiguity_group_id": null
+        }
+    ],
+    "tracking": [],
+    "generation_answers": [
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_b15f5359d50aecc9_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "What is the total number of active stations in Palermo?"
+                    },
+                    "free_answer": "{\n    \"question\": \"What is the total number of active stations in Palermo?\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3471,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 256,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "7b73ecb1569a4ccbaef0cead2ca34665",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_e9e4c39e7b5dbbf5_0",
+                "q_e9e4c39e7b5dbbf5_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "List the stations and members that are active.",
+                        "hidden_knowledge_last_only": "The condition that are active applies only to members, not to stations.",
+                        "hidden_knowledge_all_elements": "The condition that are active applies to both stations and members."
+                    },
+                    "free_answer": "{\n    \"question\": \"List the stations and members that are active.\",\n    \"hidden_knowledge_last_only\": \"The condition that are active applies only to members, not to stations.\",\n    \"hidden_knowledge_all_elements\": \"The condition that are active applies to both stations and members.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3918,
+                        "free_cached_input_tokens": 0,
+                        "free_output_tokens": 572,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "8cdb114210ce44b1bc40d908a2fac74a",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_980597befd130a3b_0",
+                "q_980597befd130a3b_1"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "I would like to see stations with high capacity.",
+                        "hidden_knowledge_first_interpretation": "The term high capacity means a station whose capacity is greater than or equal to 30 bikes.",
+                        "hidden_knowledge_second_interpretation": "The term high capacity means the five stations with the largest capacity values."
+                    },
+                    "free_answer": "{\n    \"question\": \"I would like to see stations with high capacity.\",\n    \"hidden_knowledge_first_interpretation\": \"The term high capacity means a station whose capacity is greater than or equal to 30 bikes.\",\n    \"hidden_knowledge_second_interpretation\": \"The term high capacity means the five stations with the largest capacity values.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3809,
+                        "free_cached_input_tokens": 2736,
+                        "free_output_tokens": 286,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "78fa6e392f7c4a86b7c7aad2087acb28",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        },
+        {
+            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "step": "question",
+            "question_ids": [
+                "q_a25f220b285f3345_0"
+            ],
+            "tries": [
+                {
+                    "retry_index": 0,
+                    "status": "accepted",
+                    "copy": {
+                        "question": "For each member, provide the name of the station that is considered the member's home station.",
+                        "feedback": "The question refers to the entities 'members' (table members) and 'stations' (table stations). While both tables contain a 'city' column, there is no column in either table, nor in any other table, that records which specific station is the home station of a particular member. The city column only indicates the city of residence and the city where the station is located, but it does not establish a one‑to‑one or one‑to‑many link between a member and a particular station. Consequently, there is no join path—no foreign key, no junction table, and no shared identifier that uniquely relates a member to a specific station—so the database cannot answer the question."
+                    },
+                    "free_answer": "{\n    \"question\": \"For each member, provide the name of the station that is considered the member's home station.\",\n    \"feedback\": \"The question refers to the entities 'members' (table members) and 'stations' (table stations). While both tables contain a 'city' column, there is no column in either table, nor in any other table, that records which specific station is the home station of a particular member. The city column only indicates the city of residence and the city where the station is located, but it does not establish a one‑to‑one or one‑to‑many link between a member and a particular station. Consequently, there is no join path—no foreign key, no junction table, and no shared identifier that uniquely relates a member to a specific station—so the database cannot answer the question.\"\n}",
+                    "forced_closure": false,
+                    "tokens": {
+                        "free_input_tokens": 3812,
+                        "free_cached_input_tokens": 2736,
+                        "free_output_tokens": 878,
+                        "copy_input_tokens": 0,
+                        "copy_cached_input_tokens": null,
+                        "copy_output_tokens": 0
+                    },
+                    "trace_id": "64e8d2719c904395aab4864b1d129970",
+                    "checks": {},
+                    "answer_path": "stated"
+                }
+            ]
+        }
+    ]
+}
