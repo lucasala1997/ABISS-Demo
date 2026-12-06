@@ -1,0 +1,37 @@
+# The interactive benchmark on ABISS-BIRD, as in the paper.
+#
+# The settings that define a benchmark run, and so decide whether two runs can share a
+# table. The machine file gives the paths, the parallelism and the batch sizes
+# (configs/machine.example.toml), and each launch names its systems, questions and outputs:
+#
+#   python do_interaction.py --config configs/paper/benchmark_bird.toml \
+#       --machine my_machine.toml --question_path <questions.json> \
+#       --system_models <model> --output_paths <result.json> \
+#       --intermediate_results_folder <run>/intermediate
+#
+# Each key is an option of do_interaction.py, and a flag replaces its value. The launchers in
+# scripts/benchmark/ run this file with the machine file.
+kind = "benchmark"
+description = "ABISS benchmark, BIRD: three-model simulated user, all four category uses"
+
+[protocol]
+db_name = "bird_dev"
+# The simulated-user council, which also grades the feedback. With models_dir in the
+# machine file, each name is a folder there.
+model_names = ["gpt-oss-120b", "Qwen3.5-122B-A10B-FP8", "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"]
+# At most three clarification questions before the final turn
+max_steps = 3
+# The validated pool is balanced by subcategory, with a fixed seed, before the run
+balanced = true
+balance_by = "category"
+category_uses = ["ground_truth", "predicted", "no_category", "no_taxonomy"]
+# Budgets of the free answer, reasoning included, and the allowance of the copy into JSON
+system_max_tokens = 8192
+council_max_tokens = 8192
+copy_max_tokens = 2048
+# Base seed of every request
+seed = 42
+# The sampling values of the council and the graders, written out from the models' own
+# files and, for Qwen3.5, from its model card (configs/README.md). A tested system on
+# vLLM takes this file too, unless --system_sampling_overrides names its own
+sampling_overrides = "../sampling.json"

@@ -1,0 +1,38 @@
+# The question generation of ABISS-BIRD, as in the paper.
+#
+# The settings that define the generation run. The machine file gives the paths and the
+# parallelism (configs/machine.example.toml), and each launch gives its own output paths:
+#
+#   python do_question_generation.py --config configs/paper/generation_bird.toml \
+#       --machine my_machine.toml \
+#       --intermediate_results_folder <run>/intermediate --output_path <run>/questions.json
+#
+# Each key is an option of do_question_generation.py, and a flag replaces its value.
+# scripts/generation/run_three_model_generation.sh runs this file.
+kind = "generation"
+description = "ABISS generation, BIRD: three-model council, one sample per recipe"
+
+[protocol]
+db_name = "bird_dev"
+# The 11 databases of the dataset
+db_ids = [
+    "california_schools", "card_games", "codebase_community", "debit_card_specializing",
+    "european_football_2", "financial", "formula_1", "student_club", "superhero",
+    "thrombosis_prediction", "toxicology",
+]
+# The council writes the candidates and validates them. A writer's own vote is recorded but
+# never counted. With models_dir in the machine file, each name is a folder there.
+model_names = ["gpt-oss-120b", "Qwen3.5-122B-A10B-FP8", "NVIDIA-Nemotron-3-Super-120B-A12B-FP8"]
+# One candidate per model and recipe (subcategory, style, difficulty and database)
+n_samples = 1
+# The three styles; every category and every difficulty is used
+styles = ["formal", "colloquial", "interrogative"]
+# Base seed of every request and of Python's random module
+seed = 42
+# Budgets of the free answer, reasoning included, and the allowance of the copy into JSON
+generator_max_tokens = 8192
+validator_max_tokens = 8192
+copy_max_tokens = 2048
+# The sampling values of every model, written out from the models' own files and, for
+# Qwen3.5, from its model card (configs/README.md)
+sampling_overrides = "../sampling.json"

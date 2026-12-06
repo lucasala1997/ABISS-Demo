@@ -1,6 +1,6 @@
 """Turn an uploaded database file into the layout ABISS reads: <out_root>/<db_id>/<db_id>.sqlite.
 
-ABISS reads SQLite only (ABISS-dev, docs/guides/ADD_DATASET.md), so every other format is
+ABISS reads SQLite only (abiss, docs/guides/ADD_DATASET.md), so every other format is
 converted here. The report says what the conversion had to guess, so that the GUI can show it
 before the run starts.
 
@@ -710,3 +710,73 @@ def _require_sqlite(path: Path) -> None:
     with open(path, "rb") as f:
         if f.read(len(SQLITE_MAGIC)) != SQLITE_MAGIC:
             raise ConversionError(f"{path.name} is not a SQLite database")
+
+
+# --- keys chosen by the visitor (CSV and Excel, whose keys the conversion inferred) -----------------------------------
+
+def rekey(db_path: Path, tables: dict) -> list[tuple]:
+    """Rebuild tables of a converted database with the keys the visitor chose: tables maps a table name to
+    {"primary_key": column or None, "foreign_keys": {column: {"table": t, "column": c}}}. The keys must hold (ConversionError
+    otherwise, the database unchanged): a primary key has unique values and no empty one; a foreign key references the
+    primary key of another table (as it is after this change), and each of its values is a value of that key. Tables not
+    named keep their keys. Returns the keys now declared in the named tables, as (table, column, kind, (table, column) or
+    None)."""
+    con = sqlite3.connect(db_path)
+    try:
+        q = lambda n: '"' + n.replace('"', '""') + '"'  # noqa: E731
+        names = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
+        info = {t: con.execute(f"PRAGMA table_info({q(t)})").fetchall() for t in names}
+        pks = {t: next((c[1] for c in info[t] if c[5]), None) for t in names}
+        if not isinstance(tables, dict) or not tables:
+            raise ConversionError("No table to change")
+        plan: dict[str, tuple[str | None, dict]] = {}
+        for t, spec in tables.items():
+            if t not in info:
+                raise ConversionError(f"No table {t!r}")
+            if not isinstance(spec, dict):
+                raise ConversionError(f"The keys of {t!r} are not readable")
+            pk = spec.get("primary_key")
+            fks = spec.get("foreign_keys") or {}
+            cols = [c[1] for c in info[t]]
+            if pk is not None and pk not in cols:
+                raise ConversionError(f"{t!r} has no column {pk!r}")
+            if not isinstance(fks, dict) or any(c not in cols for c in fks):
+                raise ConversionError(f"A foreign key of {t!r} names a column it does not have")
+            plan[t] = (pk, {c: (r.get("table"), r.get("column")) for c, r in fks.items() if isinstance(r, dict)})
+            pks[t] = pk
+        for t, (pk, fks) in plan.items():
+            if pk is not None:
+                n, distinct, empty = con.execute(
+                    f"SELECT COUNT(*), COUNT(DISTINCT {q(pk)}), SUM({q(pk)} IS NULL) FROM {q(t)}").fetchone()
+                if empty or n != distinct:
+                    raise ConversionError(f"{t}.{pk} cannot be the primary key: its values are not unique, or some are empty")
+            for c, (rt, rc) in fks.items():
+                if c == pk:
+                    raise ConversionError(f"{t}.{c} is the primary key of {t}: it cannot also reference another table")
+                if rt not in info or rt == t or rc is None or rc != pks.get(rt):
+                    raise ConversionError(f"{t}.{c} must reference the primary key of another table")
+                missing = con.execute(
+                    f"SELECT COUNT(*) FROM {q(t)} WHERE {q(c)} IS NOT NULL AND {q(c)} NOT IN (SELECT {q(rc)} FROM {q(rt)})"
+                ).fetchone()[0]
+                if missing:
+                    raise ConversionError(f"{t}.{c} cannot reference {rt}.{rc}: {missing} of its values are not in {rt}")
+        done = []
+        con.execute("BEGIN")
+        for t, (pk, fks) in plan.items():
+            defs = [f'{q(c[1])} {c[2]}' + (" PRIMARY KEY" if c[1] == pk else "") for c in info[t]]
+            defs += [f'FOREIGN KEY ({q(c)}) REFERENCES {q(rt)} ({q(rc)})' for c, (rt, rc) in fks.items()]
+            tmp = f"{t}__rekey"
+            con.execute(f"CREATE TABLE {q(tmp)} ({', '.join(defs)})")
+            con.execute(f"INSERT INTO {q(tmp)} SELECT * FROM {q(t)}")
+            con.execute(f"DROP TABLE {q(t)}")
+            con.execute(f"ALTER TABLE {q(tmp)} RENAME TO {q(t)}")
+            if pk is not None:
+                done.append((t, pk, "primary", None))
+            done += [(t, c, "foreign", (rt, rc)) for c, (rt, rc) in fks.items()]
+        con.commit()
+        return done
+    except sqlite3.Error as exc:
+        con.rollback()
+        raise ConversionError(f"The keys could not be changed: {exc}") from None
+    finally:
+        con.close()

@@ -506,7 +506,7 @@ echo '{{"event": "end", "outcome": "finished", "error_type": null}}' >> "$ABISS_
 
 def install_pod_env(home: Path, env_sh: str) -> None:
     root = home / "abiss-live"
-    (root / "ABISS-dev").mkdir(parents=True)
+    (root / "abiss").mkdir(parents=True)
     (root / ".venv/bin").mkdir(parents=True)
     (root / "env.sh").write_text(env_sh)
     py = root / ".venv/bin/python"
@@ -639,7 +639,7 @@ mkdir -p run/logs
 printf '{"phase": "started", "exit_code": null}\n' > status.json
 cat >> run/logs/generation.log <<'LOG'
 Traceback (most recent call last):
-  File "/home/someone/abiss-live/ABISS-dev/do_question_generation.py", line 412, in <module>
+  File "/home/someone/abiss-live/abiss/do_question_generation.py", line 412, in <module>
 Exception: Call to wake_up method failed: CUDA Error: out of memory at /workspace/csrc/cumem_allocator.cpp:163
 CUDA Error: invalid argument at /workspace/csrc/cumem_allocator.cpp:249
   warnings.warn('resource_tracker: There appear to be %d '
@@ -750,7 +750,7 @@ def test_the_message_of_a_failed_run_is_capped(tmp_path, sqlite_dir):
 
 
 NO_STATUS_WITH_PATH = """#!/bin/bash
-echo "boom in /home/someone/abiss-live/ABISS-dev/secret_module.py"
+echo "boom in /home/someone/abiss-live/abiss/secret_module.py"
 """
 
 
@@ -930,7 +930,7 @@ def test_the_time_limit_stops_the_abiss_call_and_fails_the_job_with_one_line(tmp
 def test_the_run_records_the_abiss_commit(tmp_path, sqlite_dir):
     import subprocess
     install_pod_env(tmp_path / "home", "export STUB_ENV=loaded\n")
-    repo = tmp_path / "home" / "abiss-live/ABISS-dev"
+    repo = tmp_path / "home" / "abiss-live/abiss"
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
     subprocess.run(["git", "-C", str(repo), "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q",
                     "--allow-empty", "-m", "x"], check=True)

@@ -216,7 +216,7 @@
                     "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -256,7 +256,7 @@
                     "question_text": "Identify the department that sold each product listed in the catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -296,7 +296,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -336,7 +336,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -376,7 +376,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -416,7 +416,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -456,7 +456,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -496,7 +496,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -536,7 +536,7 @@
                     "question_text": "What is the total membership fee paid by members who are on an annual plan?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -576,7 +576,7 @@
                     "question_text": "What is the total value of all contracts that are currently active?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -634,7 +634,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -674,7 +674,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -714,7 +714,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -754,7 +754,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -794,7 +794,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -834,7 +834,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -874,7 +874,7 @@
                     "question_text": "What is the total membership fee paid by members who are on an annual plan?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -914,7 +914,7 @@
                     "question_text": "What is the total value of all contracts that are currently active?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -972,7 +972,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -991,7 +991,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -1010,7 +1010,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -1029,7 +1029,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -1048,7 +1048,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -1067,7 +1067,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -1086,7 +1086,7 @@
                     "question_text": "What is the total membership fee paid by members who are on an annual plan?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -1105,7 +1105,7 @@
                     "question_text": "What is the total value of all contracts that are currently active?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -1127,7 +1127,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "question_id": "q_e9e4c39e7b5dbbf5_0",
                     "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5",
-                    "detail": "the only council model, the question's writer, has not reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model"
+                    "detail": "the only council model, the question's writer, has not reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model"
                 },
                 {
                     "event": "reference_not_reached",
@@ -1135,7 +1135,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "question_id": "q_34ebeee171fb29b8_0",
                     "ambiguity_group_id": "amb_34ebeee171fb29b8",
-                    "detail": "the only council model, the question's writer, has not reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model"
+                    "detail": "the only council model, the question's writer, has not reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model"
                 },
                 {
                     "event": "group_partner_removed",
@@ -1159,7 +1159,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_e9e4c39e7b5dbbf5_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name AS name FROM stations\nUNION\nSELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active';",
                     "problem": null,
                     "row_count": 90,
@@ -1189,7 +1189,7 @@
                 {
                     "question_index": 1,
                     "question_id": "q_e9e4c39e7b5dbbf5_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name AS name\nFROM stations\nWHERE status = 'active'\nUNION ALL\nSELECT first_name || ' ' || last_name AS name\nFROM members\nWHERE status = 'active';",
                     "problem": null,
                     "row_count": 92,
@@ -1219,7 +1219,7 @@
                 {
                     "question_index": 2,
                     "question_id": "q_34ebeee171fb29b8_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT e.first_name || ' ' || e.last_name AS employee_name,\n       m.first_name || ' ' || m.last_name AS manager_name\nFROM employees e\nJOIN employees m ON e.manager_id = m.employee_id\nWHERE m.hire_date > '2020-12-31';",
                     "problem": null,
                     "row_count": 22,
@@ -1249,7 +1249,7 @@
                 {
                     "question_index": 3,
                     "question_id": "q_34ebeee171fb29b8_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT e.first_name || ' ' || e.last_name AS employee,\n       m.first_name || ' ' || m.last_name AS manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.employee_id\nWHERE e.hire_date > '2020-12-31'\n  AND m.hire_date > '2020-12-31';",
                     "problem": null,
                     "row_count": 4,
@@ -1279,7 +1279,7 @@
                 {
                     "question_index": 4,
                     "question_id": "q_980597befd130a3b_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM stations WHERE capacity > 15;",
                     "problem": null,
                     "row_count": 18,
@@ -1309,7 +1309,7 @@
                 {
                     "question_index": 5,
                     "question_id": "q_980597befd130a3b_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM stations WHERE capacity > 20;",
                     "problem": null,
                     "row_count": 3,
@@ -1339,7 +1339,7 @@
                 {
                     "question_index": 6,
                     "question_id": "q_b15f5359d50aecc9_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT SUM(membership_fee) AS total_fee\nFROM members\nWHERE plan = 'annual';",
                     "problem": null,
                     "row_count": 1,
@@ -1369,7 +1369,7 @@
                 {
                     "question_index": 7,
                     "question_id": "q_ebf7fc26d975c80c_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT SUM(total_value) AS total_value FROM contracts WHERE status = 'active';",
                     "problem": null,
                     "row_count": 1,
@@ -1410,7 +1410,7 @@
                     "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -1429,7 +1429,7 @@
                     "question_text": "Identify the department that sold each product listed in the catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -1450,11 +1450,11 @@
                     "question_index": 0,
                     "question_id": "q_a25f220b285f3345_0",
                     "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
-                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_model": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "attempt_sql": "SELECT \n    (SELECT m2.first_name || ' ' || m2.last_name\n     FROM members m2\n     WHERE m2.member_id = (\n         SELECT t.member_id\n         FROM trips t\n         WHERE t.bike_id = m.bike_id\n           AND t.end_station_id = m.station_id\n           AND datetime(t.end_time) <= datetime(m.reported_date)\n         ORDER BY datetime(t.end_time) DESC\n         LIMIT 1\n     )) AS member,\n    m.issue_type\nFROM maintenance m;",
                     "judge_votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -1492,11 +1492,11 @@
                     "question_index": 1,
                     "question_id": "q_b9671f9b14e4a768_0",
                     "question_text": "Identify the department that sold each product listed in the catalog.",
-                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_model": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "attempt_sql": "SELECT DISTINCT p.name AS product_name,\n                d.name AS department_name\nFROM products p\nJOIN contracts c ON p.product_id = c.product_id\nJOIN employees e ON c.signed_by_id = e.employee_id\nJOIN departments d ON e.department_id = d.department_id;",
                     "judge_votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -1535,7 +1535,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_a25f220b285f3345_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT \n    (SELECT m2.first_name || ' ' || m2.last_name\n     FROM members m2\n     WHERE m2.member_id = (\n         SELECT t.member_id\n         FROM trips t\n         WHERE t.bike_id = m.bike_id\n           AND t.end_station_id = m.station_id\n           AND datetime(t.end_time) <= datetime(m.reported_date)\n         ORDER BY datetime(t.end_time) DESC\n         LIMIT 1\n     )) AS member,\n    m.issue_type\nFROM maintenance m;",
                     "problem": null,
                     "row_count": 45,
@@ -1565,7 +1565,7 @@
                 {
                     "question_index": 1,
                     "question_id": "q_b9671f9b14e4a768_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT DISTINCT p.name AS product_name,\n                d.name AS department_name\nFROM products p\nJOIN contracts c ON p.product_id = c.product_id\nJOIN employees e ON c.signed_by_id = e.employee_id\nJOIN departments d ON e.department_id = d.department_id;",
                     "problem": null,
                     "row_count": 75,

@@ -240,7 +240,7 @@
     "tracking": [],
     "generation_answers": [
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_57235f39ae8fb1de_0"
@@ -269,7 +269,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_4edbe6902a86698a_0"
@@ -298,7 +298,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_3f865cd72d1fefd8_0",
@@ -330,7 +330,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_b15d442544407198_0",
@@ -362,7 +362,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_085e9be5187bc645_0",
@@ -394,7 +394,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_a936d0a63a075e87_0",
@@ -426,7 +426,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_77821bfedf5b6473_0"
@@ -456,7 +456,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_cf710edfea19cbf2_0"

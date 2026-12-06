@@ -1,7 +1,7 @@
-models_dir = "/home/luca-sala/abiss-live/models"
+models_dir = "/home/abiss-pod/abiss-live/models"
 
 [databases]
-uploaded = "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/db"
+uploaded = "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/db"
 
 [generation]
 tensor_parallel_size = 2

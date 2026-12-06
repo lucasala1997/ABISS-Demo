@@ -1,0 +1,19 @@
+{
+ "read_on": "2026-11-15",
+ "unit": "USD per million tokens",
+ "note": "Open models: the most common provider price listed on OpenRouter's model page (range in 'range'); providers do not list a cached-input price for these models, so cached input is charged at the full input price. Frontier models: the providers' own pricing pages; 'cached' is the cache-hit price.",
+ "open_models": {
+  "gpt-oss-120b": {"input": 0.15, "output": 0.60, "range": "input 0.03-0.35, output 0.08-0.95", "source": "https://openrouter.ai/openai/gpt-oss-120b"},
+  "Qwen3.5-122B-A10B-FP8": {"input": 0.26, "output": 2.08, "range": "input 0.26-0.40, output 2.08-3.20", "source": "https://openrouter.ai/qwen/qwen3.5-122b-a10b"},
+  "NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {"input": 0.08, "output": 0.45, "range": "input 0.06-0.1125, output 0.32-0.60 (no price repeats; DekaLLM's middle listing used)", "source": "https://openrouter.ai/nvidia/nemotron-3-super-120b-a12b"}
+ },
+ "frontier_models": {
+  "Claude Opus 5.5": {"input": 4.0, "cached": 0.20, "output": 20.0, "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+  "Claude Sonnet 5.5": {"input": 2.0, "cached": 0.10, "output": 10.0, "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
+  "Claude Haiku 5.5": {"input": 0.10, "cached": 0.01, "output": 0.50, "source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts up to 100,000 tokens)"},
+  "GPT-6.1 Sol": {"input": 2.0, "cached": 0.10, "output": 10.0, "source": "https://developers.openai.com/api/docs/pricing"},
+  "GPT-6 Luna": {"input": 0.10, "cached": 0.01, "output": 0.50, "source": "https://developers.openai.com/api/docs/pricing"}
+ },
+ "anthropic_batch_discount": "50 percent on input and output (Batch API), same page",
+ "gpu_hour": {"H200": {"typical": 5.99, "range": "3.85-10.85", "source": "Together AI on-demand H200 (together.ai/nvidia-h200); range from thundercompute.com H200 price comparison, reviewed November 2026"}}
+}

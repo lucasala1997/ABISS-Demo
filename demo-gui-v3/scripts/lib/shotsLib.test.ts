@@ -11,7 +11,7 @@ describe('ptOf', () => {
 describe('PAPER_SHOTS', () => {
   it('asks for the two figures of the v2 paper, one column and one page wide, with their smallest text size', () => {
     expect(PAPER_SHOTS.map((s) => [s.name, s.widthCss, s.widthPt, s.minPt])).toEqual([
-      ['stage6-information-sufficiency', 600, 252, 5.8],
+      ['stage6-information-sufficiency', 600, 252, 7],
       ['four-modes-interpretation1', 1200, 516, 6],
     ])
   })

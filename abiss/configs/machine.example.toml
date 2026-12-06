@@ -1,0 +1,61 @@
+# Template of a machine file: copy it, replace every __SET_ME__ and pass the copy with
+# --machine. It holds what differs between machines and never changes a run's protocol:
+# paths, parallelism and batch sizes. A flag on the command line replaces any value here.
+# The values below are those of the paper's runs on two H200 GPUs.
+
+# Folder with one subfolder per model. A bare model name of a protocol file, such as
+# "gpt-oss-120b", becomes <models_dir>/gpt-oss-120b. Without models_dir, the names stay as
+# they are, so they must be local folders or Hugging Face ids. A relative path is read from
+# this file's folder.
+models_dir = "__SET_ME__"
+
+# The database root of each dataset, by --db_name: <root>/<db_id>/<db_id>.sqlite.
+# For Spider, use the folder with all test databases (see docs/guides/ADD_DATASET.md).
+[databases]
+bird_dev = "__SET_ME__"
+spider_test = "__SET_ME__"
+
+[generation]
+tensor_parallel_size = 2
+verbose = true
+# vLLM's sleep mode: keep each model's engine between uses instead of starting it again.
+# 1 keeps the weights in pinned host memory, with each engine's CUDA graph pools. 2 reads the
+# weights again from the model files, which works only for BF16 models. docs/REPRODUCIBILITY.md
+# gives the host memory and the measurements. Leave it out to
+# start each engine again at every use. With a level, a GPU share below 0.9 leaves room for
+# the sleeping engines, which keep a few GiB on each GPU.
+sleep_level = 1
+gpu_memory_utilization = 0.85
+# Engine settings of this machine by model folder name, which replace the model's entry in
+# MODEL_ENGINE_SETTINGS (utils/model_configs.py), for example
+# {"Qwen3.5-122B-A10B-FP8": {"gpu_memory_utilization": 0.97, "max_num_seqs": 32}} for one GPU.
+# A relative path is read from this file's folder.
+# engine_overrides = "engine_overrides.json"
+
+[benchmark]
+tensor_parallel_size = 2
+# Prompts per batch sent to a system's engine or to a council member's engine, and
+# conversations per call of the simulated user. The engines queue what they cannot take at once.
+system_max_batch_size = 1024
+council_max_batch_size = 1024
+user_chunk_size = 1024
+verbose = true
+# vLLM's sleep mode for the council's and the tested systems' engines, as sleep_level above.
+# Level 1 needs host memory for the weights of every engine that sleeps. The paper's runs set
+# council_sleep_level = 1 for every group of tested systems, and system_sleep_level and
+# gpu_memory_utilization by group: 1 and 0.85 for the council's own models as tested systems,
+# no sleep and 0.85 for Qwen3.8-Flash, 2 and 0.75 for the five smaller systems (all BF16), and
+# 0.85 for a system behind an API, which takes no GPU.
+# council_sleep_level = 1
+# system_sleep_level = 2
+# Share of each GPU that a running engine takes (default: each engine's own 0.9). With sleep
+# levels, leave room for the sleeping engines, which keep a few GiB on each GPU.
+# gpu_memory_utilization = 0.85
+# Engine settings of this machine by model folder name, as engine_overrides above
+# engine_overrides = "engine_overrides.json"
+# Transport settings of tested systems behind a server (docs/guides/API_BACKENDS.md), used only with an
+# API backend: --system_backend openai_compatible, openai or anthropic. For openai and anthropic,
+# the provider's SDK (requirements-api.txt) applies the time limit and the retries
+# api_timeout = 600.0
+# api_max_retries = 3
+# api_max_concurrency = 8

@@ -9,13 +9,13 @@ import { Segmented } from './ui'
 import { cx } from './styles'
 
 export interface CardBadge {
-  tone: 'ok' | 'ko' | 'none'
+  tone: 'ok' | 'ko' | 'wait' | 'none'
   text: string
 }
 
 const CARD_W = 248
 const GAP = 10
-const TONE = { ok: 'border-answerable bg-answerable-soft text-answerable', ko: 'border-fail bg-fail-soft text-fail', none: 'border-line bg-surface-2 text-ink-3' }
+const TONE = { ok: 'border-answerable bg-answerable-soft text-answerable', ko: 'border-fail bg-fail-soft text-fail', wait: 'border-ambiguous bg-ambiguous-soft text-ink-2', none: 'border-line bg-surface-2 text-ink-3' }
 
 function Badges({ badges }: { badges: CardBadge[] }) {
   return (
@@ -65,7 +65,7 @@ export function QuestionCards({
   filter?: boolean
 }) {
   const d = useData()
-  const [show, setShow] = useState<'all' | 'accepted' | 'rejected'>('all')
+  const [show, setShow] = useState<'all' | 'accepted' | 'rejected' | 'pending'>('all')
   const [start, setStart] = useState(0)
   const [perPage, setPerPage] = useState(4)
   const [open, setOpen] = useState(false)
@@ -124,6 +124,7 @@ export function QuestionCards({
               { value: 'all', label: 'all' },
               { value: 'accepted', label: 'accepted' },
               { value: 'rejected', label: 'rejected' },
+              ...(rows.some((r) => r.outcome === 'pending') ? [{ value: 'pending' as const, label: 'in validation' }] : []),
             ]}
           />
         )}
@@ -183,7 +184,13 @@ export function QuestionCards({
 }
 
 function QuestionCard({ row, selected, onSelect, badges, track }: { row: QuestionIndexRow; selected: boolean; onSelect: (id: string) => void; badges: CardBadge[]; track?: boolean }): ReactNode {
-  const tint = track ? (row.outcome === 'accepted' ? 'border-answerable bg-answerable-soft/70' : 'border-fail bg-fail-soft/70') : 'border-line bg-surface'
+  const tint = track
+    ? row.outcome === 'accepted'
+      ? 'border-answerable bg-answerable-soft/70'
+      : row.outcome === 'pending'
+        ? 'border-ambiguous border-dashed bg-ambiguous-soft/60'
+        : 'border-fail bg-fail-soft/70'
+    : 'border-line bg-surface'
   return (
     <button
       onClick={() => onSelect(row.id)}

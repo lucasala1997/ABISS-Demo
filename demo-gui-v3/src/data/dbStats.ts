@@ -121,28 +121,74 @@ export const subcategoryTarget = (sel: Pick<Selection, 'collection' | 'db' | 'ge
   generator: 'any',
 })
 
+/** The council a collection's run recorded (collections[].council: the lighter council of the booth), or undefined: the paper's. */
+export const recordedCouncil = (d: Pick<DemoData, 'collections'>, collection: string): string[] | undefined => d.collections?.find((c) => c.id === collection)?.council
+
+/** The council of a collection: the one its run recorded, else the paper's (models.council). */
+export const councilOf = (d: Pick<DemoData, 'collections' | 'models'>, collection: string): string[] => recordedCouncil(d, collection) ?? d.models.council
+
 /** M5: the note of a database whose candidates one model wrote (an upload in the live mode, or one model in process):
- * that model was the whole council, so it also judged its own questions. Null for the paper's three-model council. */
-export function councilNote(collection: string, byWriter: DbStats['byWriter'], upload = collection === 'Uploaded'): string | null {
+ * that model was the whole council, so it also judged its own questions. Null for the paper's three-model council, and
+ * for a writer of a larger council the collection recorded (a run at work whose other writers have not finished). */
+export function councilNote(collection: string, byWriter: DbStats['byWriter'], upload = collection === 'Uploaded', council?: string[]): string | null {
   const models = byWriter.filter((w) => w.model !== null)
-  return upload && models.length === 1 ? 'Made by one model that also judged its questions' : null
+  if (!upload || models.length !== 1) return null
+  return council && council.length > 1 && council.includes(models[0].model!) ? null : 'Made by one model that also judged its questions'
 }
 
+export interface CouncilLabel {
+  label: string
+  /** the members, or null: the paper's council (models.council) */
+  models: string[] | null
+}
+
+const sameMembers = (a: string[], b: string[]) => a.length === b.length && a.every((m) => b.includes(m))
+const named = (models: string[]): CouncilLabel => ({ label: models.length === 1 ? `${models[0]} alone` : `council · ${models.length} LLMs`, models })
+
 /**
- * The council as the sentence of Generate & Validate names it. A database an upload made with one model (councilNote) was
- * judged by that model alone; otherwise the paper's council of `size` LLMs. "All databases" of Uploaded names the model when
- * every database has the same one, and says "varies by database" when the councils differ. upload: the collection was
- * uploaded at the booth (Uploaded, or an uploaded collection of several databases).
+ * The council as the sentence of Generate & Validate names it. paper: the paper's council (models.council). council: the
+ * one the collection's run recorded (recordedCouncil), when it is not the paper's: it is named with its members. An upload
+ * (Uploaded, or an uploaded collection of several databases) holds the databases of several runs, so each database is
+ * named by its writers: those of the recorded council take its name; one model alone (councilNote) judged its questions
+ * alone; writers outside the paper's council are their own council. "All databases" names the council every database
+ * shares, and says "varies by database" when they differ.
  */
-export function councilLabel(index: QuestionIndexRow[], collection: string, dbId: string, size: number, upload = collection === 'Uploaded'): { label: string; models: string[] | null } {
-  const paper = { label: `council · ${size} LLMs`, models: null }
-  if (!upload) return paper
+export function councilLabel(index: QuestionIndexRow[], collection: string, dbId: string, paper: string[], opts: { upload?: boolean; council?: string[] } = {}): CouncilLabel {
+  const { upload = collection === 'Uploaded' } = opts
+  const own = opts.council && !sameMembers(opts.council, paper) ? opts.council : null
+  const paperLabel: CouncilLabel = { label: `council · ${paper.length} LLMs`, models: null }
+  if (!upload) return own ? named(own) : paperLabel
   const rows = index.filter((r) => r.collection === collection && r.run !== 'legacy')
   const writers = (db: string) => [...new Set(rows.filter((r) => db === 'all' || r.db_id === db).map((r) => r.generator_model))].filter((m): m is string => m !== null)
-  const w = writers(dbId)
-  if (w.length === 1) return { label: `${w[0]} alone`, models: w }
-  if (dbId === 'all' && new Set(rows.map((r) => r.db_id)).size > 1) return { label: 'council · varies by database', models: null }
-  return paper
+  const ofWriters = (w: string[]): CouncilLabel => {
+    if (own && w.every((m) => own.includes(m))) return named(own)
+    if (w.length === 1) return named(w)
+    if (w.length > 1 && !w.every((m) => paper.includes(m))) return named(w)
+    return paperLabel
+  }
+  if (dbId !== 'all') return ofWriters(writers(dbId))
+  const each = [...new Set(rows.map((r) => r.db_id))].map((db) => ofWriters(writers(db)))
+  if (each.length > 1 && !each.every((x) => x.label === each[0].label && sameMembers(x.models ?? paper, each[0].models ?? paper)))
+    return { label: 'council · varies by database', models: null }
+  return each[0] ?? ofWriters([])
+}
+
+/** The options of the council menu: the council first, then its members (in this run), then the other models (not in this run). */
+export function councilMenu(d: Pick<DemoData, 'models' | 'collections' | 'question_index'>, sel?: { collection: string; db: string }) {
+  const paper = d.models.council
+  const { label, models } = sel
+    ? councilLabel(d.question_index ?? [], sel.collection, sel.db, paper, { upload: d.collections?.find((c) => c.id === sel.collection)?.status === 'upload', council: recordedCouncil(d, sel.collection) })
+    : { label: `council · ${paper.length} LLMs`, models: null }
+  const members = models ?? paper
+  return {
+    label,
+    members,
+    options: [
+      { value: 'council', label, count: 0, disabled: false, note: '' },
+      ...members.map((m) => ({ value: m, label: m, count: 0, disabled: true, note: 'in this run' })),
+      ...d.models.agents.filter((a) => !members.includes(a.name)).map((a) => ({ value: a.name, label: a.name, count: 0, disabled: true, note: 'not in this run' })),
+    ],
+  }
 }
 
 /** A row of the database table of a collection: its tables, the candidates written and those accepted. */

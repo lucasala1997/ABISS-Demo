@@ -100,4 +100,5 @@ export const dbLabel = (d: DemoData, id: string) => (d.databases ?? []).find((x)
 
 export const agentById = (d: DemoData, id: string) => d.models.agents.find((a) => a.id === id)
 
-export const shortModel = (name: string) => name.replace(/-Instruct.*$|-IT$|-FP8$/i, '').replace(/^NVIDIA-/, '')
+export const shortModel = (name: string) =>
+  name.replace(/-Instruct.*$|-IT$|-FP8$/i, '').replace(/^NVIDIA-/, '').replace(/^claude-haiku-(\d+)-(\d+)$/i, 'Claude Haiku $1.$2')

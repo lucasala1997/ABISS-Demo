@@ -1,4 +1,4 @@
-import type { ApiResult, SchemaTable, ScriptPreview, UploadReport } from './api'
+import type { ApiResult, KeysSpec, SchemaTable, ScriptPreview, UploadReport } from './api'
 import type { Job } from './jobs'
 
 /* The logic of the upload dialog that does not need React: the count line, the run.sh editor, the start. */
@@ -54,4 +54,42 @@ export async function startGeneration(deps: StartDeps): Promise<ApiResult<Job>> 
   if (r.ok) deps.refresh()
   else if (!deps.mounted()) deps.discard()
   return r
+}
+
+/* ---------- the keys of a CSV or Excel upload, as the visitor checks them ---------- */
+
+/** The formats whose keys the gateway inferred (no keys are declared in them): those the visitor may change. */
+export const keysEditable = (format: string) => format === 'csv' || format === 'xlsx'
+
+/** The keys of the tables as they are, the starting point of the editor. */
+export function keysOf(tables: SchemaTable[]): KeysSpec {
+  return Object.fromEntries(
+    tables.map((t) => [
+      t.name,
+      {
+        primary_key: t.keys.find((k) => k.kind === 'primary')?.column ?? null,
+        foreign_keys: Object.fromEntries(t.keys.filter((k) => k.kind === 'foreign' && k.references).map((k) => [k.column, { table: k.references!.table, column: k.references!.column }])),
+      },
+    ]),
+  )
+}
+
+/** What a column of a table may reference: the primary key of every other table that has one (as the editor sets it). */
+export function referenceTargets(spec: KeysSpec, table: string): { table: string; column: string }[] {
+  return Object.entries(spec)
+    .filter(([name, k]) => name !== table && k.primary_key !== null)
+    .map(([name, k]) => ({ table: name, column: k.primary_key! }))
+    .sort((a, b) => a.table.localeCompare(b.table))
+}
+
+/** A table's keys after its primary key changed: a column that becomes the primary key references nothing, and the
+ * references of other tables to its old key go (the gateway would refuse them). */
+export function setPrimaryKey(spec: KeysSpec, table: string, column: string | null): KeysSpec {
+  const old = spec[table]?.primary_key ?? null
+  const next: KeysSpec = {}
+  for (const [name, k] of Object.entries(spec)) {
+    const fks = Object.fromEntries(Object.entries(k.foreign_keys).filter(([c, r]) => !(name === table && c === column) && !(r.table === table && r.column === old && old !== column)))
+    next[name] = { primary_key: name === table ? column : k.primary_key, foreign_keys: fks }
+  }
+  return next
 }

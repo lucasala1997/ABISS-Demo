@@ -348,6 +348,9 @@ const Collection = z.looseObject({
   status: z.enum(['replay', 'results_only', 'upload']),
   source: z.string(),
   n_databases: z.number().int(),
+  /** the council of its run when it is not models.council (the lighter council of the uploads at the booth): names of
+   * models.agents. Absent: the paper's council. */
+  council: z.array(z.string()).min(1).optional(),
 })
 
 /** The dialogues recorded for a question with one system: by category mode, one outcome per interpretation (null = no dialogue). */
@@ -364,8 +367,11 @@ const QuestionIndexRow = z.looseObject({
   requested_difficulty: z.string(),
   generator_model: z.string().nullable(),
   nlq: z.string(),
-  outcome: z.enum(['accepted', 'rejected']),
+  /** pending: a run of an uploaded database is validating it now */
+  outcome: z.enum(['accepted', 'rejected', 'pending']),
   rejected_at_stage: z.number().int().optional(),
+  /** pending: the last step that the run ended (-1 none yet, 0 the placeholder check, 1 to 10 the stages) */
+  validated_through: z.number().int().min(-1).max(10).optional(),
   meanings: z.number().int().min(1),
   /** a question of an earlier run, kept only for its dialogues */
   run: z.literal('legacy').optional(),
@@ -395,7 +401,8 @@ const DemoDataShape = z.object({
   paper_results: PaperResults,
   collections: z.array(Collection).optional(),
   question_index: z.array(QuestionIndexRow).optional(),
-  demo_defaults: z.looseObject({ generate: z.string().optional(), benchmark: z.string().optional(), modes: z.string().optional() }).optional(),
+  // system: the system that Benchmarking and Four Modes open on, when their default question has its dialogues
+  demo_defaults: z.looseObject({ generate: z.string().optional(), benchmark: z.string().optional(), modes: z.string().optional(), system: z.string().optional() }).optional(),
   overview: Overview.optional(),
 })
 
@@ -520,6 +527,12 @@ function crossCheck(d: z.infer<typeof DemoDataShape>, examples: Example[], issue
       if (!modeIds.has(k)) add(`scenario3_mode_comparisons[${i}].modes.${k}`, `unknown category mode "${k}"`)
   })
 
+  const modelNames = new Set([...d.models.council, ...d.models.agents.map((a) => a.name)])
+  d.collections?.forEach((c, i) =>
+    c.council?.forEach((m, j) => {
+      if (!modelNames.has(m)) add(`collections[${i}].council[${j}]`, `unknown model "${m}": not in models.council nor models.agents`)
+    }),
+  )
   const collectionIds = new Set(d.collections?.map((c) => c.id))
   const indexIds = new Set<string>()
   d.question_index?.forEach((q, i) => {
@@ -529,7 +542,9 @@ function crossCheck(d: z.infer<typeof DemoDataShape>, examples: Example[], issue
     if (!collectionIds.has(q.collection)) add(`question_index[${i}].collection`, `unknown collection "${q.collection}"`)
   })
   for (const [screen, id] of Object.entries(d.demo_defaults ?? {}))
-    if (typeof id === 'string' && !indexIds.has(id)) add(`demo_defaults.${screen}`, `question "${id}" is not in question_index`)
+    if (screen === 'system') {
+      if (typeof id === 'string' && !agentIds.has(id)) add('demo_defaults.system', `unknown agent "${id}"`)
+    } else if (typeof id === 'string' && !indexIds.has(id)) add(`demo_defaults.${screen}`, `question "${id}" is not in question_index`)
 
   d.scenario4_whatif.items.forEach((it, i) => {
     refEx(`scenario4_whatif.items[${i}].example_id`, it.example_id)

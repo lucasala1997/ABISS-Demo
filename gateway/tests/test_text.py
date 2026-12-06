@@ -8,7 +8,7 @@ VLLM_TAIL = "\n".join([
     "(EngineCore pid=1408996) ERROR 11-21 04:31:04 [core.py:1750]   File \"/home/u/x.py\", line 3, in f",
     "(EngineCore pid=1408996) ERROR 11-21 04:31:04 [core.py:1750] RuntimeError: Worker failed",
     "Traceback (most recent call last):",
-    '  File "/home/luca-sala/abiss-live/ABISS-dev/do_question_generation.py", line 412, in <module>',
+    '  File "/home/abiss-pod/abiss-live/abiss/do_question_generation.py", line 412, in <module>',
     "    main()",
     "Exception: Call to wake_up method failed: Worker failed with error 'CUDA Error: out of memory at "
     "/workspace/csrc/cumem_allocator.cpp:163', please check the stack trace above for the root cause",

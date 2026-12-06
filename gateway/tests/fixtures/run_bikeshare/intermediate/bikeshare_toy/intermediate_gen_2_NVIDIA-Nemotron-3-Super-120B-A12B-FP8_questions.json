@@ -123,7 +123,7 @@
     "tracking": [],
     "generation_answers": [
         {
-            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
             "step": "question",
             "question_ids": [
                 "q_8ce5a37bf9690af9_0"
@@ -152,7 +152,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
             "step": "question",
             "question_ids": [
                 "q_ccdf0462968d5282_0",
@@ -184,7 +184,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
             "step": "question",
             "question_ids": [
                 "q_b58c5ffb0ab82486_0",
@@ -216,7 +216,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
             "step": "question",
             "question_ids": [
                 "q_d2587a906f8890aa_0"

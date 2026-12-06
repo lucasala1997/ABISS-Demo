@@ -4,7 +4,7 @@ import type { DialogueRun, DialoguesFile, QuestionDialogues } from '../../../src
 import type { BenchmarkedEntry, QuestionIndexRow, RelevancyIdT, Turn } from '../../../src/data/schema'
 import { splitEvidence } from '../convert'
 import type { DemoJson } from './generation'
-import { modelName, subcategoryId } from './names'
+import { modelName, runModels, slug, subcategoryId } from './names'
 import { meaningIndex, questionKey, type RunCategory, type RunRecord } from './raw'
 
 /*
@@ -93,8 +93,8 @@ export interface DialogueImport {
   files: Map<string, DialoguesFile>
   /** question id → which systems and modes have a dialogue, with the outcome of each interpretation */
   benchmarked: Map<string, BenchmarkedEntry[]>
-  /** systems the demo did not know yet */
-  agents: { id: string; name: string }[]
+  /** systems the demo did not know yet, and the members of a council other than the paper's (in_council false) */
+  agents: { id: string; name: string; in_council?: false }[]
   /** the questions of an earlier run, which are not in the index of the collection */
   legacyRows: QuestionIndexRow[]
   /** result files left out, each with its reason */
@@ -115,12 +115,11 @@ export function readResults(dir: string): ResultFile[] {
   })
 }
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-|-$/g, '')
-
 export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collection: { id: string; source: string }): DialogueImport {
   const rows = new Map((d.question_index ?? []).filter((r) => r.collection === collection.id && r.run !== 'legacy').map((r) => [r.id, r]))
-  const known = [...new Set([...d.models.council, ...d.models.agents.map((a) => a.name)])]
-  const agents: { id: string; name: string }[] = []
+  // the models of the simulated user: a member of another council the demo does not know yet becomes an agent
+  const models = runModels(d)
+  const agents: DialogueImport['agents'] = []
   const files = new Map<string, DialoguesFile>()
   const byQuestion = new Map<string, QuestionDialogues>()
   const benchmarked = new Map<string, BenchmarkedEntry[]>()
@@ -129,8 +128,9 @@ export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collectio
 
   const systemId = (name: string): string => {
     try {
-      const full = modelName(name, d.models.agents.map((a) => a.name))
-      return d.models.agents.find((a) => a.name === full)!.id
+      const all = [...d.models.agents, ...models.added]
+      const full = modelName(name, all.map((a) => a.name))
+      return all.find((a) => a.name === full)!.id
     } catch {
       const id = slug(name)
       if (!agents.some((a) => a.id === id)) agents.push({ id, name })
@@ -146,6 +146,7 @@ export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collectio
       skipped.push(`${name}: oracle-knowledge condition`)
       continue
     }
+    // by its size only: a council of three other models (the lighter council of the booth) is kept, its models are named below
     if (result.run_metadata.council_models && result.run_metadata.council_models.length !== d.models.council.length) {
       skipped.push(`${name}: council of ${result.run_metadata.council_models.length}, the demo shows the council of ${d.models.council.length}`)
       continue
@@ -158,6 +159,7 @@ export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collectio
     }
     if (tracking.relevancy_votes.some((r) => r.technical_without_node === undefined) || result.conversations.some((c) => c.ex_status === undefined))
       stop('a record has no technical_without_node or no ex_status: the files are in the format of an earlier version of the run code')
+    for (const m of result.run_metadata.council_models ?? []) models.name(m)
     const system = systemId(result.agent_name)
     const userTurns = new Map(tracking.relevancy_votes.map((r) => [`${r.question_index}:${r.interaction_step}`, r]))
     for (const f of tracking.feedback_votes) {
@@ -197,7 +199,7 @@ export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collectio
         turns.push({
           role: 'simulated_user',
           relevancy,
-          votes: t.per_model_labels.map(([m, label]) => ({ model: modelName(m, known), label: LABELS[label] ?? stop(`${at}: unknown label "${label}"`), ...(tested.has(m) ? { tested_system: true } : {}) })),
+          votes: t.per_model_labels.map(([m, label]) => ({ model: models.name(m), label: LABELS[label] ?? stop(`${at}: unknown label "${label}"`), ...(tested.has(m) ? { tested_system: true } : {}) })),
           text: it.user_response,
           ...(t.fixed_refusal ? { fixed_refusal: true } : {}),
           ...(t.resolved_fragments.length ? { resolved_fragments: t.resolved_fragments } : {}),
@@ -205,10 +207,10 @@ export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collectio
           ...(asked
             ? {
                 choice: {
-                  order: t.answer_order.map((m) => modelName(m, known)),
-                  answer_model: t.answer_model === null ? null : modelName(t.answer_model, known),
+                  order: t.answer_order.map((m) => models.name(m)),
+                  answer_model: t.answer_model === null ? null : models.name(t.answer_model),
                   all_leaked: t.all_answers_leaked,
-                  answers: t.answer_records.map((a) => ({ model: modelName(a.model_name, known), text: a.answer, clean: a.clean, violations: a.violations })),
+                  answers: t.answer_records.map((a) => ({ model: models.name(a.model_name), text: a.answer, clean: a.clean, violations: a.violations })),
                 },
               }
             : {}),
@@ -254,5 +256,5 @@ export function buildBenchmark(resultFiles: ResultFile[], d: DemoJson, collectio
   }
 
   if (resultFiles.length && elsewhere === resultFiles.length) throw new Error(`no result file is about the questions of the collection "${collection.id}":\n  ${skipped.join('\n  ')}`)
-  return { kind: 'benchmark', files: new Map([...files].sort(([a], [b]) => a.localeCompare(b))), benchmarked, agents, legacyRows: [], skipped }
+  return { kind: 'benchmark', files: new Map([...files].sort(([a], [b]) => a.localeCompare(b))), benchmarked, agents: [...models.added, ...agents.filter((a) => !models.added.some((m) => m.id === a.id))], legacyRows: [], skipped }
 }

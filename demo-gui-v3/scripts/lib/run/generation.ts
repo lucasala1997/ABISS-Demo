@@ -2,7 +2,7 @@ import type { QuestionDetail, QuestionsFile, RunVote, StageCheck, StageRun } fro
 import type { Collection, Database, QuestionIndexRow, StageRunCounts, TypeIdT, ValidationStage } from '../../../src/data/schema'
 import { stageDecision, supportsKeeping } from '../../../src/data/votes'
 import { splitEvidence } from '../convert'
-import { competitorId, modelName, stageName, stageNumber, stripModelPaths, subcategoryId, type TaxonomyLike } from './names'
+import { competitorId, runModels, stageName, stageNumber, stripModelPaths, subcategoryId, type CouncilAgent, type TaxonomyLike } from './names'
 import { assertSameKept, recordRemovals } from './outcomes'
 import { meaningIndex, questionKey, type AnswerTry, type AttemptJudgmentRaw, type ChallengerAttemptRaw, type ModelVoteRaw, type QuestionVotesRaw, type RunPackage, type RunRecord, type StageEventRaw } from './raw'
 import { JUDGED_ONCE, RUN_STAGES, stageApplies } from './stages'
@@ -10,7 +10,7 @@ import { JUDGED_ONCE, RUN_STAGES, stageApplies } from './stages'
 /** The parts of the demo JSON the import reads: it works on the file as written, not on the parsed copy. */
 export interface DemoJson {
   taxonomy: TaxonomyLike
-  models: { council: string[]; agents: { id: string; name: string }[]; generators?: string[] }
+  models: { council: string[]; agents: { id: string; name: string; in_council?: boolean }[]; generators?: string[] }
   styles: string[]
   difficulties: string[]
   validation_stages: ValidationStage[]
@@ -18,7 +18,7 @@ export interface DemoJson {
   paper_results: { ablation: Record<string, unknown> }
   collections?: Collection[]
   question_index?: QuestionIndexRow[]
-  demo_defaults?: { generate?: string; benchmark?: string; modes?: string }
+  demo_defaults?: { generate?: string; benchmark?: string; modes?: string; system?: string }
   overview?: { input_formats?: { items: string[]; source: string }; taxonomy_origin?: { text: string; source: string } }
   // the rest of the file passes through untouched
   [key: string]: unknown
@@ -30,6 +30,10 @@ export interface GenerationImport {
   files: Map<string, QuestionsFile>
   stages: ValidationStage[]
   generators: string[]
+  /** the council of the run (the models that voted, its validator_models): the paper's, or another */
+  council: string[]
+  /** the models of the run the demo did not know (another council): agents outside the paper's council */
+  agents: CouncilAgent[]
   databases: string[]
   longestSql: { id: string; chars: number }
 }
@@ -58,9 +62,32 @@ interface StageLookup {
   checked: number
 }
 
-export function buildGeneration(pkg: RunPackage, d: DemoJson, collection: { id: string; source: string }): GenerationImport {
-  const known = [...new Set([...d.models.council, ...d.models.agents.map((a) => a.name)])]
-  const model = (raw: string) => modelName(raw, known)
+/**
+ * reached: a run still at work (loadPartialRunPackage): the last step it ended (-1 none, 0 the placeholder check, 1 to
+ * 10 the stages). Its candidates still in are "pending", and the stages after reached are "pending" for them.
+ */
+export function buildGeneration(pkg: RunPackage, d: DemoJson, collection: { id: string; source: string }, reached?: number): GenerationImport {
+  const partial = reached !== undefined
+  const settings = pkg.tracking.run_manifest?.settings
+  const listed = (x: unknown) => (Array.isArray(x) ? x.map(String) : undefined)
+  const declaredWriters = listed(settings?.generator_models)
+  const declaredCouncil = listed(settings?.validator_models)
+  // the models of the run: those of another council than the paper's become agents. Every name of the package is met
+  // here, before the reasons are read, so that their server paths are all turned into names.
+  const models = runModels(d, [...(declaredCouncil ?? []), ...(declaredWriters ?? [])])
+  for (const q of pkg.candidates) if (q.generator_model !== null) models.name(q.generator_model)
+  for (const g of pkg.tracking.generation_answers) models.name(g.model_name)
+  const voters = new Set<string>()
+  for (const s of pkg.tracking.stages) {
+    for (const v of s.question_votes.flatMap((x) => x.votes)) voters.add(models.name(v.model_name))
+    for (const a of s.challenger_attempts) models.name(a.model_name)
+    for (const j of s.attempt_judgments) {
+      models.name(j.attempt_model)
+      for (const v of j.judge_votes) voters.add(models.name(v.model_name))
+    }
+  }
+  const known = models.known
+  const model = models.name
   const removals = recordRemovals(pkg.tracking)
   assertSameKept(pkg.candidates, removals, pkg.kept)
 
@@ -162,6 +189,7 @@ export function buildGeneration(pkg: RunPackage, d: DemoJson, collection: { id: 
     const validation: StageRun[] = RUN_STAGES.map((stage) => {
       if (rejectedAt !== undefined && stage.id > rejectedAt) return { stage: stage.id, outcome: 'unreached', checks: [] }
       if (!stageApplies(stage, type, subcategory)) return { stage: stage.id, outcome: 'skipped', checks: [] }
+      if (partial && rejectedAt === undefined && stage.id > reached!) return { stage: stage.id, outcome: 'pending', checks: [] }
       const perRecord = records.map((q, j) => check(stage, q, records.length > 1 ? j : null))
       const once = records.length === 1 || JUDGED_ONCE.has(stage.id)
       const checks = once
@@ -189,8 +217,9 @@ export function buildGeneration(pkg: RunPackage, d: DemoJson, collection: { id: 
         feedback: type === 'unanswerable' ? (q.hidden_knowledge ?? null) : null,
         difficulty: q.question_difficulty,
       })),
-      outcome: rejectedAt === undefined ? 'accepted' : 'rejected',
+      outcome: rejectedAt !== undefined ? 'rejected' : partial ? 'pending' : 'accepted',
       ...(rejectedAt !== undefined ? { rejected_at_stage: rejectedAt } : {}),
+      ...(partial && rejectedAt === undefined ? { validated_through: reached } : {}),
       generation: [
         { step: 'question' as const, model: questionAnswer.get(first.question_id) ?? generator, meaning: null },
         ...records.filter((q) => sqlAnswer.has(q.question_id)).map((q, j) => ({ step: 'sql' as const, model: sqlAnswer.get(q.question_id)!, meaning: records.length > 1 ? j : null })),
@@ -215,14 +244,16 @@ export function buildGeneration(pkg: RunPackage, d: DemoJson, collection: { id: 
       nlq: detail.nlq,
       outcome: detail.outcome,
       ...(rejectedAt !== undefined ? { rejected_at_stage: rejectedAt } : {}),
+      ...(partial && rejectedAt === undefined ? { validated_through: reached } : {}),
       meanings: records.length,
     })
   }
 
   // a fixed order, so that two imports of the same run write the same files
   // the writers of the run are in its settings; a package without them names only the writers of its questions
-  const declared = pkg.tracking.run_manifest?.settings.generator_models
-  const generators = Array.isArray(declared) ? declared.map((m) => model(String(m))) : known.filter((m) => index.some((r) => r.generator_model === m))
+  const generators = declaredWriters ? declaredWriters.map(model) : known.filter((m) => index.some((r) => r.generator_model === m))
+  // the council: the validators of its settings; a package without them, the models that voted and wrote
+  const council = [...new Set(declaredCouncil ? declaredCouncil.map(model) : known.filter((m) => voters.has(m) || generators.includes(m)))]
   const rank = (r: { style: string; requested_difficulty: string; generator_model: string | null; id: string }) =>
     [d.styles.indexOf(r.style), d.difficulties.indexOf(r.requested_difficulty), generators.indexOf(r.generator_model ?? '')] as const
   const order = <T extends Parameters<typeof rank>[0]>(a: T, b: T) => {
@@ -251,6 +282,8 @@ export function buildGeneration(pkg: RunPackage, d: DemoJson, collection: { id: 
     files: new Map([...files].sort(([a], [b]) => a.localeCompare(b))),
     stages,
     generators,
+    council,
+    agents: models.added,
     databases: [...new Set(index.map((r) => r.db_id))].sort(),
     longestSql,
   }

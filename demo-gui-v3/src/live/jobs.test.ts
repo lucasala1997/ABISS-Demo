@@ -523,3 +523,46 @@ describe('the benchmark of a job (gateway v4)', () => {
     expect(parseJobs([{ ...job('b', { phase: 'benchmarking' }), benchmark: true, generation_imported: true, bench_attempt: 1, bench_started: 5, bench_done: false }])).not.toBeNull()
   })
 })
+
+describe('the candidates of a run at work (partial imports, v4)', () => {
+  const reset = () => useJobsStore.setState({ jobs: [], seen: {}, seenPartial: {}, pendingReady: [], toasts: [], lastReloadOk: null, available: false })
+  const deps = () => {
+    const data = new Set<string>()
+    const calls: string[] = []
+    return {
+      calls,
+      data,
+      reload: async () => {
+        calls.push('reload')
+        data.add('clinic')
+        return true
+      },
+      inData: () => [...data],
+      now: () => 1000,
+    }
+  }
+
+  it('each step of the run reloads the data; the first one toasts the candidates', async () => {
+    reset()
+    const d = deps()
+    const at = (phase: Job['phase'], partial_stage: number | null) => job('b', { db_id: 'clinic', phase, partial_stage, benchmark: true })
+    await applyJobs(true, [at('generating', null)], d)
+    await applyJobs(true, [at('generating', -1)], d)
+    expect(d.calls).toEqual(['reload'])
+    expect(useJobsStore.getState().toasts).toEqual([{ id: 'b:candidates', kind: 'candidates', db_id: 'clinic' }])
+    expect(toastText(useJobsStore.getState().toasts[0]).text).toBe(': first candidates written, validation running')
+    await applyJobs(true, [at('validating', -1)], d)
+    expect(d.calls).toEqual(['reload']) // no new step
+    await applyJobs(true, [at('validating', 3)], d)
+    expect(d.calls).toEqual(['reload', 'reload'])
+    expect(useJobsStore.getState().toasts).toHaveLength(1) // one toast for the candidates
+    await applyJobs(true, [{ ...at('benchmarking', 10), generation_imported: true }], d)
+    expect(useJobsStore.getState().toasts).toEqual([{ id: 'b:questions', kind: 'questions', db_id: 'clinic' }])
+  })
+
+  it('while it validates with candidates in, the database opens and the job can be cancelled', () => {
+    const j = job('b', { phase: 'validating', partial_stage: 4, stage: 5 })
+    expect(cardActions(j, false)).toEqual(['cancel', 'open'])
+    expect(cardActions(job('c', { phase: 'validating', stage: 5 }), false)).toEqual(['cancel'])
+  })
+})

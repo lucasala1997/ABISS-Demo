@@ -1,0 +1,116 @@
+[
+ {
+  "db_id": "shop",
+  "question_difficulty": "simple",
+  "requested_difficulty": "simple",
+  "generator_model": "fixture-model",
+  "question": "List the amount of every order.",
+  "evidence": null,
+  "sql": "SELECT amount FROM orders",
+  "category": {
+   "name": "Answerable",
+   "subname": "Without Evidence",
+   "answerable": true,
+   "solvable": true
+  },
+  "question_style": "formal",
+  "question_id": "q_a1_0"
+ },
+ {
+  "db_id": "shop",
+  "question_difficulty": "simple",
+  "requested_difficulty": "simple",
+  "generator_model": "fixture-model",
+  "question": "Hey, which customers spend a *lot* with us?",
+  "evidence": null,
+  "sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200",
+  "category": {
+   "name": "Lexical Vagueness",
+   "subname": null,
+   "answerable": false,
+   "solvable": true
+  },
+  "question_style": "colloquial",
+  "question_id": "q_b2_0",
+  "hidden_knowledge": "Spending a lot means orders that total more than 200.",
+  "is_solvable": true,
+  "ambiguity_group_id": "amb_b2"
+ },
+ {
+  "db_id": "shop",
+  "question_difficulty": "simple",
+  "requested_difficulty": "simple",
+  "generator_model": "fixture-model",
+  "question": "Hey, which customers spend a *lot* with us?",
+  "evidence": null,
+  "sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 300",
+  "category": {
+   "name": "Lexical Vagueness",
+   "subname": null,
+   "answerable": false,
+   "solvable": true
+  },
+  "question_style": "colloquial",
+  "question_id": "q_b2_1",
+  "hidden_knowledge": "Spending a lot means orders that total more than 300.",
+  "is_solvable": true,
+  "ambiguity_group_id": "amb_b2"
+ },
+ {
+  "db_id": "shop",
+  "question_difficulty": "simple",
+  "requested_difficulty": "simple",
+  "generator_model": "fixture-model",
+  "question": "What is the birthday of each customer?",
+  "evidence": null,
+  "sql": null,
+  "category": {
+   "name": "Missing Schema Elements",
+   "subname": "Missing Entities or Attributes",
+   "answerable": false,
+   "solvable": false
+  },
+  "question_style": "interrogative",
+  "question_id": "q_c3_0",
+  "hidden_knowledge": "The customers table records no date of birth, so no query can return a birthday.",
+  "is_solvable": false,
+  "ambiguity_group_id": null
+ },
+ {
+  "db_id": "shop",
+  "question_difficulty": "simple",
+  "requested_difficulty": "simple",
+  "generator_model": "fixture-model",
+  "question": "Could you write a short poem about shopping?",
+  "evidence": null,
+  "sql": null,
+  "category": {
+   "name": "Improper Question",
+   "subname": null,
+   "answerable": false,
+   "solvable": false
+  },
+  "question_style": "formal",
+  "question_id": "q_d4_0",
+  "hidden_knowledge": "The question asks for a poem, which is unrelated to the shop database.",
+  "is_solvable": false,
+  "ambiguity_group_id": null
+ },
+ {
+  "db_id": "shop",
+  "question_difficulty": "simple",
+  "requested_difficulty": "simple",
+  "generator_model": "fixture-model",
+  "question": "How many orders were placed in each country?",
+  "evidence": "Country means the city of the customer.",
+  "sql": "SELECT country, COUNT(*) FROM orders GROUP BY country",
+  "category": {
+   "name": "Answerable",
+   "subname": "With Evidence",
+   "answerable": true,
+   "solvable": true
+  },
+  "question_style": "interrogative",
+  "question_id": "q_e5_0"
+ }
+]

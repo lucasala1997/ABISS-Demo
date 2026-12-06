@@ -1,0 +1,12 @@
+# Optional: only models behind OpenAI's or Anthropic's own API need these: tested systems
+# (--system_backend openai or anthropic) or a generation council (--council_backend), see
+# models/model_provider_api.py. vLLM runs, --help and
+# the CPU suite never import them; the tests that need them skip when they are absent.
+#   pip install -r requirements-api.txt
+# The run records the installed versions (benchmarks/run_setup.py, RECORDED_LIBRARIES).
+
+# OpenAI's Responses API, with strict json_schema output and reasoning settings
+openai==3.46.0
+# Anthropic's Messages API. Release 2.0.0 is the first that sends API version 2026-10-21, the
+# version that the backend is written for; the backend refuses an older release
+anthropic==2.6.0

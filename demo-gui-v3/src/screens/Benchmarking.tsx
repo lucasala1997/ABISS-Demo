@@ -138,7 +138,7 @@ export function Benchmarking() {
             <FieldToken field="style" sel={sel} screen="benchmark" set={set} placeholder="style" />
             <FieldToken field="difficulty" sel={sel} screen="benchmark" set={set} placeholder="difficulty" />
             <FieldToken field="subcategory" sel={sel} screen="benchmark" set={set} placeholder="choose a subcategory" className={tone} /> question on <DbTokens sel={sel} screen="benchmark" set={set} />, in the{' '}
-            <FieldToken field="mode" sel={sel} screen="benchmark" set={set} placeholder="category" /> category mode. A <CouncilToken /> plays the user.
+            <FieldToken field="mode" sel={sel} screen="benchmark" set={set} placeholder="category" /> category mode. A <CouncilToken sel={sel} /> plays the user.
           </Sentence>
         </Card>
         {(cellChosen || !present) && rows.length > 0 && <QuestionCards title="Questions" rows={rows} selectedId={sel.questionId} onSelect={(id) => set('questionId', id)} badge={(r) => outcomeBadges(r, sel.system, sel.mode)} />}

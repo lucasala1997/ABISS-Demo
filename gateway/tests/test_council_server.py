@@ -93,7 +93,7 @@ def home(tmp_path, monkeypatch):
     h = tmp_path / "home"
     root = h / "abiss-live"
     (root / "server").mkdir(parents=True)
-    (root / "ABISS-dev").mkdir()
+    (root / "abiss").mkdir()
     (root / ".venv/bin").mkdir(parents=True)
     (h / "bin").mkdir()
     for path, text in ((h / "bin" / "vllm", FAKE_VLLM), (root / ".venv/bin/python", FAKE_PYTHON)):

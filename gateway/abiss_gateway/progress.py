@@ -19,6 +19,8 @@ import re
 from enum import Enum
 from typing import Iterable
 
+from .jobs import COUNCILS
+
 
 class Phase(str, Enum):
     QUEUED = "queued"
@@ -141,7 +143,9 @@ BENCH_STEPS = {
     "user_answer": "the simulated user answers the clarifications",
     "feedback_grading": "the council grades the feedback",
 }
-SHORT_NAMES = {"gpt-oss-120b": "GPT-OSS", "Qwen3.5-122B-A10B-FP8": "Qwen3.5", "NVIDIA-Nemotron-3-Super-120B-A12B-FP8": "Nemotron"}
+# The short names of the models of every council profile (jobs.COUNCILS), the paper's first: the profiles share no model,
+# so a job's log names its own models whatever council the gateway runs now
+SHORT_NAMES = {m: short for c in COUNCILS.values() for m, short in c.short_names.items()}
 BENCH_PREFIX = "Benchmark"
 
 

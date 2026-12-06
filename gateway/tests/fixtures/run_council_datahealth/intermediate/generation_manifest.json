@@ -2,7 +2,7 @@
     "format_version": 11,
     "settings": {
         "db_name": "uploaded",
-        "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/db",
+        "db_root_path": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/db",
         "db_ids": [
             "healthtech",
             "manufacturing"
@@ -43,9 +43,9 @@
             "StructureAmbiguityScopeCategory"
         ],
         "generator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b",
-            "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
-            "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
+            "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
         ],
         "generator_sampling": [
             {
@@ -75,9 +75,9 @@
             }
         ],
         "validator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b",
-            "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
-            "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
+            "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
         ],
         "validator_sampling": [
             {
@@ -114,7 +114,7 @@
             null
         ],
         "model_files_sha256": {
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                 "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
                 "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
                 "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
@@ -124,7 +124,7 @@
                     "b5c939de8f754692c1647ca79fbf85e8c1e70f8a"
                 ]
             },
-            "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+            "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
                 "config.json": "008eaf274520a2bacb88cecce50988685f4887643c8bc760514dac2c54f4cca9",
                 "generation_config.json": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd",
                 "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
@@ -134,7 +134,7 @@
                     "a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9"
                 ]
             },
-            "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+            "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
                 "config.json": "ff5d6d643b288d4149b0bf820ecb5fe87dd9bbc08b6b811241c57840e11e30e3",
                 "generation_config.json": "27d520b2df55efe6b978d06fbfe8213ae93288d063d462f40b4ed94637c019bf",
                 "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc",
@@ -155,20 +155,20 @@
     "attempts": [
         {
             "started_at": "2026-11-22T17:21:00+00:00",
-            "hostname": "luca-gpu-priv-0",
+            "hostname": "abiss-gpu-pod-0",
             "command": [
                 "do_question_generation.py",
                 "--config",
-                "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/protocol.toml",
+                "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/protocol.toml",
                 "--machine",
-                "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/machine.toml",
+                "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/machine.toml",
                 "--db_ids",
                 "healthtech",
                 "manufacturing",
                 "--intermediate_results_folder",
-                "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/run/intermediate/",
+                "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/run/intermediate/",
                 "--output_path",
-                "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/run/questions/questions.json"
+                "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/run/questions/questions.json"
             ],
             "python": "3.11.10",
             "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
@@ -204,7 +204,7 @@
             ],
             "cuda_visible_devices": "0,1",
             "engine_kwargs": {
-                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                     "max_model_len": 32768,
                     "max_num_batched_tokens": 8192,
                     "max_num_seqs": 1024,
@@ -223,7 +223,7 @@
                     "enable_expert_parallel": true,
                     "language_model_only": true
                 },
-                "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+                "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
                     "max_model_len": 32768,
                     "max_num_batched_tokens": 8192,
                     "max_num_seqs": 256,
@@ -246,7 +246,7 @@
                         "num_speculative_tokens": 3
                     }
                 },
-                "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+                "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
                     "max_model_len": 32768,
                     "max_num_batched_tokens": 8192,
                     "max_num_seqs": 256,
@@ -271,17 +271,17 @@
                     }
                 }
             },
-            "usage_log": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/run/usage.jsonl",
-            "trace_log": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/run/traces.jsonl",
+            "usage_log": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/run/usage.jsonl",
+            "trace_log": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/run/traces.jsonl",
             "sampling_sources": {
-                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                     "source": "generation_config.json",
                     "overrides": {
                         "temperature": 1.0,
                         "top_p": 1.0
                     }
                 },
-                "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+                "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
                     "source": "generation_config.json",
                     "overrides": {
                         "temperature": 1.0,
@@ -292,7 +292,7 @@
                         "repetition_penalty": 1.0
                     }
                 },
-                "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+                "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
                     "source": "generation_config.json",
                     "overrides": {
                         "temperature": 1.0,
@@ -301,9 +301,9 @@
                 }
             },
             "run_config": {
-                "protocol_file": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/protocol.toml",
+                "protocol_file": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/protocol.toml",
                 "protocol_sha256": "ad22a655c24ab2e401e86ec834fa444e466debbc77b9e2c653380bcc30f0f8c8",
-                "machine_file": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/machine.toml",
+                "machine_file": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/machine.toml",
                 "machine_sha256": "1d1f56978b25d6b52252a599c202348fdf5791124336e8c252cdb6ab70f86477",
                 "arguments": {
                     "api_base_url": null,
@@ -322,7 +322,7 @@
                         "LexicalVagueness",
                         "MissingSchemaRelationships"
                     ],
-                    "config": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/protocol.toml",
+                    "config": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/protocol.toml",
                     "copy_max_tokens": 2048,
                     "council_backend": "vllm",
                     "db_ids": [
@@ -330,27 +330,27 @@
                         "manufacturing"
                     ],
                     "db_name": "uploaded",
-                    "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/db",
+                    "db_root_path": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/db",
                     "difficulties": [
                         "simple"
                     ],
                     "engine_overrides": null,
                     "generator_max_tokens": 8192,
                     "gpu_memory_utilization": 0.9,
-                    "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/run/intermediate/",
+                    "intermediate_results_folder": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/run/intermediate/",
                     "limit_categories": false,
-                    "machine": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/machine.toml",
+                    "machine": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/machine.toml",
                     "max_num_seqs": null,
                     "model_names": [
-                        "/home/luca-sala/abiss-live/models/gpt-oss-120b",
-                        "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
-                        "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+                        "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
+                        "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                        "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
                     ],
                     "n_samples": 1,
-                    "output_path": "/home/luca-sala/abiss-live/jobs/20261122-181917-datahealth_dbs/run/questions/questions.json",
+                    "output_path": "/home/abiss-pod/abiss-live/jobs/20261122-181917-datahealth_dbs/run/questions/questions.json",
                     "quantization": null,
                     "resume": false,
-                    "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+                    "sampling_overrides": "/home/abiss-pod/abiss-live/abiss/configs/sampling.json",
                     "schema_rows": 5,
                     "seed": 42,
                     "sleep_level": null,

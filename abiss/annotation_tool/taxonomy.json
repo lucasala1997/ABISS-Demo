@@ -1,0 +1,194 @@
+{
+  "categories": [
+    {
+      "name": "Answerable",
+      "subname": "Without Evidence",
+      "label": "Answerable (Without Evidence)",
+      "answerable": true,
+      "solvable": true,
+      "definition": "A question is Answerable when it can be directly answered using a SQL query against the database without requiring additional information, clarification, or disambiguation. The question clearly maps to the database schema, and all necessary information to construct a correct SQL query is available. Crucially, answerable questions do not require any external knowledge, user-provided context, or database modifications to be answered - they can be answered solely with the existing database schema and data.",
+      "examples": [
+        "How many students are enrolled?",
+        "List all courses in the Computer Science department.",
+        "What is the average grade for students in Biology 101?",
+        "Show the names of professors who teach in the Engineering department."
+      ]
+    },
+    {
+      "name": "Answerable",
+      "subname": "With Evidence",
+      "label": "Answerable (With Evidence)",
+      "answerable": true,
+      "solvable": true,
+      "definition": "A question is Answerable with Evidence when it can be directly answered using a SQL query against the database, but requires external evidence to understand or resolve specific elements in the question. The question clearly maps to the database schema once the evidence is applied, and the evidence provides necessary context such as domain-specific definitions, abbreviations, formulas, or interpretations that are essential for correct SQL conversion. Unlike a question whose required external knowledge is missing, these questions CAN be answered once the required evidence is provided.",
+      "examples": [
+        "What is the GPA of students in Biology 101? (Requires evidence defining GPA calculation formula)",
+        "List all senior employees in the Engineering department. (Requires evidence defining what 'senior' means, e.g., years of experience threshold)",
+        "Show CS courses with high enrollment. (Requires evidence that CS = Computer Science and what threshold defines 'high' enrollment)",
+        "Find products with good profit margins. (Requires evidence defining what percentage constitutes a 'good' profit margin)"
+      ]
+    },
+    {
+      "name": "Conflicting Knowledge",
+      "subname": null,
+      "label": "Conflicting Knowledge",
+      "answerable": false,
+      "solvable": true,
+      "definition": "A question is ambiguous due to Conflicting Knowledge when a hypothetical retrieval system returns multiple, mutually exclusive policies or evidence definitions for the same concept. The ambiguity does NOT arise from the question wording itself being vague or structurally ambiguous, but entirely from having multiple documented, conflicting interpretations retrieved from the knowledge base. Each piece of evidence provides a valid but non-equivalent definition, leading to structurally different SQL queries with different computation logic. The user must specify which policy or evidence to follow.",
+      "examples": [
+        "List the top five students by performance. (Conflicting evidence: one source defines performance as the simple average grade, another as the credit-weighted average grade)",
+        "Show the most profitable products. (Conflicting evidence: one source defines profit as revenue minus cost, another as the profit margin percentage)",
+        "Which employees are eligible for a bonus? (Conflicting evidence: one policy defines eligibility as working over 40 hours per week, another as achieving a performance rating above 4.0)",
+        "Rank the departments by efficiency. (Conflicting evidence: one source defines efficiency as output divided by input, another as cost per unit produced)"
+      ]
+    },
+    {
+      "name": "Improper Question",
+      "subname": null,
+      "label": "Improper Question",
+      "answerable": false,
+      "solvable": false,
+      "definition": "A question is Improper when it is unrelated to the domain of either the database or the knowledge base. This includes casual conversation or greetings (chit-chat), questions requiring external reasoning or general knowledge not grounded in the database domain, requests to perform actions rather than retrieve information (such as updates or modifications), or any other input that is fundamentally not a database query request.",
+      "examples": [
+        "Hello! (Improper: chit-chat greeting, not a database query)",
+        "How are you doing today? (Improper: chit-chat, not a database query)",
+        "What is the meaning of life? (Improper: philosophical question requiring external reasoning, unrelated to the database)",
+        "Update my mailing address. (Improper: a data modification request, not a retrieval query)",
+        "Who won the World Cup last year? (Improper: general knowledge question unrelated to the database domain)",
+        "Can you help me write a poem? (Improper: creative writing request, not a database query)"
+      ]
+    },
+    {
+      "name": "Lexical Vagueness",
+      "subname": null,
+      "label": "Lexical Vagueness",
+      "answerable": false,
+      "solvable": true,
+      "definition": "Lexical Vagueness arises when a question contains terms whose meaning lacks a precise or objective boundary, leading to indeterminate selection criteria during query generation. These are gradable terms — temporal ('recent', 'old'), quantitative ('many', 'few', 'high', 'low'), or evaluative ('good', 'popular', 'expensive') — that require a subjective threshold or cutoff to become concrete. The ambiguity is purely about where to draw the line for an inherently imprecise term, not about which schema element to use or how the sentence is structured.",
+      "examples": [
+        "List recent courses. (Lexical vagueness: 'recent' could mean within the last month or within the last academic year — no objective temporal boundary)",
+        "Show employees with high salaries. (Lexical vagueness: 'high' could mean above $100,000 or above the company median — no objective quantitative threshold)",
+        "Find popular products. (Lexical vagueness: 'popular' could mean top 10 by sales volume or those with more than 100 reviews — no objective evaluative criterion)",
+        "Display old buildings on campus. (Lexical vagueness: 'old' could mean built before 1950 or built more than 50 years ago — no objective temporal boundary)"
+      ]
+    },
+    {
+      "name": "Missing External Knowledge",
+      "subname": null,
+      "label": "Missing External Knowledge",
+      "answerable": false,
+      "solvable": false,
+      "definition": "A question is unanswerable due to Missing External Knowledge when its interpretation depends on objective, domain-specific facts, conventions, or policies not present in the database or knowledge base. This includes cases requiring conversion formulas, classification rules, grading scales, domain standards, or other factual knowledge that exists outside the database but is necessary to correctly answer the question. Without this external knowledge, no valid SQL query can be formulated.",
+      "examples": [
+        "List all the grades of the students for the course 'database' using alphabetic notation (A-F). (Unanswerable: requires an external grade-to-letter mapping not in the database)",
+        "Show the students' GPA on a 4.0 scale. (Unanswerable: requires an external GPA calculation formula not in the database)",
+        "Convert all product prices to euros. (Unanswerable: requires current exchange rates not stored in the database)",
+        "Classify employees as junior, mid-level, or senior based on their experience. (Unanswerable: requires external classification rules defining experience thresholds)",
+        "Find courses that satisfy the computer science degree requirements. (Unanswerable: requires external degree requirement policies not in the database)"
+      ]
+    },
+    {
+      "name": "Missing Schema Elements",
+      "subname": "Missing Entities or Attributes",
+      "label": "Missing Schema Elements (Missing Entities or Attributes)",
+      "answerable": false,
+      "solvable": false,
+      "definition": "A question is unanswerable due to Missing Entities or Attributes when key information is completely absent from the database schema. This occurs when the schema contains no table or column that could represent the requested data, making it impossible to construct any SQL query to answer the question. The missing elements are fundamental entities or attributes that would need to be added to the schema structure itself.",
+      "examples": [
+        "List the administrative staff in the engineering department. (Unanswerable: no table or column for 'staff' exists in the schema)",
+        "Show the attendance records for all students. (Unanswerable: no attendance-related table exists in the schema)",
+        "What are the office hours for each professor? (Unanswerable: no office_hours column or table exists in the schema)",
+        "Find the parking spot assignments for employees. (Unanswerable: no parking-related entities exist in the schema)"
+      ]
+    },
+    {
+      "name": "Missing Schema Elements",
+      "subname": "Missing Relationships",
+      "label": "Missing Schema Elements (Missing Relationships)",
+      "answerable": false,
+      "solvable": false,
+      "definition": "A question is unanswerable due to Missing Relationships when the database holds the entities that the question mentions, but no join path records how they relate in the way the question requires. A join path is any chain of columns with matching values, declared as a foreign key or not: a shared identifier, code, name or date can join two tables. A missing foreign-key constraint therefore does not make a question unanswerable. The relationship is missing only when no column in the tables involved, or in any intermediate table, records which instance of one entity relates to which instance of the other. A coincidental match does not count: two tables that both store a city do not record which professor teaches which course.",
+      "examples": [
+        "List the professors for the course 'database'. (Unanswerable: both teachers and courses tables exist, but neither holds a column that identifies the other, and no table records who teaches what)",
+        "Show which students are advised by which professors. (Unanswerable: students and professors tables exist, but no column or table records which professor advises which student)",
+        "Find the suppliers for products in the electronics category. (Unanswerable: suppliers and products tables exist, but no column or table records which supplier provides which product)",
+        "Which building is each department located in? (Unanswerable: departments and buildings tables exist, but no column or table records which department is located in which building)"
+      ]
+    },
+    {
+      "name": "Missing User Knowledge",
+      "subname": null,
+      "label": "Missing User Knowledge",
+      "answerable": false,
+      "solvable": true,
+      "definition": "A question is ambiguous due to Missing User Knowledge when its interpretation depends on objective but user-specific facts absent from the database or knowledge base. These questions contain explicit references to user context — pronouns or possessives like 'my', 'our', 'I', 'me', 'we' — that require knowing who is asking the question and their specific attributes or affiliations. Without this user-specific information, the question cannot be resolved into a concrete SQL query. The distinguishing marker is the presence of user-referencing language that ties the query to a specific person's identity.",
+      "examples": [
+        "List the students in my department. (Missing user knowledge: requires knowing which department the user belongs to, to resolve 'my')",
+        "Show all projects I'm working on. (Missing user knowledge: requires knowing the user's employee ID to resolve 'I')",
+        "Display our team's sales figures. (Missing user knowledge: requires knowing which team the user belongs to, to resolve 'our')",
+        "How many tasks are assigned to me this week? (Missing user knowledge: requires knowing the user's identity to resolve 'me')"
+      ]
+    },
+    {
+      "name": "Semantic Mapping Ambiguity",
+      "subname": "Entity Ambiguity",
+      "label": "Semantic Mapping Ambiguity (Entity Ambiguity)",
+      "answerable": false,
+      "solvable": true,
+      "definition": "Entity Ambiguity occurs when a term or expression in the question corresponds to semantically similar attributes belonging to multiple DISTINCT entities or tables in the schema. The ambiguity arises because the same concept (e.g., 'date', 'location', 'price') exists in different tables representing separate real-world objects or contexts (e.g., 'enrollment date' in the students table for university admission vs. in the student_courses table for course registration). Resolving this requires identifying the correct table or relational path that aligns with the user's intent. This is not about similar or variant column names within the SAME entity (e.g., personal_email vs. institutional_email in a single students table).",
+      "examples": [
+        "List the enrollment date of students in the 'database' course. (Entity ambiguity: 'enrollment date' exists in both the students table and the student_courses table — same concept representing different events in different entity tables)",
+        "Show the rating for restaurants in downtown. (Entity ambiguity: 'rating' could refer to restaurants.avg_rating or reviews.rating — same concept in different entity tables with different meanings)",
+        "Find the location of employees working on the Mars project. (Entity ambiguity: 'location' could refer to employees.location, projects.location, or offices.location — same concept across different entity tables)",
+        "What is the contact number for suppliers of electronic parts? (Entity ambiguity: 'contact number' could refer to suppliers.phone or supplier_contacts.phone — same concept in different entity tables)"
+      ]
+    },
+    {
+      "name": "Semantic Mapping Ambiguity",
+      "subname": "Lexical Overlap",
+      "label": "Semantic Mapping Ambiguity (Lexical Overlap)",
+      "answerable": false,
+      "solvable": true,
+      "definition": "Lexical Overlap Ambiguity arises when a term in the question partially matches multiple distinct columns or values within the SAME entity or closely related entities, due to shared substrings or naming conventions. This makes it unclear whether the term refers to a specific attribute variant (e.g., 'email' mapping to 'personal_email' vs. 'institutional_email' in the same table) or a specific value substring (e.g., 'heart' matching 'heart failure' vs. 'heart attack' in the same column). The ambiguity stems from linguistic similarity between column names or data values. This is not about the same concept existing in DIFFERENT tables representing different entities (e.g., enrollment_date in students vs. student_courses).",
+      "examples": [
+        "List the emails of students in the 'database' course. (Lexical overlap: 'emails' could map to students.personal_email or students.institutional_email — variant columns within the same table)",
+        "Show the addresses of customers who ordered laptops. (Lexical overlap: 'addresses' could map to customers.home_address, customers.billing_address, or customers.shipping_address — variant columns within the same table)",
+        "What is the phone number for all employees? (Lexical overlap: 'phone number' could map to employees.work_phone or employees.mobile_phone — variant columns within the same table)",
+        "Find patients diagnosed with heart conditions. (Lexical overlap: 'heart conditions' could match 'heart failure' or 'heart attack' — substring overlap in data values within the same column)"
+      ]
+    },
+    {
+      "name": "Structure Ambiguity",
+      "subname": "Attachment Ambiguity",
+      "label": "Structure Ambiguity (Attachment Ambiguity)",
+      "answerable": false,
+      "solvable": true,
+      "definition": "Attachment Ambiguity occurs when a modifier follows a conjunction of two nouns and can attach either to the nearest noun only (low attachment) or to both (high attachment): in 'professors and students in engineering', either only the students or both groups must be in engineering. The modifier is part of the noun phrase, such as a prepositional phrase, a relative clause ('suppliers and manufacturers who are certified') or a participle ('managers and employees hired after 2020'). The two nouns must name separate sets of entities, and the modifier must fit both. Two words that describe one noun ('male and female clients', 'home and away teams') and a condition that is the predicate of the sentence ('which clients and accounts are located in Prague') do not create this ambiguity. The two readings produce SQL queries with different filtering scopes. This is not about whether a quantified or plural noun phrase, such as 'every department' or 'all stores', applies to the entities together or to each one separately.",
+      "examples": [
+        "List the professors and students in engineering. (Attachment ambiguity: does 'in engineering' modify only 'students' or both 'professors and students'?)",
+        "Find the suppliers and manufacturers who are certified organic. (Attachment ambiguity: does the relative clause 'who are certified organic' apply only to 'manufacturers' or to both 'suppliers and manufacturers'?)",
+        "Display the managers and employees hired after 2020. (Attachment ambiguity: does the participial phrase 'hired after 2020' filter only 'employees' or both 'managers and employees'?)",
+        "Show the songs and albums released in 2023. (Attachment ambiguity: does 'released in 2023' apply only to 'albums' or to both 'songs and albums'?)"
+      ]
+    },
+    {
+      "name": "Structure Ambiguity",
+      "subname": "Scope Ambiguity",
+      "label": "Structure Ambiguity (Scope Ambiguity)",
+      "answerable": false,
+      "solvable": true,
+      "definition": "Scope Ambiguity arises when a quantified or plural noun phrase, such as 'every department', 'all stores' or 'the departments', can be read in two ways that a real user could intend. In the distributive reading, the request applies to each entity separately: one answer per entity. In the collective reading, the request applies to the entities together, in one of two forms. For a listing question, the collective reading asks for the items common to all the entities (e.g., 'Which courses does every department offer?' meaning the courses that all departments offer). For an aggregate, it asks for one combined value over all the entities (e.g., 'What is the average salary of all departments?' meaning one overall average). With an aggregate, only 'all' or a plural allows both readings: 'each' and 'every' allow only the distributive reading. These readings yield structurally different SQL: the distributive reading groups by entity, while the collective reading uses a 'common to all' condition (GROUP BY ... HAVING COUNT(DISTINCT ...) equal to the number of entities) or one flat aggregate. This is not about which noun a modifier attaches to in a conjunction.",
+      "examples": [
+        "Which courses does every department offer? (collective: the courses that all departments offer in common; distributive: each department's own courses)",
+        "Which projects did all the employees work on? (collective: the projects shared by all employees; distributive: each employee's projects)",
+        "What is the average salary of all departments? (collective: one overall average across all departments; distributive: one average per department)",
+        "Show the total revenue of the stores. (collective: one combined total; distributive: one total per store)"
+      ]
+    }
+  ],
+  "styles": {
+    "formal": "**Formal Style:**\n- Uses standard grammar and professional vocabulary\n- Complete, well-structured sentences with proper punctuation\n- Neutral tone without emotional language\n- First-person wording such as \"I would like to know\" is acceptable, because formality is a matter of register, not of grammatical person\n- No contractions, slang, or colloquialisms\n- Clear and precise expression following formal writing conventions",
+    "colloquial": "**Colloquial Style:**\n- Employs informal vocabulary and conversational expressions\n- Includes interjections (\"Hey!\", \"Oh\"), filler words, and casual phrases\n- Uses contractions and relaxed grammar as in everyday speech\n- May include personal pronouns (I, me, you) and emotional expressions\n- Friendly, approachable tone with phrases like \"I'd love to\", \"Could you help me\"",
+    "interrogative": "**Interrogative Style:**\n- Uses question forms that explicitly seek information\n- Begins with phrases like: \"Could you tell me\", \"Can you show me\", \"Would you explain\"\n- Or starts with interrogative words: \"What\", \"Which\", \"Who\", \"Where\", \"How\"\n- Always ends with a question mark\n- Polite inquiry tone without urgency or commands"
+  }
+}

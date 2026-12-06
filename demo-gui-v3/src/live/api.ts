@@ -126,6 +126,8 @@ const RunSettings = z.object({
   styles: z.array(z.string()),
   difficulties: z.array(z.string()),
   n_samples: z.number().int(),
+  /** smaller systems under test added to the benchmark (gateway --extra-system); never part of the council */
+  extra_systems: z.array(z.string()).optional(),
 })
 /** The settings of a run as the form edits them (RunSettings of gateway/abiss_gateway/jobs.py, without the seed). */
 export type RunSettingsT = z.infer<typeof RunSettings>
@@ -144,6 +146,8 @@ const Settings = z.looseObject({
   n_samples_range: z.tuple([z.number().int(), z.number().int()]),
   /** the size of an upload (gateway --max-upload-mb); absent from a gateway before it, which takes MAX_UPLOAD_MB */
   max_upload_mb: z.number().int().optional(),
+  /** the smaller systems a visitor may add to the benchmark (gateway --extra-system); absent or empty: none */
+  extra_systems: z.array(z.string()).optional(),
 })
 export type GatewaySettings = z.infer<typeof Settings>
 
@@ -153,6 +157,8 @@ const Key = z.looseObject({
   references: z.looseObject({ table: z.string(), column: z.string() }).nullable(),
   /** inferred from the column names by the conversion, not declared in the file */
   inferred: z.boolean(),
+  /** confirmed or set by the visitor (POST api/keys) */
+  chosen: z.boolean().optional(),
 })
 export type SchemaKey = z.infer<typeof Key>
 
@@ -199,6 +205,14 @@ export function postUpload(file: File, name: string, fetcher: typeof fetch = fet
   return call(Upload, 'api/uploads', { method: 'POST', body: form }, fetcher)
 }
 
+/** The keys of the tables of one database as the visitor sets them: table -> primary key (or null), foreign keys. */
+export type KeysSpec = Record<string, { primary_key: string | null; foreign_keys: Record<string, { table: string; column: string }> }>
+
+/** POST api/keys: the keys of an uploaded CSV or Excel database (db: the database of a collection), checked and set by
+ * the gateway before the run; it answers the upload with its schema updated. */
+export const postKeys = (uploadId: string, db: string | null, tables: KeysSpec, fetcher: typeof fetch = fetch) =>
+  call(Upload, 'api/keys', postJson({ upload_id: uploadId, ...(db ? { db } : {}), tables }), fetcher)
+
 /** POST api/script: the run.sh of the upload and the questions the writers will write with these settings. */
 export const postScript = (uploadId: string, settings: RunSettingsT, fetcher: typeof fetch = fetch) =>
   call(Script, 'api/script', postJson({ upload_id: uploadId, settings: runSettings(settings) }), fetcher)
@@ -232,7 +246,15 @@ export function removeOnPageHide(target: EventTarget, pending: () => string | nu
 }
 
 /** only the fields of the form: the gateway refuses unknown settings, and keeps its own seed */
-const runSettings = (s: RunSettingsT): RunSettingsT => ({ models: s.models, categories: s.categories, styles: s.styles, difficulties: s.difficulties, n_samples: s.n_samples })
+const runSettings = (s: RunSettingsT): RunSettingsT => ({
+  models: s.models,
+  categories: s.categories,
+  styles: s.styles,
+  difficulties: s.difficulties,
+  n_samples: s.n_samples,
+  // only when chosen: a gateway without --extra-system refuses the field's values
+  ...(s.extra_systems?.length ? { extra_systems: s.extra_systems } : {}),
+})
 
 /* ---------- the form ---------- */
 
@@ -251,6 +273,8 @@ export const SINGLE_MODEL_PROBLEM = 'Live mode: choose exactly one model'
 export const LIVE_MODE_NOTE = 'Live mode: one model writes and judges (the paper’s council has three)'
 /** jobs.COUNCIL_SIZE_ERROR: a two-model council was never run (the importer recomputes every decision) */
 export const COUNCIL_SIZE_PROBLEM = 'One model or the full council of three'
+/** jobs.EXTRA_COUNCIL_ERROR: a smaller system is benchmarked only after a run of the council of three */
+export const EXTRA_COUNCIL_PROBLEM = 'A smaller system is evaluated only with the council of three'
 
 /** What the gateway would refuse in the settings (RunSettings.validate), or null; singleModel: the live mode; allModels: the
  * models the gateway offers (in process, a council is one model or all of them). */
@@ -264,7 +288,8 @@ export function settingsProblem(s: RunSettingsT, singleModel = false, allModels 
   const empty = lists.find(([, v]) => v.length === 0)
   if (empty) return `Choose at least one ${empty[0]}`
   if (singleModel) return s.models.length !== 1 ? SINGLE_MODEL_PROBLEM : null
-  return s.models.length !== 1 && s.models.length !== allModels ? COUNCIL_SIZE_PROBLEM : null
+  if (s.models.length !== 1 && s.models.length !== allModels) return COUNCIL_SIZE_PROBLEM
+  return s.extra_systems?.length && s.models.length !== allModels ? EXTRA_COUNCIL_PROBLEM : null
 }
 
 /** The categories grouped by type (answerable, ambiguous, unanswerable), each in the order of the gateway. */

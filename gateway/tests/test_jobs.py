@@ -25,24 +25,33 @@ from abiss_gateway.jobs import (
 FIXTURE = Path(__file__).parent / "fixtures/run_bikeshare/intermediate/bikeshare_toy/intermediate_initial.json"
 
 
-def test_mini_run_is_valid_and_writes_18_questions():
-    # 3 models x (AnswerableWithoutEvidence 1 + StructureAmbiguityAttachment 2 + LexicalVagueness 2
-    # + MissingSchemaRelationships 1): an ambiguous candidate is a group of two questions, one per meaning
+# The mini run of v3 (21-22 Nov runs, fixtures): four subcategories, Lexical Vagueness the second ambiguous one
+MINI_V3 = RunSettings(models=MODELS, categories=("AnswerableWithoutEvidence", "StructureAmbiguityAttachment",
+                                                 "LexicalVagueness", "MissingSchemaRelationships"),
+                      styles=("formal",), difficulties=("simple",))
+
+
+def test_mini_run_is_valid_and_writes_12_questions():
+    # 3 models x (AnswerableWithoutEvidence 1 + StructureAmbiguityAttachment 2 + MissingSchemaRelationships 1): an
+    # ambiguous candidate is a group of two questions, one per meaning; one subcategory of each type
     s = RunSettings.mini_run()
     s.validate()
-    assert question_count(s) == 18
+    assert question_count(s) == 12
+    assert {KINDS[c] for c in s.categories} == {"answerable", "ambiguous", "unanswerable"}
+    assert question_count(MINI_V3) == 18
 
 
-def test_mini_run_writes_12_candidates_an_ambiguous_pair_counting_once():
-    # what the Results tile counts (one index row per candidate): 3 models x 4 subcategories
-    assert candidate_count(RunSettings.mini_run()) == 12
+def test_mini_run_writes_9_candidates_an_ambiguous_pair_counting_once():
+    # what the Results tile counts (one index row per candidate): 3 models x 3 subcategories
+    assert candidate_count(RunSettings.mini_run()) == 9
+    assert candidate_count(MINI_V3) == 12
 
 
 def test_question_count_matches_the_first_real_run():
     questions = json.loads(FIXTURE.read_text(encoding="utf-8"))["questions"]
-    assert len(questions) == question_count(RunSettings.mini_run())
+    assert len(questions) == question_count(MINI_V3)
     groups = {(q["generator_model"], q["category"]["name"], q["category"]["subname"]) for q in questions}
-    assert len(groups) == candidate_count(RunSettings.mini_run())
+    assert len(groups) == candidate_count(MINI_V3)
     per = Counter((q["generator_model"], q["category"]["name"], q["category"]["subname"]) for q in questions)
     for q in questions:
         c = q["category"]
@@ -96,15 +105,15 @@ def test_protocol_toml_parses_and_names_only_this_db():
     p = doc["protocol"]
     assert p["db_ids"] == ["bikeshare_toy"]
     assert p["db_name"] == "uploaded"
-    assert len(p["categories"]) == 4 and p["model_names"][0] == "gpt-oss-120b"
-    assert p["sampling_overrides"] == "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json"
+    assert len(p["categories"]) == 3 and p["model_names"][0] == "gpt-oss-120b"
+    assert p["sampling_overrides"] == "/home/abiss-pod/abiss-live/abiss/configs/sampling.json"
     assert "limit_categories" not in p
 
 
 def test_machine_toml_uses_absolute_paths():
     doc = tomllib.loads(machine_toml("abiss-live/jobs/j1"))
-    assert doc["models_dir"] == "/home/luca-sala/abiss-live/models"
-    assert doc["databases"]["uploaded"] == "/home/luca-sala/abiss-live/jobs/j1/db"
+    assert doc["models_dir"] == "/home/abiss-pod/abiss-live/models"
+    assert doc["databases"]["uploaded"] == "/home/abiss-pod/abiss-live/jobs/j1/db"
     assert doc["generation"]["tensor_parallel_size"] == 2
 
 
@@ -262,3 +271,48 @@ def test_a_job_that_loads_its_own_models_stops_the_resident_worker_first():
     server = run_script("j1", "db", backend=BACKEND_SERVER, model=MODELS[0])
     assert stop in server and server.index(stop) < server.index('serve.sh" start')
     assert stop not in resident_run_script("j1", "db")
+
+
+def test_two_awake_gives_each_model_its_share_and_every_awake_pair_fits():
+    from abiss_gateway.jobs import AWAKE_MODELS, AWAKE_SHARES, engine_overrides_json
+    doc = tomllib.loads(machine_toml("abiss-live/jobs/j1", two_awake=True))
+    for section in ("generation", "benchmark"):
+        assert "gpu_memory_utilization" not in doc[section]  # a run-wide share would replace the per-model ones
+        assert doc[section]["engine_overrides"].endswith("abiss-live/worker/engine_overrides.json")
+    shares = {m: v["gpu_memory_utilization"] for m, v in json.loads(engine_overrides_json()).items()}
+    from abiss_gateway.jobs import EXTRA_SYSTEMS
+    assert shares == AWAKE_SHARES and set(shares) == set(MODELS) | set(EXTRA_SYSTEMS)
+    for other in MODELS:
+        if other not in AWAKE_MODELS:  # the awake one, one other awake, the third asleep (~4 GiB of 140 per GPU)
+            assert sum(AWAKE_SHARES[m] for m in AWAKE_MODELS) + AWAKE_SHARES[other] + 4 / 140 <= 0.93
+    for other in (*MODELS, *EXTRA_SYSTEMS):
+        if other not in AWAKE_MODELS:  # with a smaller system warmed too: one more engine asleep
+            assert sum(AWAKE_SHARES[m] for m in AWAKE_MODELS) + AWAKE_SHARES[other] + 2 * 4 / 140 <= 0.95
+
+
+# --- a smaller system under test (gateway --extra-system) ----------------------------------------------------------------
+
+def test_a_smaller_system_is_a_benchmark_setting_of_the_council_of_three():
+    import dataclasses
+    from abiss_gateway.jobs import EXTRA_COUNCIL_ERROR, EXTRA_SYSTEMS, resident_bench_script
+    base = RunSettings.mini_run()
+    assert base.extra_systems == () and EXTRA_SYSTEMS == ("Qwen2.5-7B-Instruct",)
+    dataclasses.replace(base, extra_systems=EXTRA_SYSTEMS).validate()
+    for bad, msg in (((("Qwen2.5-32B-Instruct",)), "Unknown smaller system"), ((EXTRA_SYSTEMS * 2), "named twice")):
+        with pytest.raises(SettingsError, match=msg):
+            dataclasses.replace(base, extra_systems=bad).validate()
+    with pytest.raises(SettingsError, match=EXTRA_COUNCIL_ERROR):
+        dataclasses.replace(RunSettings.mini_run(single_model=True), extra_systems=EXTRA_SYSTEMS).validate()
+    with pytest.raises(SettingsError, match=EXTRA_COUNCIL_ERROR):
+        dataclasses.replace(RunSettings.mini_run(single_model=True), extra_systems=EXTRA_SYSTEMS).validate(single_model=True)
+    # the benchmark runs it after the three models, with its own result file; the council (model_names) stays the three
+    text = bench_script("j1", "db", 1, extras=EXTRA_SYSTEMS)
+    assert '"$ABISS_HOME/models/Qwen2.5-7B-Instruct"' in text and '"$BENCH/results/Qwen2.5-7B-Instruct.json"' in text
+    assert text.index("NVIDIA-Nemotron") < text.index("Qwen2.5-7B-Instruct")
+    subprocess.run(["bash", "-n"], input=text, text=True, check=True)
+    resident = resident_bench_script("j1", "db", 1, pod_home="/home/u", extras=EXTRA_SYSTEMS)
+    assert "/home/u/abiss-live/models/Qwen2.5-7B-Instruct" in resident
+    assert "results/Qwen2.5-7B-Instruct.json" in resident
+    with pytest.raises(SettingsError):
+        bench_script("j1", "db", 1, extras=("other",))
+    assert "Qwen2.5-7B-Instruct" not in benchmark_toml()

@@ -8,7 +8,7 @@ State lives in `state/` (`jobs.json`, `jobs/<id>/{db,run,bench<n>}`, `exports/`)
 Before the doors open (laptop, in `~/abiss-live/gateway`; the JupyterLab tab of the pod open in Chrome, the bridge
 extension connected):
 
-1. Start the gateway. The two configurations (A and B as in the paper's Scenario 1 and in `CODA.md`; Luca chooses):
+1. Start the gateway. The two configurations (A and B as in the paper's Scenario 1; the presenter chooses):
 
    Configuration A, the live mode: one model alone behind the resident server (gpt-oss-120b, Qwen3.5 or Nemotron, the
    visitor's choice). Measured on 21 Nov with gpt-oss-120b: about 64 s of generation per mini run, 2 min 46 s from
@@ -45,6 +45,26 @@ extension connected):
    after every job, so that a second engine never starts beside one in use). A job without `--resident`, and the
    council server, stop a running worker first (it holds the GPUs and the pinned memory).
 
+   The gateway's own share of a resident job (4 Dec 2026; about 2 min of a 16-min two-database job before, each call
+   through the bridge costing about 4 s): the job's files (databases, protocol, machine file, run.sh, the worker's files
+   when this gateway has not sent them yet) go in one tar.gz with the start of run.sh in one kernel call
+   (`BridgePod.deliver`; 31 s to the worker's start before). run.sh goes on with the benchmark by itself as soon as the
+   generation ends well (exit code 0, the end event "finished", at least one accepted question): the gateway sends
+   `bench1/bench.sh` with the job, and run.sh becomes it (`exec`, so `run/pid` stays the handle on the job's group), while
+   the gateway imports the questions and then adopts the running attempt (51 s between the two ABISS calls before). The
+   poll that sees the benchmark end brings back its folder (`snapshot(archive=...)`, up to 1 MiB packed) and needs no
+   stop of a group that is gone (35 s to Ready before). A cancel, or an import that fails, stops the chained benchmark
+   with the job's group; a retry runs `bench2`.
+
+   A smaller system under test, the visitor's choice (`--extra-system`, at the booth only, not in the paper): the upload
+   dialog then offers Qwen2.5-7B-Instruct (one of the nine systems of the ABISS paper, `~/abiss-live/models/
+   Qwen2.5-7B-Instruct`) besides the three models. A job that ticks it benchmarks four systems instead of three; the
+   council and the simulated user stay the three models, and the 7B never writes or judges. The resident worker warms
+   it too when its folder is on the pod (about 15 GiB more of pinned host memory, one more sleeping engine), so that
+   the choice loads nothing; its dialogues open on Benchmarking and Four Modes beside the three others.
+
+       uv run python -m abiss_gateway --port 8765 --operator --resident --extra-system
+
    Leave out `--operator` if nobody will edit `run.sh` or remove a finished database.
 2. **Operator token.** With `--operator` the gateway prints one line at start: `Operator token (...): <token>`. Open
    the GUI as `http://127.0.0.1:8765/?operator=1`. The page asks for the token once per browser session (a prompt) and
@@ -65,7 +85,7 @@ extension connected):
    logs/keepawake.out 2>&1 < /dev/null &` (the conda python: the venv has no `websocket`). It keeps a kernel busy for at
    most 10 h; `touch ~/abiss-live/STOP_KEEPAWAKE` ends it within 30 s (remove the file before the next start).
 
-What a visitor can queue (without the token): a run of at most 24 candidates (twice the mini run of 12), one queued or
+What a visitor can queue (without the token): a run of any size (the presenter watches the booth), one queued or
 running job per database, and at most 3 jobs waiting in the queue. Uploads: at most 3 visitors' uploads without a
 job at once. When all three are taken, the oldest one older than 10 min is removed to make room; otherwise 429, with
 the wait. Those uploads and the conversions in progress take at most 1 GiB (413). Any upload, the operator's too, is
@@ -105,7 +125,7 @@ after 15 min without a job.
 
 **End of day.** Stop the gateway (Ctrl-C), then:
 
-    uv run python -m abiss_gateway.cleanup --end-of-day --keep healthtech_toy
+    uv run python -m abiss_gateway.cleanup --end-of-day --keep healthtech_toy --keep datahealth_dbs
 
 This removes every uploaded database except those named with `--keep`, on the laptop and on the pod. That covers their
 jobs, their questions in the demo data, their upload folders and downloads, and `abiss-live/jobs/<id>/` on the pod.
@@ -113,6 +133,62 @@ The command then stops the council server. `healthtech_toy` is the plan-B databa
 remove everything. A collection (a `.zip` of several databases) is kept, or removed, whole by its name: `--keep toys`. The command refuses while a gateway answers on `--port` (8765). If the pod cannot be reached, the
 pod copies stay and the command says so; run it again once the bridge is back. Removing a database in the GUI also
 removes its jobs' folders on the pod (best effort).
+
+## Council profiles (`--council light`)
+
+The council is the three models that write the questions, validate them, play the simulated user and are the systems
+under test of the benchmark. `--council paper` (the default) is the paper's three, and nothing changes without the
+option. `--council light` gives the uploads a lighter, faster council: `gemma-4-26B-A4B-it`, `Qwen3.6-35B-A3B-FP8` and
+`Inkling-2-Mini` (Gemma 4, Qwen3.6, Inkling 2 Mini on screen). The profiles live in one place, `jobs.COUNCILS`.
+
+    uv run python -m abiss_gateway.worker_ctl start --council light [--tensor-parallel 4]
+    uv run python -m abiss_gateway --port 8765 --operator --resident --council light [--tensor-parallel 4]
+
+- **What it changes.** The models that `/api/settings` offers, and those of each new job. Its `protocol.toml` and
+  `benchmark.toml` take their sampling from `abiss/configs/sampling_light.json` instead of `sampling.json`. The job
+  still benchmarks after its generation, with the three light models as the simulated user and the systems under test.
+- **Its own Python.** Inkling 2 Mini needs a vLLM nightly (0.35.0 or later); the paper's runs use vLLM 0.32.0 in
+  `~/abiss-live/.venv`. A light job's `run.sh` and `bench.sh` call `~/abiss-live/.venv-light/bin/python`, and
+  `worker.sh` starts the worker with it (`council.json` names the environment: `"venv": ".venv-light"`). `env.sh` is
+  the same for both. The paper's scripts keep `.venv`.
+- **The resident worker.** With `--resident`, the worker warms the three light models and keeps all three awake: none
+  sleeps or wakes between two uses, so `--two-awake` is not needed. `awake.json` lists the three, and
+  `engine_overrides.json` gives each its share of every GPU (0.30, 0.26 and 0.22: weights of about 24, 17.5 and 9.5 GiB
+  per GPU at tensor parallel 2, the rest KV cache). The gateway also writes `council.json` (the models that `worker.py`
+  warms, and its Python environment). Without `--resident`, a job's own ABISS call loads the three in turn at sleep level 1, with 0.85 of the GPUs
+  each, as the paper's council does.
+- **Switching council.** Give `worker_ctl` the same `--council` and `--tensor-parallel` as the gateway. If a worker is
+  already running with other models or other engine settings, `worker.sh start` stops it and starts it again; the next
+  job pays the warm-up.
+- **`--tensor-parallel 4`** (the booth server's four GPUs) sets `tensor_parallel_size` in the jobs' and the worker's
+  machine files. It applies only when given; without it the size is 2.
+- **What stays.** The demo's stored runs keep the paper's council. A job queued under one council and run after a
+  restart with the other gets its own models' files, but the worker is warmed for the new council and the job's
+  machine file follows the new start's `--two-awake` setting. Let the queue empty, or remove its jobs, before you switch.
+  The live mode (`--council-server`) and the smaller system
+  (`--extra-system`) work with the paper's council only, and the gateway refuses them with `--council light` at start.
+- **On the pod.** Each light model's weights must be in `~/abiss-live/models/<folder>` (the three folder names above),
+  `~/abiss-live/abiss/configs/sampling_light.json` must exist, and `~/abiss-live/.venv-light` must hold ABISS's
+  dependencies with the vLLM nightly.
+
+### The booth's council (`--council light-gptoss-q`)
+
+The booth's runs (5-6 Dec 2026) use the profile `light-gptoss-q`: `gemma-4-26B-A4B-it`, `Qwen3.6-35B-A3B-FP8` and
+`gpt-oss-20b` (Gemma 4, Qwen3.6, GPT-OSS-20B on screen), all three awake at tensor parallel 1: Qwen3.6 alone on GPU 0
+with its MTP speculative decoding (share 0.85), Gemma 4 and gpt-oss-20b together on GPU 1 (0.48 and 0.40). It needs the
+same `.venv-light` and `sampling_light.json` as `light`, and ABISS at the demo's commit (the `abiss/` folder of the
+public repository, `abiss/DEMO_CHANGES.md`). The default stays `--council paper`; start the booth with:
+
+    uv run python -m abiss_gateway.worker_ctl start --council light-gptoss-q
+    uv run python -m abiss_gateway --port 8765 --operator --resident --council light-gptoss-q
+
+With every engine awake, the worker asks the three models at once (`ABISS_PARALLEL_MODELS=1`, set by the worker). For
+times like the booth's, also export `ABISS_PARALLEL_STAGES=1` (validation stages 3 to 10 at once) and
+`ABISS_PARALLEL_BENCH=1` (the benchmark's phases overlapped) in `env.sh` on the GPU server. Measured on two H200 GPUs with the worker
+warm, for the example upload `toy_db/exports/nexora.zip` (DataHealth_DBs, two databases): first candidates within a
+minute of the upload, dialogues on every screen after 2.6 to 3.9 min; with three uploads at once, the third had its
+dialogues within 9 min. The other profiles (`light`, `light-fast`, `light-nemotron`, `light-gptoss`, `light-fast-q`,
+`light-mirror`) are the variants measured on the way there; the profiles live in `jobs.COUNCILS`.
 
 ## Upload formats
 

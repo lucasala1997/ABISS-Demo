@@ -18,6 +18,7 @@ import {
   settingsProblem,
   SINGLE_MODEL_PROBLEM,
   COUNCIL_SIZE_PROBLEM,
+  EXTRA_COUNCIL_PROBLEM,
   liveMode,
   toggle,
   fullTaxonomyClick,
@@ -226,6 +227,17 @@ describe('the endpoints', () => {
     expect(JSON.parse((g.mock.calls[0][1] as RequestInit).body as string).script).toBe('#!/bin/bash\necho hi\n')
   })
 
+  it('POST api/jobs sends the smaller systems only when one is chosen (a gateway without --extra-system refuses them)', async () => {
+    const job = { id: 'j1', db_id: 'bikeshare_toy', phase: 'queued', stage: null, message: '', created: 1, started: null, finished: null, settings: {}, script: '', connection_ok: true }
+    const body = (f: ReturnType<typeof fetcherOf>) => JSON.parse((f.mock.calls[0][1] as RequestInit).body as string).settings
+    const f = fetcherOf(json(job))
+    await postJob('u1', { ...SETTINGS.defaults, extra_systems: [] }, undefined, f)
+    expect('extra_systems' in body(f)).toBe(false)
+    const g = fetcherOf(json(job))
+    await postJob('u1', { ...SETTINGS.defaults, extra_systems: ['Qwen2.5-7B-Instruct'] }, undefined, g)
+    expect(body(g).extra_systems).toEqual(['Qwen2.5-7B-Instruct'])
+  })
+
   it('DELETE api/uploads/<db>, quietly: true when gone (404 included)', async () => {
     const f = fetcherOf(json({ deleted: 'bikeshare_toy' }))
     expect(await deleteUpload('bikeshare_toy', f)).toBe(true)
@@ -259,6 +271,12 @@ describe('the run settings', () => {
   it('toggle keeps the order of the gateway', () => {
     expect(toggle(['c', 'a'], 'b', ['a', 'b', 'c'])).toEqual(['a', 'b', 'c'])
     expect(toggle(['a', 'b', 'c'], 'b', ['a', 'b', 'c'])).toEqual(['a', 'c'])
+  })
+
+  it('settingsProblem: a smaller system only with the council of three (jobs.EXTRA_COUNCIL_ERROR)', () => {
+    const s: RunSettingsT = { ...SETTINGS.defaults, extra_systems: ['Qwen2.5-7B-Instruct'] }
+    expect(settingsProblem(s)).toBeNull()
+    expect(settingsProblem({ ...s, models: s.models.slice(0, 1) })).toBe(EXTRA_COUNCIL_PROBLEM)
   })
 
   it('settingsProblem says what is missing, as the gateway does', () => {

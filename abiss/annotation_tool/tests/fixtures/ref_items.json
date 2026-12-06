@@ -1,0 +1,127 @@
+[
+ {
+  "dataset": "bird_dev",
+  "db_id": "shop",
+  "category": "Lexical Vagueness",
+  "question": "Hey, which customers spend a *lot* with us?",
+  "evidence": null,
+  "hidden_knowledge": "Spending a lot means orders that total more than 200.",
+  "reference_sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200",
+  "reference_columns": [
+   "name"
+  ],
+  "reference_row_count": 7,
+  "reference_first_rows": [
+   [
+    "Ada"
+   ],
+   [
+    "Bruno"
+   ],
+   [
+    "Carla"
+   ],
+   [
+    "Dario"
+   ],
+   [
+    "Fabio"
+   ],
+   [
+    "Gaia"
+   ],
+   [
+    "Irene"
+   ]
+  ],
+  "reference_error": null,
+  "systems_answers": [
+   {
+    "systems_with_this_result": 6,
+    "example_sql": "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200 ORDER BY total DESC",
+    "error": null,
+    "columns": [
+     "name",
+     "total"
+    ],
+    "row_count": 7,
+    "first_rows": [
+     [
+      "Ada",
+      "450.5"
+     ],
+     [
+      "Fabio",
+      "419.75"
+     ],
+     [
+      "Bruno",
+      "265.25"
+     ],
+     [
+      "Gaia",
+      "255.5"
+     ],
+     [
+      "Carla",
+      "238.5"
+     ],
+     [
+      "Irene",
+      "222.25"
+     ],
+     [
+      "Dario",
+      "205.9"
+     ]
+    ]
+   },
+   {
+    "systems_with_this_result": 2,
+    "example_sql": "SELECT name FROM customers WHERE vip = 1",
+    "error": null,
+    "columns": [
+     "name"
+    ],
+    "row_count": 4,
+    "first_rows": [
+     [
+      "Ada"
+     ],
+     [
+      "Dario"
+     ],
+     [
+      "Gaia"
+     ],
+     [
+      "Luca"
+     ]
+    ]
+   },
+   {
+    "systems_with_this_result": 1,
+    "example_sql": "SELECT total FROM customers",
+    "error": "no such column: total",
+    "columns": null,
+    "row_count": null,
+    "first_rows": null
+   }
+  ],
+  "other_meaning_of_the_pair": {
+   "hidden_knowledge": "Spending a lot means orders that total more than 300.",
+   "sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 300"
+  },
+  "schema": {
+   "tables_in_the_queries": [
+    "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT, vip INTEGER)",
+    "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount REAL, placed TEXT)"
+   ],
+   "all_tables_of_the_database": [
+    "customers",
+    "orders"
+   ]
+  },
+  "id": "r01"
+ }
+]

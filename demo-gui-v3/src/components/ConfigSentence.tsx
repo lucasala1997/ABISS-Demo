@@ -3,7 +3,7 @@ import { ChevronDown, Database } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useLocation } from 'wouter'
 import { useData } from '../data/context'
-import { councilLabel } from '../data/dbStats'
+import { councilMenu } from '../data/dbStats'
 import { options, type Field, type Option, type Screen, type Selection } from '../data/questions'
 import { useJobs } from '../live/jobs'
 import { uploadedOptions, uploadedTarget } from '../live/menu'
@@ -165,15 +165,13 @@ export function DbTokens({ sel, screen, set }: { sel: Selection; screen: Screen;
 /** The menu of the council: its models are those of the recorded run, the others are shown but cannot be chosen. */
 export function CouncilToken({ sel }: { sel?: Pick<Selection, 'collection' | 'db'> } = {}) {
   const d = useData()
-  const { label, models } = sel ? councilLabel(d.question_index ?? [], sel.collection, sel.db, d.models.council.length, d.collections?.find((c) => c.id === sel.collection)?.status === 'upload') : { label: `council · ${d.models.council.length} LLMs`, models: null }
-  const members = (models ?? d.models.council).map((m) => ({ value: m, label: m, count: 0, disabled: false, note: 'in this run' }))
-  const others = d.models.agents.filter((a) => !(models ?? d.models.council).includes(a.name)).map((a) => ({ value: a.name, label: a.name, count: 0, disabled: true, note: 'not in this run' }))
+  const { label, options } = councilMenu(d, sel)
   return (
     <Token
       label="council"
       value="council"
       placeholder={label}
-      options={[{ value: 'council', label, count: 0, disabled: false, note: '' }, ...members.map((m) => ({ ...m, disabled: true })), ...others]}
+      options={options}
       onChange={() => {}}
       mono
       footer="Any LLM can sit in the council. This replay shows the models of the recorded run."

@@ -296,7 +296,7 @@
                     "question_text": "For each maintenance record, identify the member who reported the issue and provide the issue type.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -336,7 +336,7 @@
                     "question_text": "Identify the department that sold each product listed in the catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -376,7 +376,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -416,7 +416,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -456,7 +456,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -496,7 +496,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -536,7 +536,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -576,7 +576,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -616,7 +616,7 @@
                     "question_text": "What is the total membership fee paid by members who are on an annual plan?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -656,7 +656,7 @@
                     "question_text": "What is the total value of all contracts that are currently active?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -714,7 +714,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -754,7 +754,7 @@
                     "question_text": "Show the names of stations and members with status active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -794,7 +794,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -834,7 +834,7 @@
                     "question_text": "List the employees and managers hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -874,7 +874,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -914,7 +914,7 @@
                     "question_text": "I would like to know which stations have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -954,7 +954,7 @@
                     "question_text": "What is the total membership fee paid by members who are on an annual plan?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -994,7 +994,7 @@
                     "question_text": "What is the total value of all contracts that are currently active?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [

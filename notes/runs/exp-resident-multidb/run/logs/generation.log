@@ -1,11 +1,16 @@
-2026-11-22 11:25:01,821 - utils.model_configs - INFO - Sampling values for /home/luca-sala/abiss-live/models/gpt-oss-120b (/home/luca-sala/abiss-live/models/gpt-oss-120b/generation_config.json): {'temperature': 1.0, 'top_p': 1.0, 'max_tokens': 8192, 'seed': 42}
-2026-11-22 11:25:01,832 - utils.model_configs - INFO - Sampling values for /home/luca-sala/abiss-live/models/gpt-oss-120b (/home/luca-sala/abiss-live/models/gpt-oss-120b/generation_config.json): {'temperature': 1.0, 'top_p': 1.0, 'max_tokens': 8192, 'seed': 42}
-Check Duplicate Validation:   0%|          | 0/8 [00:00<?, ?it/s]Check Duplicate Validation: 100%|██████████| 8/8 [00:00<00:00, 8040.84it/s]
-SQL Executability Validation:   0%|          | 0/10 [00:00<?, ?it/s]SQL Executability Validation:  20%|██        | 2/10 [00:00<00:00, 19.43it/s]SQL Executability Validation: 100%|██████████| 10/10 [00:00<00:00, 77.06it/s]
+2026-11-22 11:25:01,821 - utils.model_configs - INFO - Sampling values for /home/abiss-pod/abiss-live/models/gpt-oss-120b (/home/abiss-pod/abiss-live/models/gpt-oss-120b/generation_config.json): {'temperature': 1.0, 'top_p': 1.0, 'max_tokens': 8192, 'seed': 42}
+2026-11-22 11:25:01,832 - utils.model_configs - INFO - Sampling values for /home/abiss-pod/abiss-live/models/gpt-oss-120b (/home/abiss-pod/abiss-live/models/gpt-oss-120b/generation_config.json): {'temperature': 1.0, 'top_p': 1.0, 'max_tokens': 8192, 'seed': 42}
+
+Check Duplicate Validation:   0%|          | 0/8 [00:00<?, ?it/s]
+Check Duplicate Validation: 100%|██████████| 8/8 [00:00<00:00, 8040.84it/s]
+
+SQL Executability Validation:   0%|          | 0/10 [00:00<?, ?it/s]
+SQL Executability Validation:  20%|██        | 2/10 [00:00<00:00, 19.43it/s]
+SQL Executability Validation: 100%|██████████| 10/10 [00:00<00:00, 77.06it/s]
 2026-11-22 11:25:42,822 - validators.sql_executability - INFO - [SQLExecutability] Removing group amb_99f2fcc58580a9ff: results are equivalent under the EX comparator (prediction 'SELECT "employee_id" FROM "employees" WHERE "salary" > 150000;', reference 'SELECT employee_id FROM employees WHERE salary > 100000;') | 'Please list employees with high salaries.'
 2026-11-22 11:25:42,822 - validators.sql_executability - INFO - [SQLExecutability] Removing group amb_99f2fcc58580a9ff: results are equivalent under the EX comparator (prediction 'SELECT "employee_id" FROM "employees" WHERE "salary" > 150000;', reference 'SELECT employee_id FROM employees WHERE salary > 100000;') | 'Please list employees with high salaries.'
-2026-11-22 11:26:04,710 - validators.information_sufficiency - INFO - [information_sufficiency] Removing question 0: the only council model, the question's writer, has not reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model | 'Show the names of stations and members with status active.'
-2026-11-22 11:26:04,711 - validators.information_sufficiency - INFO - [information_sufficiency] Removing question 2: the only council model, the question's writer, has not reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model | 'List the employees and managers hired after 2020.'
+2026-11-22 11:26:04,710 - validators.information_sufficiency - INFO - [information_sufficiency] Removing question 0: the only council model, the question's writer, has not reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model | 'Show the names of stations and members with status active.'
+2026-11-22 11:26:04,711 - validators.information_sufficiency - INFO - [information_sufficiency] Removing question 2: the only council model, the question's writer, has not reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result, the writer, counted as the only council model | 'List the employees and managers hired after 2020.'
 2026-11-22 11:26:04,711 - validators.information_sufficiency - INFO - [information_sufficiency] 6 of 8 questions kept: reached by a council model whose attempt counts
 2026-11-22 11:26:04,711 - validators.information_sufficiency - INFO - [information_sufficiency] Answerable (Without Evidence): 2 checked, 2 reached, 0 removed
 2026-11-22 11:26:04,711 - validators.information_sufficiency - INFO - [information_sufficiency] Lexical Vagueness: 2 checked, 2 reached, 0 removed
@@ -23,4 +28,4 @@
 2026-11-22 11:26:23,517 - validators.category_consistency - INFO - [CategoryConsistency] Structure Ambiguity (Attachment Ambiguity): questions take the shape(s) [(False, True, True, True)]
 2026-11-22 11:26:23,517 - validators.category_consistency - INFO - [CategoryConsistency] Structure Ambiguity (Scope Ambiguity): questions take the shape(s) [(False, True, True, True)]
 2026-11-22 11:26:23,518 - validators.category_consistency - INFO - [CategoryConsistency] 1 Lexical Vagueness questions not compared with Conflicting Knowledge: its questions take another shape
-2026-11-22 11:26:35,218 - validators.category_consistency - INFO - [CategoryConsistency] /home/luca-sala/abiss-live/models/gpt-oss-120b: 0 of 11 first answers named the competitor, 0 repeated with the order swapped
+2026-11-22 11:26:35,218 - validators.category_consistency - INFO - [CategoryConsistency] /home/abiss-pod/abiss-live/models/gpt-oss-120b: 0 of 11 first answers named the competitor, 0 repeated with the order swapped

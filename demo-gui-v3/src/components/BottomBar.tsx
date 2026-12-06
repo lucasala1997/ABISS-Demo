@@ -1,4 +1,4 @@
-import { Pause, Play, Radio, RotateCcw, SkipForward, StepBack, StepForward } from 'lucide-react'
+import { Pause, Play, RotateCcw, SkipForward, StepBack, StepForward } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { Speed } from '../replay/engine'
 import type { Replay } from '../replay/useReplay'
@@ -6,7 +6,6 @@ import { useApp } from '../state/app'
 import { Segmented, Tip } from './ui'
 import { cx } from './styles'
 
-const LIVE_TIP = 'Runs the pipeline on a connected server. Not connected in this build.'
 
 function IconBtn({ label, onClick, children, disabled, primary }: { label: string; onClick: () => void; children: ReactNode; disabled?: boolean; primary?: boolean }) {
   return (
@@ -25,13 +24,12 @@ function IconBtn({ label, onClick, children, disabled, primary }: { label: strin
 
 /**
  * The controls of the replay, fixed at the bottom of the screen so that they stay in reach under long SQL:
- * restart, step back, play/pause, step forward, skip to end, speed, and the Live button (not connected in this build).
+ * restart, step back, play/pause, step forward, skip to end and speed. (The Live button of v2, never connected, is gone: 3 Dec 2026.)
  */
 export function BottomBar({ replay, note }: { replay: Replay; note?: ReactNode }) {
   const speed = useApp((s) => s.speed)
   const setSpeed = useApp((s) => s.setSpeed)
   const present = useApp((s) => s.present)
-  const paper = useApp((s) => s.paper)
   const { status, index, steps } = replay.state
   const running = status === 'running'
   return (
@@ -68,13 +66,6 @@ export function BottomBar({ replay, note }: { replay: Replay; note?: ReactNode }
         </span>
         {note}
       </div>
-      {!paper && (
-        <Tip content={LIVE_TIP}>
-          <button aria-disabled className="flex cursor-not-allowed items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-[0.85rem] font-semibold text-ink-3">
-            <Radio className="size-4" aria-hidden /> Live
-          </button>
-        </Tip>
-      )}
     </div>
   )
 }

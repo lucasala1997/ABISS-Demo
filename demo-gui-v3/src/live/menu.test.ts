@@ -100,6 +100,17 @@ describe('the "Uploaded" group of the database menu', () => {
     expect(b).toMatchObject({ label: 'bikeshare', disabled: true, count: 0, note: 'benchmarking' })
   })
 
+  it('while its run validates with candidates in the data, a database can be chosen on Generate and Validate only', () => {
+    const validating = { bikeshare: job('bikeshare', { phase: 'validating', stage: 5, partial_stage: 4 }) }
+    const [g] = uploadedOptions(demo(true), sel(), 'generate', validating)
+    expect(g).toMatchObject({ label: 'bikeshare', disabled: false })
+    const [b] = uploadedOptions(demo(true), sel(), 'benchmark', validating)
+    expect(b).toMatchObject({ disabled: true, note: 'validating' })
+    // without candidates in the data it stays greyed, with where its job is
+    const [w] = uploadedOptions(demo(true), sel(), 'generate', { bikeshare: job('bikeshare', { phase: 'validating', stage: 5 }) })
+    expect(w).toMatchObject({ disabled: true })
+  })
+
   it('when the collection is Uploaded its databases are in the menu already: the group keeps only those still processing', () => {
     const opts = uploadedOptions(demo(true), sel({ collection: UPLOADED }), 'generate', { clinic: job('clinic', { phase: 'starting' }) })
     expect(opts.map((o) => o.label)).toEqual(['clinic'])

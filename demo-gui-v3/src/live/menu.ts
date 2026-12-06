@@ -4,11 +4,13 @@ import { dbLabel } from '../data/selectors'
 import { isBusy, jobLabel, jobNote, type Job } from './jobs'
 
 /** A database in the data whose job is at work: greyed, unless its job benchmarks (its questions are in the data, its
- * dialogues follow). */
-const held = (job: Job | undefined) => !!job && isBusy(job) && job.phase !== 'benchmarking'
-/** The note of a database without questions for the screen: its benchmark runs, or it has no dialogues. */
+ * dialogues follow) or validates with its candidates already in the data (partial imports). */
+const held = (job: Job | undefined) => !!job && isBusy(job) && job.phase !== 'benchmarking' && job.partial_stage == null
+/** The note of a database without questions for the screen: its run validates or benchmarks, or it has no dialogues. */
 const emptyNote = (screen: Screen, job: Job | undefined) =>
-  screen === 'generate' ? {} : { note: job?.phase === 'benchmarking' ? 'benchmarking' : 'no dialogues' }
+  screen === 'generate'
+    ? {}
+    : { note: job?.phase === 'benchmarking' ? 'benchmarking' : job && isBusy(job) ? 'validating' : 'no dialogues' }
 import { COLLECTION_SEP, UPLOADED, collectionDatabases, uploadedCollections, uploadedInData } from './uploaded'
 
 export { UPLOADED, uploadedInData }

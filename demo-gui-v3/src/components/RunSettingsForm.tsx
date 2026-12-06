@@ -270,6 +270,19 @@ export function RunSettingsForm({
         <ModelChoice models={options.models} value={value.models} single={single} onChange={(models) => onChange({ ...value, models })} />
       </Group>
 
+      {!!options.extra_systems?.length && !single && (
+        <Group title="Systems under test">
+          <p className="text-[0.8rem] text-ink-2">The three models above, and if you like a smaller one (it never writes or judges):</p>
+          <div className="flex flex-wrap gap-1.5">
+            {options.extra_systems.map((m) => (
+              <Check key={m} mono checked={value.extra_systems?.includes(m) ?? false} onChange={() => onChange({ ...value, extra_systems: toggle(value.extra_systems ?? [], m, options.extra_systems ?? []) })}>
+                {m}
+              </Check>
+            ))}
+          </div>
+        </Group>
+      )}
+
       <Group title="Subcategories">
         <SubcategoryPicker categories={options.categories} kinds={options.category_kinds} value={value.categories} onChange={(categories) => onChange({ ...value, categories })} />
       </Group>

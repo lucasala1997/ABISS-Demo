@@ -321,7 +321,7 @@
                     "question_text": "I would like to know the email address of the manager for each department.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -361,7 +361,7 @@
                     "question_text": "For each supplier, list the names of warehouses that are located in the same city as the supplier.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -401,7 +401,7 @@
                     "question_text": "I would like to retrieve the employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -441,7 +441,7 @@
                     "question_text": "I would like to retrieve the employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -481,7 +481,7 @@
                     "question_text": "I would like to list the suppliers and distributors approved in 2022.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -521,7 +521,7 @@
                     "question_text": "I would like to list the suppliers and distributors approved in 2022.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -561,7 +561,7 @@
                     "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -601,7 +601,7 @@
                     "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -641,7 +641,7 @@
                     "question_text": "I would like to see a list of suppliers with high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -681,7 +681,7 @@
                     "question_text": "I would like to see a list of suppliers with high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -721,7 +721,7 @@
                     "question_text": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -761,7 +761,7 @@
                     "question_text": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -821,7 +821,7 @@
                     "question_text": "I would like to retrieve the employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -861,7 +861,7 @@
                     "question_text": "I would like to retrieve the employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -901,7 +901,7 @@
                     "question_text": "I would like to list the suppliers and distributors approved in 2022.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -941,7 +941,7 @@
                     "question_text": "I would like to list the suppliers and distributors approved in 2022.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -981,7 +981,7 @@
                     "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1021,7 +1021,7 @@
                     "question_text": "Please list the employee_id, first_name, last_name, and salary of all active employees whose salaries are considered high.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1061,7 +1061,7 @@
                     "question_text": "I would like to see a list of suppliers with high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1101,7 +1101,7 @@
                     "question_text": "I would like to see a list of suppliers with high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1141,7 +1141,7 @@
                     "question_text": "I would like to know the number of employees whose status is active and whose salary exceeds 120000.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1181,7 +1181,7 @@
                     "question_text": "I would like to know the number of suppliers whose quality rating exceeds 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [

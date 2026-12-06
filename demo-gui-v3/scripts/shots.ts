@@ -181,6 +181,9 @@ async function paperMain() {
       // the counts of the whole run and the second interpretation: the figure shows one interpretation
       for (const p of d.querySelectorAll(':scope > p')) if (/^In this run/.test(p.textContent)) p.remove()
       for (const c of d.querySelectorAll(':scope > div')) if (/^Interpretation 2/i.test(c.textContent.trim())) c.remove()
+      // what the caption says (the rule of the stage) and the row counts, so that the text can be larger in one column
+      for (const s of d.querySelectorAll('span')) if (/^Each council model writes SQL/.test(s.textContent)) s.remove()
+      for (const s of d.querySelectorAll('li span')) if (/^runs on the database:/.test(s.textContent)) s.parentElement.remove()
     })()`)
     await capture(shotNamed('stage6-information-sufficiency'), ['stage-line', 'stage-detail'])
 

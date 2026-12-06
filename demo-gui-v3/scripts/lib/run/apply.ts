@@ -3,7 +3,7 @@ import path from 'node:path'
 import type { CategoryMode, Collection, Table } from '../../../src/data/schema'
 import type { DialogueImport } from './benchmark'
 import type { DemoJson, GenerationImport } from './generation'
-import { internalNames } from './names'
+import { internalNames, sameModels, type CouncilAgent } from './names'
 
 /* Puts the result of an import into the demo JSON and writes the detail files. Nothing here reads the run. */
 
@@ -35,6 +35,12 @@ function withCollection(d: DemoJson, entry: Collection): Collection[] {
   return [...ordered, ...resultsOnly]
 }
 
+/** The agents of the demo, with those of a run's other council that it does not have yet (same id: kept as it is). */
+const withAgents = <A extends { id: string }>(agents: A[], added: CouncilAgent[]) => [...agents, ...added.filter((a) => !agents.some((x) => x.id === a.id))]
+
+/** The council written on the entry of a collection: only one that is not the paper's (the paper's collections stay as they were). */
+const councilEntry = (d: DemoJson, council: string[]) => (council.length && !sameModels(council, d.models.council) ? { council } : {})
+
 /** A database of the collection that no earlier import listed: its tables come with the --databases step. */
 const newDatabase = (id: string, collection: string) => {
   const prefix = `${collection}${COLLECTION_SEP}`
@@ -45,16 +51,17 @@ const newDatabase = (id: string, collection: string) => {
 /**
  * The run of one or more uploaded databases: their questions replace only those they had before, the other uploaded
  * databases stay, the writers of the run join those of the demo, and the steps keep the counts of the replayed runs
- * (counts per collection would mix the runs of different uploads).
+ * (counts per collection would mix the runs of different uploads). The council of the run, when it is not the paper's,
+ * becomes that of the collection: Uploaded holds the databases of several uploads, and the GUI checks the writers of each.
  */
 function applyUpload(d: DemoJson, g: GenerationImport, collection: CollectionInput): DemoJson {
   const imported = new Set(g.databases)
   const databases = [...d.databases, ...g.databases.filter((id) => !d.databases.some((x) => x.id === id)).map((id) => newDatabase(id, collection.id))]
   return {
     ...d,
-    models: { ...d.models, generators: [...new Set([...(d.models.generators ?? []), ...g.generators])] },
+    models: { ...d.models, agents: withAgents(d.models.agents, g.agents), generators: [...new Set([...(d.models.generators ?? []), ...g.generators])] },
     databases,
-    collections: withCollection(d, { id: collection.id, name: collection.id, status: 'upload', source: collection.source, n_databases: databases.filter((x) => same(x.dataset, collection.id)).length }),
+    collections: withCollection(d, { id: collection.id, name: collection.id, status: 'upload', source: collection.source, n_databases: databases.filter((x) => same(x.dataset, collection.id)).length, ...councilEntry(d, g.council) }),
     question_index: [...(d.question_index ?? []).filter((r) => !(same(r.collection, collection.id) && imported.has(r.db_id))), ...g.index],
   }
 }
@@ -73,13 +80,13 @@ export function applyGeneration(d: DemoJson, g: GenerationImport, collection: Co
   const missing = g.databases.filter((id) => !d.databases.some((x) => x.id === id))
   return {
     ...d,
-    models: { ...d.models, generators: g.generators },
+    models: { ...d.models, agents: withAgents(d.models.agents, g.agents), generators: g.generators },
     validation_stages,
     databases: [
       ...d.databases,
       ...missing.map((id) => newDatabase(id, collection.id)),
     ],
-    collections: withCollection(d, { id: collection.id, name: collection.id, status: 'replay', source: collection.source, n_databases: g.databases.length }),
+    collections: withCollection(d, { id: collection.id, name: collection.id, status: 'replay', source: collection.source, n_databases: g.databases.length, ...councilEntry(d, g.council) }),
     question_index: [...(d.question_index ?? []).filter((r) => r.collection !== collection.id || r.run === 'legacy'), ...g.index],
   }
 }

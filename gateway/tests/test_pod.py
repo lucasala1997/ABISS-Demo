@@ -156,7 +156,8 @@ class FakeBridge:
             return {"outputs": [{"type": "stream", "text": buf.getvalue()}]}
         if action == "write":
             p = self.home / command["path"]
-            p.parent.mkdir(parents=True, exist_ok=True)
+            if not p.parent.is_dir():  # as JupyterLab's PUT /api/contents: the folder must exist
+                raise RuntimeError(f"No such directory: {command['path']}")
             p.write_text(command["content"], encoding="utf-8")
             return {}
         if action == "read":
@@ -219,7 +220,8 @@ def test_bridge_start_detached_closes_the_log_handle(bridge_pod):
 def test_bridge_put_text_small_uses_the_write_command(bridge_pod):
     pod, fake, home = bridge_pod
     pod.put_text("jobs/j1/run.sh", "echo small\n")
-    assert [c["action"] for c in fake.commands if c["action"] != "execute"] == ["write"]
+    # no folder yet: the write is refused, the kernel makes the folder, the write again (never an upload)
+    assert [c["action"] for c in fake.commands if c["action"] != "execute"] == ["write", "write"]
     assert fake.uploads == []
     assert (home / "jobs/j1/run.sh").read_text() == "echo small\n"
 
@@ -550,3 +552,155 @@ def test_bridge_get_dir_of_a_missing_folder_says_so_and_is_not_a_bridge_error(br
         pod.get_dir("abiss-live/jobs/gone/run", tmp_path / "local")
     assert not isinstance(info.value, BridgeError)
     assert fake.downloads == []
+
+
+
+def test_put_text_writes_at_once_and_makes_the_folder_only_when_missing(bridge_pod):
+    pod, fake, _home = bridge_pod
+    pod.put_text("jobs/j1/a.txt", "one")  # no folder yet: the write fails, the kernel makes it, the write again
+    assert (fake.home / "jobs/j1/a.txt").read_text() == "one"
+    executes = sum(c["action"] == "execute" for c in fake.commands)
+    pod.put_text("jobs/j1/b.txt", "two")  # the folder is there: one write, no kernel call
+    assert (fake.home / "jobs/j1/b.txt").read_text() == "two"
+    assert sum(c["action"] == "execute" for c in fake.commands) == executes
+
+
+def test_snapshot_reads_a_poll_in_one_kernel_call(bridge_pod):
+    pod, fake, _home = bridge_pod
+    d = fake.home / "jobs/j1"
+    (d / "run" / "intermediate").mkdir(parents=True)
+    (d / "status.json").write_text('{"phase": "started"}')
+    (d / "run" / "usage.jsonl").write_text("x" * 100 + "the end\n")
+    (d / "run" / "intermediate" / "b.json").write_text("{}")
+    (d / "run" / "intermediate" / "a.json").write_text("{}")
+    before = len(fake.commands)
+    snap = pod.snapshot("jobs/j1", "jobs/j1/status.json", "jobs/j1/run/usage.jsonl", 8, "jobs/j1/run/intermediate")
+    assert len(fake.commands) == before + 1 and fake.commands[-1]["action"] == "execute"
+    assert snap == {"status": '{"phase": "started"}', "usage": "the end\n", "listing": ["a.json", "b.json"], "alive": False}
+    none = pod.snapshot("jobs/j2", "jobs/j2/status.json", "jobs/j2/usage.jsonl", 8, "jobs/j2/nothing")
+    assert none == {"status": None, "usage": None, "listing": None, "alive": False}
+    assert pod.snapshot("jobs/j1", "jobs/j1/status.json") == {"status": '{"phase": "started"}', "usage": None,
+                                                               "listing": None, "alive": False}
+
+
+def test_snapshot_sees_a_live_group(bridge_pod):
+    import subprocess, time
+    pod, fake, _home = bridge_pod
+    d = fake.home / "jobs/j1"
+    (d / "run").mkdir(parents=True)
+    p = subprocess.Popen(["sleep", "5"], start_new_session=True)
+    try:
+        (d / "run" / "pid").write_text(f"{p.pid}\n")
+        assert pod.snapshot("jobs/j1", "jobs/j1/status.json")["alive"] is True
+    finally:
+        p.kill(); p.wait()
+    time.sleep(0.1)
+    assert pod.snapshot("jobs/j1", "jobs/j1/status.json")["alive"] is False
+
+
+# --- the code sent to the kernel never depends on pod.py as it is on disk now --------------------------------------
+
+def test_the_group_functions_are_shipped_as_they_were_imported(bridge_pod, monkeypatch):
+    """inspect.getsource reads the file on disk at the line numbers of the loaded code: an edit of pod.py under a running
+    gateway once shipped other lines to the pod (NameError). The sources are read once, at import."""
+    import inspect
+    import subprocess
+    pod, fake, home = bridge_pod
+
+    def edited(obj):
+        raise AssertionError("pod.py read again from disk")
+    monkeypatch.setattr(inspect, "getsource", edited)
+    (home / "jobs/j1/run").mkdir(parents=True)
+    p = subprocess.Popen(["sleep", "30"], start_new_session=True)
+    try:
+        (home / "jobs/j1/run/pid").write_text(f"{p.pid}\n")
+        assert pod.running("jobs/j1") is True
+        assert pod.snapshot("jobs/j1", "jobs/j1/status.json")["alive"] is True
+        pod.stop("jobs/j1")
+        p.wait(timeout=10)
+        assert pod.running("jobs/j1") is False
+    finally:
+        p.kill()
+        p.wait()
+    # each call's code runs alone: a fresh namespace with no name of pod.py
+    for c in fake.commands:
+        if c["action"] == "execute":
+            exec(compile(c["code"], "<remote>", "exec"), {})
+
+
+# --- deliver: a job's files and the start of its script in one kernel call ----------------------------------------------
+
+def test_deliver_sends_the_files_and_starts_the_script_in_one_kernel_call(bridge_pod, tmp_path):
+    pod, fake, home = bridge_pod
+    db = tmp_path / "toy.sqlite"
+    db.write_bytes(b"SQLite\x00" * 100)
+    (home / "abiss-live/worker").mkdir(parents=True)
+    (home / "abiss-live/worker/worker.sh").write_text("same\n")
+    same_inode = (home / "abiss-live/worker/worker.sh").stat().st_ino
+    files = [("abiss-live/jobs/j1/db/toy/toy.sqlite", db),
+             ("abiss-live/jobs/j1/run.sh", "echo started > \"$PWD/out.txt\"\n"),
+             ("abiss-live/worker/worker.sh", "same\n"), ("abiss-live/worker/worker.py", "new\n")]
+    guards = ["abiss-live/jobs/j1/status.json", "abiss-live/jobs/j1/run/logs/runner.out"]
+    before = len(fake.commands)
+    assert pod.deliver(files, "abiss-live/jobs/j1", "run.sh", guards) is True
+    assert [c["action"] for c in fake.commands[before:]] == ["execute"] and not fake.uploads
+    j = home / "abiss-live/jobs/j1"
+    assert (j / "db/toy/toy.sqlite").read_bytes() == db.read_bytes()
+    assert (home / "abiss-live/worker/worker.py").read_text() == "new\n"
+    assert (home / "abiss-live/worker/worker.sh").stat().st_ino == same_inode  # the same text: never rewritten
+    assert int((j / "run/pid").read_text()) > 0 and (j / "run/logs/runner.out").exists()
+    end = time.time() + 10
+    while not (j / "out.txt").exists() and time.time() < end:
+        time.sleep(0.05)
+    assert (j / "out.txt").read_text() == "started\n"
+    # started before (runner.out is there): nothing written, nothing started
+    (j / "run.sh").write_text("kept\n")
+    assert pod.deliver(files, "abiss-live/jobs/j1", "run.sh", guards) is False
+    assert (j / "run.sh").read_text() == "kept\n"
+
+
+def test_deliver_uploads_a_big_archive_first(bridge_pod, tmp_path, monkeypatch):
+    import abiss_gateway.pod as podmod
+    pod, fake, home = bridge_pod
+    monkeypatch.setattr(podmod, "DELIVER_INLINE_MAX", 10)
+    (home / "abiss-live/jobs/j1").mkdir(parents=True)
+    assert pod.deliver([("abiss-live/jobs/j1/run.sh", "true\n")], "abiss-live/jobs/j1", "run.sh", []) is True
+    assert len(fake.uploads) == 1 and fake.uploads[0][0].startswith("abiss-live/.transfer/")
+    assert (home / "abiss-live/jobs/j1/run.sh").read_text() == "true\n"
+    assert not list((home / "abiss-live/.transfer").iterdir())  # the archive is removed on the pod
+
+
+def test_deliver_writes_nothing_outside_abiss_live(bridge_pod):
+    pod, fake, home = bridge_pod
+    with pytest.raises(BridgeError):
+        pod.deliver([("abiss-live/jobs/j1/run.sh", "true\n"), ("abiss-live/../evil.txt", "x")], "abiss-live/jobs/j1",
+                    "run.sh", [])
+    assert not (home / "evil.txt").exists() and not (home / "abiss-live/jobs/j1/run/pid").exists()
+
+
+# --- snapshot(archive=...): the folder of a run that ended comes back with the poll ---------------------------------------
+
+def test_snapshot_packs_the_folder_once_the_run_ended(bridge_pod, tmp_path, monkeypatch):
+    import abiss_gateway.pod as podmod
+    from abiss_gateway.pod import unpack_archive
+    pod, fake, home = bridge_pod
+    b = home / "jobs/j1/bench1"
+    (b / "results").mkdir(parents=True)
+    (b / "results/m.json").write_text('{"x": 1}')
+    (b / "logs").mkdir()
+    (b / "logs/benchmark.log").write_text("log\n")
+    (b / "status.json").write_text('{"phase": "started", "exit_code": null}\n')
+    args = ("jobs/j1", "jobs/j1/bench1/status.json", None, 0, "jobs/j1/bench1/results", "jobs/j1/bench1")
+    assert pod.snapshot(*args)["archive"] is None  # still at work
+    (b / "status.json").write_text('{"phase": "finished", "exit_code": 0}\n')
+    snap = pod.snapshot(*args)
+    assert snap["listing"] == ["m.json"] and snap["archive"] is not None
+    local = tmp_path / "local"
+    assert unpack_archive(snap["archive"], local)
+    assert (local / "results/m.json").read_text() == '{"x": 1}' and (local / "logs/benchmark.log").read_text() == "log\n"
+    (b / "status.json").write_text('{"phase": "failed", "exit_code": 1}\n')
+    assert pod.snapshot(*args)["archive"] is None
+    (b / "status.json").write_text('{"phase": "finished", "exit_code": 0}\n')
+    monkeypatch.setattr(podmod, "ARCHIVE_INLINE_MAX", 10)  # too big for the call: get_dir downloads it
+    assert pod.snapshot(*args)["archive"] is None
+    assert "archive" not in pod.snapshot("jobs/j1", "jobs/j1/bench1/status.json")  # asked for no archive

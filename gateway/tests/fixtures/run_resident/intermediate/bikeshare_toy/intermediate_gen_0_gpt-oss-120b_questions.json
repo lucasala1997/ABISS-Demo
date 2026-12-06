@@ -123,7 +123,7 @@
     "tracking": [],
     "generation_answers": [
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_b15f5359d50aecc9_0"
@@ -152,7 +152,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_e9e4c39e7b5dbbf5_0",
@@ -184,7 +184,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_980597befd130a3b_0",
@@ -216,7 +216,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
             "step": "question",
             "question_ids": [
                 "q_a25f220b285f3345_0"

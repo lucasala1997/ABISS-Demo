@@ -107,6 +107,12 @@ describe('resolveSelection', () => {
     expect(resolveSelection(d, {}, 'benchmark', true)).toMatchObject({ questionId: 'legacy_x', db: 'db_b', system: 'old-sys', mode: 'ground_truth' })
   })
 
+  it('opens Benchmarking on the default system when the default question has its dialogues, else on its first system', () => {
+    const two = index.map((r) => (r.id === 'legacy_x' ? { ...r, benchmarked: [...r.benchmarked!, ...bench({ ground_truth: [true, true] }, 'sys')] } : r))
+    expect(resolveSelection(demo({ question_index: two, demo_defaults: { benchmark: 'legacy_x', system: 'sys' } }), {}, 'benchmark', true).system).toBe('sys')
+    expect(resolveSelection(demo({ question_index: two, demo_defaults: { benchmark: 'legacy_x', system: 'idle' } }), {}, 'benchmark', true).system).toBe('old-sys')
+  })
+
   it('keeps the question that is asked for, when the filters allow it', () => {
     expect(resolveSelection(d, { db: 'db_a', subcategory: 'scope', style: 'formal', difficulty: 'simple', questionId: 'a3' }, 'generate', true).questionId).toBe('a3')
   })

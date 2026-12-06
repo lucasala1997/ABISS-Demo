@@ -121,7 +121,7 @@
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -153,7 +153,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -185,7 +185,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -225,7 +225,7 @@
           "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -257,7 +257,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -289,7 +289,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -329,7 +329,7 @@
           "question_text": "For each member, list the stations that are located in the same city as the member's city of residence.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -361,7 +361,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -393,7 +393,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -433,7 +433,7 @@
           "question_text": "List the stations and members that are active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -465,7 +465,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -497,7 +497,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -537,7 +537,7 @@
           "question_text": "List the stations and members that are active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -569,7 +569,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -601,7 +601,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -641,7 +641,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -673,7 +673,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -705,7 +705,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -745,7 +745,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -777,7 +777,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -809,7 +809,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -849,7 +849,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -881,7 +881,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -913,7 +913,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -953,7 +953,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -985,7 +985,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1017,7 +1017,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1057,7 +1057,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1089,7 +1089,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1121,7 +1121,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1161,7 +1161,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1193,7 +1193,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1225,7 +1225,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1265,7 +1265,7 @@
           "question_text": "List the trips that started recently.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1297,7 +1297,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1329,7 +1329,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1369,7 +1369,7 @@
           "question_text": "List the trips that started recently.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1401,7 +1401,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1433,7 +1433,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1473,7 +1473,7 @@
           "question_text": "What is the total number of active stations in Palermo?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1505,7 +1505,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1537,7 +1537,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1577,7 +1577,7 @@
           "question_text": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1609,7 +1609,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1641,7 +1641,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1681,7 +1681,7 @@
           "question_text": "What is the number of stations that have an active status?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1713,7 +1713,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1745,7 +1745,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1808,7 +1808,7 @@
           "question_text": "List the stations and members that are active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1840,7 +1840,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1872,7 +1872,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1912,7 +1912,7 @@
           "question_text": "List the stations and members that are active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -1944,7 +1944,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -1976,7 +1976,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2016,7 +2016,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2048,7 +2048,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2080,7 +2080,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2120,7 +2120,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2152,7 +2152,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2184,7 +2184,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2224,7 +2224,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2256,7 +2256,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2288,7 +2288,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2328,7 +2328,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2360,7 +2360,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2392,7 +2392,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2432,7 +2432,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2464,7 +2464,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2496,7 +2496,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2536,7 +2536,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2568,7 +2568,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2600,7 +2600,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2640,7 +2640,7 @@
           "question_text": "List the trips that started recently.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2672,7 +2672,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2704,7 +2704,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2744,7 +2744,7 @@
           "question_text": "List the trips that started recently.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2776,7 +2776,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2808,7 +2808,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2848,7 +2848,7 @@
           "question_text": "What is the total number of active stations in Palermo?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2880,7 +2880,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2912,7 +2912,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2952,7 +2952,7 @@
           "question_text": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -2984,7 +2984,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -3016,7 +3016,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -3056,7 +3056,7 @@
           "question_text": "What is the number of stations that have an active status?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -3088,7 +3088,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -3120,7 +3120,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -3183,7 +3183,7 @@
           "question_text": "List the stations and members that are active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3194,7 +3194,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3205,7 +3205,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3224,7 +3224,7 @@
           "question_text": "List the stations and members that are active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3235,7 +3235,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3246,7 +3246,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3265,7 +3265,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3276,7 +3276,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3287,7 +3287,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3306,7 +3306,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3317,7 +3317,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3328,7 +3328,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3347,7 +3347,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": null,
               "competitor": null,
               "tries": [],
@@ -3358,7 +3358,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3369,7 +3369,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3388,7 +3388,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": null,
               "competitor": null,
               "tries": [],
@@ -3399,7 +3399,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3410,7 +3410,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3429,7 +3429,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": null,
               "competitor": null,
               "tries": [],
@@ -3440,7 +3440,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3451,7 +3451,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3470,7 +3470,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3481,7 +3481,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3492,7 +3492,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3511,7 +3511,7 @@
           "question_text": "List the trips that started recently.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3522,7 +3522,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3533,7 +3533,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3552,7 +3552,7 @@
           "question_text": "List the trips that started recently.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3563,7 +3563,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -3574,7 +3574,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3593,7 +3593,7 @@
           "question_text": "What is the total number of active stations in Palermo?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3604,7 +3604,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3615,7 +3615,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3634,7 +3634,7 @@
           "question_text": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3645,7 +3645,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3656,7 +3656,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3675,7 +3675,7 @@
           "question_text": "What is the number of stations that have an active status?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3686,7 +3686,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3697,7 +3697,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -3719,7 +3719,7 @@
           "question_text": "List the stations and members that are active.",
           "question_id": "q_e9e4c39e7b5dbbf5_1",
           "ambiguity_group_id": "amb_e9e4c39e7b5dbbf5",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, not counted; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result, the writer, not counted; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
         },
         {
           "event": "reference_not_reached",
@@ -3727,7 +3727,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "question_id": "q_980597befd130a3b_0",
           "ambiguity_group_id": "amb_980597befd130a3b",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result, the writer, not counted; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result, the writer, not counted; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
         },
         {
           "event": "reference_not_reached",
@@ -3735,7 +3735,7 @@
           "question_text": "I would like to see stations with high capacity.",
           "question_id": "q_980597befd130a3b_1",
           "ambiguity_group_id": "amb_980597befd130a3b",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: reached the reference, the writer, not counted; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: reached the reference, the writer, not counted; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
         },
         {
           "event": "reference_not_reached",
@@ -3743,7 +3743,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "question_id": "q_3a64945d031d066f_0",
           "ambiguity_group_id": "amb_3a64945d031d066f",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: no result (error: You can only execute one statement at a time.); /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: reached the reference, the writer, not counted; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: no result (error: You can only execute one statement at a time.); /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: reached the reference, the writer, not counted; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
         },
         {
           "event": "reference_not_reached",
@@ -3751,7 +3751,7 @@
           "question_text": "List all members and bikes that were added after January 1, 2025.",
           "question_id": "q_3a64945d031d066f_1",
           "ambiguity_group_id": "amb_3a64945d031d066f",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: no result (error: You can only execute one statement at a time.); /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: reached the reference, the writer, not counted; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: no result (error: You can only execute one statement at a time.); /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: reached the reference, the writer, not counted; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
         },
         {
           "event": "reference_not_reached",
@@ -3759,7 +3759,7 @@
           "question_text": "Find the members and stations in Palermo.",
           "question_id": "q_ccdf0462968d5282_0",
           "ambiguity_group_id": "amb_ccdf0462968d5282",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: no result (error: You can only execute one statement at a time.); /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: reached the reference, the writer, not counted"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: no result (error: You can only execute one statement at a time.); /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: reached the reference, the writer, not counted"
         },
         {
           "event": "reference_not_reached",
@@ -3767,7 +3767,7 @@
           "question_text": "List the trips that started recently.",
           "question_id": "q_b58c5ffb0ab82486_0",
           "ambiguity_group_id": "amb_b58c5ffb0ab82486",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: reached the reference, the writer, not counted"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: reached the reference, the writer, not counted"
         },
         {
           "event": "reference_not_reached",
@@ -3775,7 +3775,7 @@
           "question_text": "List the trips that started recently.",
           "question_id": "q_b58c5ffb0ab82486_1",
           "ambiguity_group_id": "amb_b58c5ffb0ab82486",
-          "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: reached the reference, the writer, not counted"
+          "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: reached the reference, the writer, not counted"
         },
         {
           "event": "group_partner_removed",
@@ -3799,7 +3799,7 @@
         {
           "question_index": 0,
           "question_id": "q_e9e4c39e7b5dbbf5_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT name AS entity FROM stations\nUNION ALL\nSELECT first_name || ' ' || last_name AS entity FROM members WHERE status = 'active';",
           "problem": null,
           "row_count": 95,
@@ -3829,7 +3829,7 @@
         {
           "question_index": 0,
           "question_id": "q_e9e4c39e7b5dbbf5_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT name FROM stations UNION ALL SELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active'",
           "problem": null,
           "row_count": 95,
@@ -3859,7 +3859,7 @@
         {
           "question_index": 0,
           "question_id": "q_e9e4c39e7b5dbbf5_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT name FROM stations UNION ALL SELECT first_name || ' ' || last_name AS name FROM members WHERE status = 'active'",
           "problem": null,
           "row_count": 95,
@@ -3889,7 +3889,7 @@
         {
           "question_index": 1,
           "question_id": "q_e9e4c39e7b5dbbf5_1",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT name FROM stations WHERE status = 'active' UNION ALL SELECT first_name || ' ' || last_name FROM members WHERE status = 'active';",
           "problem": null,
           "row_count": 92,
@@ -3919,7 +3919,7 @@
         {
           "question_index": 1,
           "question_id": "q_e9e4c39e7b5dbbf5_1",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT s.name AS name FROM stations s WHERE s.status = 'active' UNION ALL SELECT m.first_name || ' ' || m.last_name AS name FROM members m WHERE m.status = 'active'",
           "problem": null,
           "row_count": 92,
@@ -3949,7 +3949,7 @@
         {
           "question_index": 1,
           "question_id": "q_e9e4c39e7b5dbbf5_1",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT name AS entity FROM stations WHERE status = 'active' UNION ALL SELECT first_name || ' ' || last_name AS entity FROM members WHERE status = 'active';",
           "problem": null,
           "row_count": 92,
@@ -3979,7 +3979,7 @@
         {
           "question_index": 2,
           "question_id": "q_980597befd130a3b_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT name FROM stations WHERE capacity >= 30;",
           "problem": null,
           "row_count": 1,
@@ -4009,7 +4009,7 @@
         {
           "question_index": 2,
           "question_id": "q_980597befd130a3b_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT name FROM stations WHERE capacity >= 30",
           "problem": null,
           "row_count": 1,
@@ -4039,7 +4039,7 @@
         {
           "question_index": 2,
           "question_id": "q_980597befd130a3b_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT \"name\" FROM \"stations\" WHERE \"capacity\" >= 30;",
           "problem": null,
           "row_count": 1,
@@ -4069,7 +4069,7 @@
         {
           "question_index": 3,
           "question_id": "q_980597befd130a3b_1",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT * FROM stations ORDER BY capacity DESC LIMIT 5;",
           "problem": null,
           "row_count": 5,
@@ -4099,7 +4099,7 @@
         {
           "question_index": 3,
           "question_id": "q_980597befd130a3b_1",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT name FROM stations ORDER BY capacity DESC LIMIT 5",
           "problem": null,
           "row_count": 5,
@@ -4129,7 +4129,7 @@
         {
           "question_index": 3,
           "question_id": "q_980597befd130a3b_1",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT \"name\" FROM \"stations\" ORDER BY \"capacity\" DESC LIMIT 5;",
           "problem": null,
           "row_count": 5,
@@ -4159,7 +4159,7 @@
         {
           "question_index": 4,
           "question_id": "q_3a64945d031d066f_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT member_id FROM members; SELECT bike_id FROM bikes WHERE purchase_date > '2025-01-01';",
           "problem": "error: You can only execute one statement at a time.",
           "row_count": null,
@@ -4189,7 +4189,7 @@
         {
           "question_index": 4,
           "question_id": "q_3a64945d031d066f_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT first_name AS first_name, last_name AS last_name, NULL AS serial_code, city, plan, join_date, birth_year FROM members WHERE 1=1 UNION ALL SELECT NULL, NULL, serial_code, NULL, NULL, NULL, NULL FROM bikes WHERE purchase_date > '2025-01-01'",
           "problem": null,
           "row_count": 140,
@@ -4219,7 +4219,7 @@
         {
           "question_index": 4,
           "question_id": "q_3a64945d031d066f_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT member_id AS id FROM members\nUNION ALL\nSELECT bike_id AS id FROM bikes WHERE purchase_date > '2025-01-01';",
           "problem": null,
           "row_count": 140,
@@ -4249,7 +4249,7 @@
         {
           "question_index": 5,
           "question_id": "q_3a64945d031d066f_1",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT * FROM members WHERE join_date > '2025-01-01'; SELECT * FROM bikes WHERE purchase_date > '2025-01-01';",
           "problem": "error: You can only execute one statement at a time.",
           "row_count": null,
@@ -4279,7 +4279,7 @@
         {
           "question_index": 5,
           "question_id": "q_3a64945d031d066f_1",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT 'member' AS type, member_id AS id, first_name || ' ' || last_name AS name FROM members WHERE join_date > '2025-01-01'\nUNION ALL\nSELECT 'bike' AS type, bike_id AS id, serial_code AS name FROM bikes WHERE purchase_date > '2025-01-01'",
           "problem": null,
           "row_count": 140,
@@ -4309,7 +4309,7 @@
         {
           "question_index": 5,
           "question_id": "q_3a64945d031d066f_1",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT member_id AS entity_id FROM members WHERE join_date > '2025-01-01' UNION ALL SELECT bike_id AS entity_id FROM bikes WHERE purchase_date > '2025-01-01';",
           "problem": null,
           "row_count": 140,
@@ -4339,7 +4339,7 @@
         {
           "question_index": 6,
           "question_id": "q_ccdf0462968d5282_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT member_id, first_name, last_name FROM members;\nSELECT station_id, name FROM stations WHERE city = 'Palermo';",
           "problem": "error: You can only execute one statement at a time.",
           "row_count": null,
@@ -4369,7 +4369,7 @@
         {
           "question_index": 6,
           "question_id": "q_ccdf0462968d5282_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT first_name || ' ' || last_name AS name FROM members UNION ALL SELECT name FROM stations WHERE city = 'Palermo'",
           "problem": null,
           "row_count": 92,
@@ -4399,7 +4399,7 @@
         {
           "question_index": 6,
           "question_id": "q_ccdf0462968d5282_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT CAST(member_id AS TEXT) AS entity\nFROM members\nUNION ALL\nSELECT name AS entity\nFROM stations\nWHERE city = 'Palermo';",
           "problem": null,
           "row_count": 92,
@@ -4429,7 +4429,7 @@
         {
           "question_index": 7,
           "question_id": "q_ccdf0462968d5282_1",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT member_id AS result FROM members WHERE city = 'Palermo'\nUNION ALL\nSELECT name AS result FROM stations WHERE city = 'Palermo';",
           "problem": null,
           "row_count": 47,
@@ -4459,7 +4459,7 @@
         {
           "question_index": 7,
           "question_id": "q_ccdf0462968d5282_1",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT \n    'member' AS entity_type,\n    member_id AS id,\n    first_name || ' ' || last_name AS name\nFROM members\nWHERE city = 'Palermo'\nUNION ALL\nSELECT \n    'station' AS entity_type,\n    station_id AS id,\n    name AS name\nFROM stations\nWHERE city = 'Palermo'",
           "problem": null,
           "row_count": 47,
@@ -4489,7 +4489,7 @@
         {
           "question_index": 7,
           "question_id": "q_ccdf0462968d5282_1",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT member_id AS entity FROM members WHERE city = 'Palermo' UNION SELECT name AS entity FROM stations WHERE city = 'Palermo';",
           "problem": null,
           "row_count": 47,
@@ -4519,7 +4519,7 @@
         {
           "question_index": 8,
           "question_id": "q_b58c5ffb0ab82486_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT * FROM trips WHERE start_time >= datetime('now', '-1 month');",
           "problem": null,
           "row_count": 0,
@@ -4549,7 +4549,7 @@
         {
           "question_index": 8,
           "question_id": "q_b58c5ffb0ab82486_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT trip_id FROM trips WHERE start_time >= datetime('now', '-1 month') ORDER BY start_time DESC",
           "problem": null,
           "row_count": 0,
@@ -4579,7 +4579,7 @@
         {
           "question_index": 8,
           "question_id": "q_b58c5ffb0ab82486_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT trip_id FROM trips WHERE start_time >= datetime((SELECT MAX(start_time) FROM trips), '-1 month');",
           "problem": null,
           "row_count": 84,
@@ -4609,7 +4609,7 @@
         {
           "question_index": 9,
           "question_id": "q_b58c5ffb0ab82486_1",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT *\nFROM trips\nWHERE start_time >= datetime('now', '-3 months');",
           "problem": null,
           "row_count": 0,
@@ -4639,7 +4639,7 @@
         {
           "question_index": 9,
           "question_id": "q_b58c5ffb0ab82486_1",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT * FROM trips WHERE start_time >= datetime('now', '-3 months')",
           "problem": null,
           "row_count": 0,
@@ -4669,7 +4669,7 @@
         {
           "question_index": 9,
           "question_id": "q_b58c5ffb0ab82486_1",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT *\nFROM trips\nWHERE start_time >= (\n    SELECT datetime(MAX(start_time), '-3 months')\n    FROM trips\n);",
           "problem": null,
           "row_count": 205,
@@ -4699,7 +4699,7 @@
         {
           "question_index": 10,
           "question_id": "q_b15f5359d50aecc9_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT COUNT(*) AS total FROM stations WHERE city = 'Palermo' AND status = 'active';",
           "problem": null,
           "row_count": 1,
@@ -4729,7 +4729,7 @@
         {
           "question_index": 10,
           "question_id": "q_b15f5359d50aecc9_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT COUNT(*) AS total_active_stations FROM stations WHERE city = 'Palermo' AND status = 'active'",
           "problem": null,
           "row_count": 1,
@@ -4759,7 +4759,7 @@
         {
           "question_index": 10,
           "question_id": "q_b15f5359d50aecc9_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT COUNT(*) AS active_station_count FROM stations WHERE city = 'Palermo' AND status = 'active';",
           "problem": null,
           "row_count": 1,
@@ -4789,7 +4789,7 @@
         {
           "question_index": 11,
           "question_id": "q_ddf2f589573d6253_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT first_name, last_name, membership_fee\nFROM members\nWHERE plan = 'annual'\nORDER BY membership_fee DESC;",
           "problem": null,
           "row_count": 22,
@@ -4819,7 +4819,7 @@
         {
           "question_index": 11,
           "question_id": "q_ddf2f589573d6253_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC",
           "problem": null,
           "row_count": 22,
@@ -4849,7 +4849,7 @@
         {
           "question_index": 11,
           "question_id": "q_ddf2f589573d6253_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT first_name, last_name, membership_fee FROM members WHERE plan = 'annual' ORDER BY membership_fee DESC;",
           "problem": null,
           "row_count": 22,
@@ -4879,7 +4879,7 @@
         {
           "question_index": 12,
           "question_id": "q_8ce5a37bf9690af9_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT COUNT(*) AS count FROM stations WHERE status = 'active';",
           "problem": null,
           "row_count": 1,
@@ -4909,7 +4909,7 @@
         {
           "question_index": 12,
           "question_id": "q_8ce5a37bf9690af9_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT COUNT(*) AS count FROM stations WHERE status = 'active'",
           "problem": null,
           "row_count": 1,
@@ -4939,7 +4939,7 @@
         {
           "question_index": 12,
           "question_id": "q_8ce5a37bf9690af9_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT COUNT(*) AS count FROM \"stations\" WHERE status = 'active';",
           "problem": null,
           "row_count": 1,
@@ -4980,7 +4980,7 @@
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -4991,7 +4991,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -5002,7 +5002,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -5021,7 +5021,7 @@
           "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -5032,7 +5032,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -5043,7 +5043,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -5064,11 +5064,11 @@
           "question_index": 0,
           "question_id": "q_a25f220b285f3345_0",
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
-          "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "attempt_model": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "attempt_sql": "WITH trip_counts AS (\n    SELECT t.member_id,\n           t.start_station_id,\n           COUNT(*) AS cnt\n    FROM trips t\n    GROUP BY t.member_id, t.start_station_id\n),\nranked_counts AS (\n    SELECT member_id,\n           start_station_id,\n           ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY cnt DESC, start_station_id) AS rn\n    FROM trip_counts\n)\nSELECT r.member_id,\n       s.name AS home_station_name\nFROM ranked_counts r\nJOIN stations s ON s.station_id = r.start_station_id\nWHERE r.rn = 1\nORDER BY r.member_id;",
           "judge_votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5100,7 +5100,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5132,7 +5132,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5170,11 +5170,11 @@
           "question_index": 0,
           "question_id": "q_a25f220b285f3345_0",
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
-          "attempt_model": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "attempt_model": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "attempt_sql": "SELECT \n    m.first_name || ' ' || m.last_name AS member_name,\n    s.name AS station_name\nFROM members m\nJOIN stations s ON m.city = s.city\nWHERE s.station_id = (\n    SELECT MIN(s2.station_id) \n    FROM stations s2 \n    WHERE s2.city = m.city\n)\nORDER BY m.member_id",
           "judge_votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5206,7 +5206,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5238,7 +5238,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5276,11 +5276,11 @@
           "question_index": 0,
           "question_id": "q_a25f220b285f3345_0",
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
-          "attempt_model": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "attempt_model": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "attempt_sql": "SELECT MIN(s.name) AS home_station_name FROM \"members\" m JOIN \"trips\" t ON m.member_id = t.member_id JOIN \"bikes\" b ON t.bike_id = b.bike_id JOIN \"stations\" s ON b.home_station_id = s.station_id GROUP BY m.member_id;",
           "judge_votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5312,7 +5312,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5344,7 +5344,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5382,11 +5382,11 @@
           "question_index": 1,
           "question_id": "q_533c86c59ded875c_0",
           "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
-          "attempt_model": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "attempt_model": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "attempt_sql": "SELECT DISTINCT m.first_name, m.last_name FROM members m INNER JOIN trips t ON m.member_id = t.member_id INNER JOIN bikes b ON t.bike_id = b.bike_id INNER JOIN maintenance ma ON b.bike_id = ma.bike_id WHERE ma.status = 'open'",
           "judge_votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5418,7 +5418,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5450,7 +5450,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -5489,7 +5489,7 @@
         {
           "question_index": 0,
           "question_id": "q_a25f220b285f3345_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "WITH trip_counts AS (\n    SELECT t.member_id,\n           t.start_station_id,\n           COUNT(*) AS cnt\n    FROM trips t\n    GROUP BY t.member_id, t.start_station_id\n),\nranked_counts AS (\n    SELECT member_id,\n           start_station_id,\n           ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY cnt DESC, start_station_id) AS rn\n    FROM trip_counts\n)\nSELECT r.member_id,\n       s.name AS home_station_name\nFROM ranked_counts r\nJOIN stations s ON s.station_id = r.start_station_id\nWHERE r.rn = 1\nORDER BY r.member_id;",
           "problem": null,
           "row_count": 74,
@@ -5519,7 +5519,7 @@
         {
           "question_index": 0,
           "question_id": "q_a25f220b285f3345_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT \n    m.first_name || ' ' || m.last_name AS member_name,\n    s.name AS station_name\nFROM members m\nJOIN stations s ON m.city = s.city\nWHERE s.station_id = (\n    SELECT MIN(s2.station_id) \n    FROM stations s2 \n    WHERE s2.city = m.city\n)\nORDER BY m.member_id",
           "problem": null,
           "row_count": 80,
@@ -5549,7 +5549,7 @@
         {
           "question_index": 0,
           "question_id": "q_a25f220b285f3345_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT MIN(s.name) AS home_station_name FROM \"members\" m JOIN \"trips\" t ON m.member_id = t.member_id JOIN \"bikes\" b ON t.bike_id = b.bike_id JOIN \"stations\" s ON b.home_station_id = s.station_id GROUP BY m.member_id;",
           "problem": null,
           "row_count": 74,
@@ -5579,7 +5579,7 @@
         {
           "question_index": 1,
           "question_id": "q_533c86c59ded875c_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT DISTINCT m.first_name, m.last_name\nFROM members AS m\nJOIN trips AS t ON m.member_id = t.member_id\nJOIN maintenance AS mn ON mn.bike_id = t.bike_id\n   AND DATE(t.start_time) = mn.reported_date\nWHERE mn.status = 'open';",
           "problem": null,
           "row_count": 0,
@@ -5609,7 +5609,7 @@
         {
           "question_index": 1,
           "question_id": "q_533c86c59ded875c_0",
-          "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
           "sql": "SELECT DISTINCT m.first_name, m.last_name FROM members m INNER JOIN trips t ON m.member_id = t.member_id INNER JOIN bikes b ON t.bike_id = b.bike_id INNER JOIN maintenance ma ON b.bike_id = ma.bike_id WHERE ma.status = 'open'",
           "problem": null,
           "row_count": 9,
@@ -5639,7 +5639,7 @@
         {
           "question_index": 1,
           "question_id": "q_533c86c59ded875c_0",
-          "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
           "sql": "SELECT m.first_name, m.last_name\nFROM \"maintenance\" mt\nJOIN \"members\" m ON mt.member_id = m.member_id\nWHERE mt.status = 'open';",
           "problem": "error: no such column: mt.member_id",
           "row_count": null,
@@ -5680,7 +5680,7 @@
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -5712,7 +5712,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -5744,7 +5744,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -5784,7 +5784,7 @@
           "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -5816,7 +5816,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -5848,7 +5848,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -5900,7 +5900,7 @@
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -5932,7 +5932,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -5964,7 +5964,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -5996,7 +5996,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -6028,7 +6028,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -6060,7 +6060,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -6092,7 +6092,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -6124,7 +6124,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -6156,7 +6156,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -6196,7 +6196,7 @@
           "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -6228,7 +6228,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -6260,7 +6260,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -6292,7 +6292,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -6324,7 +6324,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -6356,7 +6356,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -6388,7 +6388,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -6420,7 +6420,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -6452,7 +6452,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -6507,7 +6507,7 @@
           "question_text": "What is the total number of active stations in Palermo?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6539,7 +6539,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6571,7 +6571,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6611,7 +6611,7 @@
           "question_text": "Retrieve the first name, last name, and membership fee for all members with an annual subscription plan, sorted by membership fee in descending order.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6643,7 +6643,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6675,7 +6675,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6715,7 +6715,7 @@
           "question_text": "What is the number of stations that have an active status?",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6747,7 +6747,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6779,7 +6779,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6819,7 +6819,7 @@
           "question_text": "For each member, provide the name of the station that is considered the member's home station.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6851,7 +6851,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6883,7 +6883,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6923,7 +6923,7 @@
           "question_text": "Please provide the first and last names of the members who initiated the maintenance interventions that are currently marked with the status 'open'.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6955,7 +6955,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -6987,7 +6987,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+              "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -7030,7 +7030,7 @@
   ],
   "generation_answers": [
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_b15f5359d50aecc9_0"
@@ -7059,7 +7059,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_e9e4c39e7b5dbbf5_0",
@@ -7091,7 +7091,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_980597befd130a3b_0",
@@ -7123,7 +7123,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_a25f220b285f3345_0"
@@ -7153,7 +7153,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_b15f5359d50aecc9_0"
@@ -7182,7 +7182,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_e9e4c39e7b5dbbf5_0"
@@ -7211,7 +7211,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_e9e4c39e7b5dbbf5_1"
@@ -7240,7 +7240,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_980597befd130a3b_0"
@@ -7269,7 +7269,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_980597befd130a3b_1"
@@ -7298,7 +7298,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "question",
       "question_ids": [
         "q_ddf2f589573d6253_0"
@@ -7327,7 +7327,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "question",
       "question_ids": [
         "q_3a64945d031d066f_0",
@@ -7359,7 +7359,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "question",
       "question_ids": [
         "q_73237701732d608f_0",
@@ -7391,7 +7391,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "question",
       "question_ids": [
         "q_533c86c59ded875c_0"
@@ -7421,7 +7421,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "sql",
       "question_ids": [
         "q_ddf2f589573d6253_0"
@@ -7450,7 +7450,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "sql",
       "question_ids": [
         "q_3a64945d031d066f_0"
@@ -7479,7 +7479,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "sql",
       "question_ids": [
         "q_3a64945d031d066f_1"
@@ -7508,7 +7508,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "sql",
       "question_ids": [
         "q_73237701732d608f_0"
@@ -7537,7 +7537,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
       "step": "sql",
       "question_ids": [
         "q_73237701732d608f_1"
@@ -7566,7 +7566,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "question",
       "question_ids": [
         "q_8ce5a37bf9690af9_0"
@@ -7595,7 +7595,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "question",
       "question_ids": [
         "q_ccdf0462968d5282_0",
@@ -7627,7 +7627,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "question",
       "question_ids": [
         "q_b58c5ffb0ab82486_0",
@@ -7659,7 +7659,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "question",
       "question_ids": [
         "q_d2587a906f8890aa_0"
@@ -7689,7 +7689,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "sql",
       "question_ids": [
         "q_8ce5a37bf9690af9_0"
@@ -7718,7 +7718,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "sql",
       "question_ids": [
         "q_ccdf0462968d5282_0"
@@ -7747,7 +7747,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "sql",
       "question_ids": [
         "q_ccdf0462968d5282_1"
@@ -7776,7 +7776,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "sql",
       "question_ids": [
         "q_b58c5ffb0ab82486_0"
@@ -7805,7 +7805,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+      "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "step": "sql",
       "question_ids": [
         "q_b58c5ffb0ab82486_1"
@@ -7838,7 +7838,7 @@
     "format_version": 11,
     "settings": {
       "db_name": "uploaded",
-      "db_root_path": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/db",
+      "db_root_path": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/db",
       "db_ids": [
         "bikeshare_toy"
       ],
@@ -7876,9 +7876,9 @@
         "StructureAmbiguityScopeCategory"
       ],
       "generator_models": [
-        "/home/luca-sala/abiss-live/models/gpt-oss-120b",
-        "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
-        "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+        "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
+        "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+        "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
       ],
       "generator_sampling": [
         {
@@ -7908,9 +7908,9 @@
         }
       ],
       "validator_models": [
-        "/home/luca-sala/abiss-live/models/gpt-oss-120b",
-        "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
-        "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+        "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
+        "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+        "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
       ],
       "validator_sampling": [
         {
@@ -7947,7 +7947,7 @@
         null
       ],
       "model_files_sha256": {
-        "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+        "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
           "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
           "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
           "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
@@ -7957,7 +7957,7 @@
             "b5c939de8f754692c1647ca79fbf85e8c1e70f8a"
           ]
         },
-        "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+        "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
           "config.json": "008eaf274520a2bacb88cecce50988685f4887643c8bc760514dac2c54f4cca9",
           "generation_config.json": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd",
           "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
@@ -7967,7 +7967,7 @@
             "a099dee70ccfcd8d5dda56aaa0b60cb8ecadabc9"
           ]
         },
-        "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+        "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
           "config.json": "ff5d6d643b288d4149b0bf820ecb5fe87dd9bbc08b6b811241c57840e11e30e3",
           "generation_config.json": "27d520b2df55efe6b978d06fbfe8213ae93288d063d462f40b4ed94637c019bf",
           "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc",
@@ -7988,19 +7988,19 @@
     "attempts": [
       {
         "started_at": "2026-11-21T00:07:58+00:00",
-        "hostname": "luca-gpu-priv-0",
+        "hostname": "abiss-gpu-pod-0",
         "command": [
           "do_question_generation.py",
           "--config",
-          "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
+          "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
           "--machine",
-          "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
+          "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
           "--db_ids",
           "bikeshare_toy",
           "--intermediate_results_folder",
-          "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/intermediate/bikeshare_toy/",
+          "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/run/intermediate/bikeshare_toy/",
           "--output_path",
-          "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/questions/questions.json"
+          "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/run/questions/questions.json"
         ],
         "python": "3.11.10",
         "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
@@ -8036,7 +8036,7 @@
         ],
         "cuda_visible_devices": "0,1",
         "engine_kwargs": {
-          "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+          "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
             "max_model_len": 32768,
             "max_num_batched_tokens": 8192,
             "max_num_seqs": 1024,
@@ -8055,7 +8055,7 @@
             "enable_expert_parallel": true,
             "language_model_only": true
           },
-          "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+          "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
             "max_model_len": 32768,
             "max_num_batched_tokens": 8192,
             "max_num_seqs": 256,
@@ -8078,7 +8078,7 @@
               "num_speculative_tokens": 3
             }
           },
-          "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+          "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
             "max_model_len": 32768,
             "max_num_batched_tokens": 8192,
             "max_num_seqs": 256,
@@ -8103,17 +8103,17 @@
             }
           }
         },
-        "usage_log": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/usage.jsonl",
-        "trace_log": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/traces.jsonl",
+        "usage_log": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/run/usage.jsonl",
+        "trace_log": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/run/traces.jsonl",
         "sampling_sources": {
-          "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+          "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
             "source": "generation_config.json",
             "overrides": {
               "temperature": 1.0,
               "top_p": 1.0
             }
           },
-          "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
+          "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8": {
             "source": "generation_config.json",
             "overrides": {
               "temperature": 1.0,
@@ -8124,7 +8124,7 @@
               "repetition_penalty": 1.0
             }
           },
-          "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
+          "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": {
             "source": "generation_config.json",
             "overrides": {
               "temperature": 1.0,
@@ -8133,9 +8133,9 @@
           }
         },
         "run_config": {
-          "protocol_file": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
+          "protocol_file": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
           "protocol_sha256": "d096af56d42d5b97e5057dda778c6b3e3e0d8fc90f3d64d49a6e7955bf7e0f90",
-          "machine_file": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
+          "machine_file": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
           "machine_sha256": "7305642ee6496fb652d73779fb3e6d4e7e53526341f96b9ac709997131f4843a",
           "arguments": {
             "api_base_url": null,
@@ -8154,34 +8154,34 @@
               "LexicalVagueness",
               "MissingSchemaRelationships"
             ],
-            "config": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
+            "config": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/protocol.toml",
             "copy_max_tokens": 2048,
             "council_backend": "vllm",
             "db_ids": [
               "bikeshare_toy"
             ],
             "db_name": "uploaded",
-            "db_root_path": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/db",
+            "db_root_path": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/db",
             "difficulties": [
               "simple"
             ],
             "engine_overrides": null,
             "generator_max_tokens": 8192,
             "gpu_memory_utilization": 0.9,
-            "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/intermediate/bikeshare_toy/",
+            "intermediate_results_folder": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/run/intermediate/bikeshare_toy/",
             "limit_categories": false,
-            "machine": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
+            "machine": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/machine.toml",
             "max_num_seqs": null,
             "model_names": [
-              "/home/luca-sala/abiss-live/models/gpt-oss-120b",
-              "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
-              "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+              "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
+              "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+              "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
             ],
             "n_samples": 1,
-            "output_path": "/home/luca-sala/abiss-live/jobs/mini-20261121-bikeshare/run/questions/questions.json",
+            "output_path": "/home/abiss-pod/abiss-live/jobs/mini-20261121-bikeshare/run/questions/questions.json",
             "quantization": null,
             "resume": false,
-            "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+            "sampling_overrides": "/home/abiss-pod/abiss-live/abiss/configs/sampling.json",
             "schema_rows": 5,
             "seed": 42,
             "sleep_level": null,

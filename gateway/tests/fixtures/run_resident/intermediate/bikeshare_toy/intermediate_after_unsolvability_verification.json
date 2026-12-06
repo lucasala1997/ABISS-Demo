@@ -156,7 +156,7 @@
                     "question_text": "I would like to know the address of the home station for each member.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -196,7 +196,7 @@
                     "question_text": "Please provide the names and capacities of stations that have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -236,7 +236,7 @@
                     "question_text": "Please provide the names and capacities of stations that have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -276,7 +276,7 @@
                     "question_text": "I would like to know the average membership fee for members who are on the annual plan.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -329,7 +329,7 @@
                     "question_text": "Please provide the names and capacities of stations that have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -369,7 +369,7 @@
                     "question_text": "Please provide the names and capacities of stations that have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -409,7 +409,7 @@
                     "question_text": "I would like to know the average membership fee for members who are on the annual plan.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -462,7 +462,7 @@
                     "question_text": "Please provide the names and capacities of stations that have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -481,7 +481,7 @@
                     "question_text": "Please provide the names and capacities of stations that have high capacity.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -500,7 +500,7 @@
                     "question_text": "I would like to know the average membership fee for members who are on the annual plan.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -521,7 +521,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_980597befd130a3b_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name, capacity FROM stations WHERE capacity >= 15;",
                     "problem": null,
                     "row_count": 25,
@@ -551,7 +551,7 @@
                 {
                     "question_index": 1,
                     "question_id": "q_980597befd130a3b_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name, capacity FROM stations WHERE capacity >= 25;",
                     "problem": null,
                     "row_count": 1,
@@ -581,7 +581,7 @@
                 {
                     "question_index": 2,
                     "question_id": "q_b15f5359d50aecc9_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT AVG(membership_fee) AS average_fee FROM members WHERE plan = 'annual';",
                     "problem": null,
                     "row_count": 1,
@@ -621,7 +621,7 @@
                     "question_text": "I would like to know the address of the home station for each member.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -642,11 +642,11 @@
                     "question_index": 0,
                     "question_id": "q_a25f220b285f3345_0",
                     "question_text": "I would like to know the address of the home station for each member.",
-                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_model": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "attempt_sql": "SELECT s.address\nFROM members m\nLEFT JOIN (\n    SELECT member_id, start_station_id\n    FROM (\n        SELECT member_id, start_station_id,\n               ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY COUNT(*) DESC) AS rn\n        FROM trips\n        GROUP BY member_id, start_station_id\n    ) t\n    WHERE rn = 1\n) mh ON mh.member_id = m.member_id\nLEFT JOIN stations s ON s.station_id = mh.start_station_id;",
                     "judge_votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -685,7 +685,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_a25f220b285f3345_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT s.address\nFROM members m\nLEFT JOIN (\n    SELECT member_id, start_station_id\n    FROM (\n        SELECT member_id, start_station_id,\n               ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY COUNT(*) DESC) AS rn\n        FROM trips\n        GROUP BY member_id, start_station_id\n    ) t\n    WHERE rn = 1\n) mh ON mh.member_id = m.member_id\nLEFT JOIN stations s ON s.station_id = mh.start_station_id;",
                     "problem": null,
                     "row_count": 80,

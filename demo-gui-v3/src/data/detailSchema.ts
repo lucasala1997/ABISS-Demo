@@ -43,8 +43,9 @@ const StageCheck = z.looseObject({
 
 const StageRun = z.looseObject({
   stage: z.number().int(),
-  /** skipped: the stage does not apply to this question; unreached: the question was removed before */
-  outcome: z.enum(['pass', 'fail', 'skipped', 'unreached']),
+  /** skipped: the stage does not apply to this question; unreached: the question was removed before; pending: the run
+   * that is validating the question has not got to this stage yet */
+  outcome: z.enum(['pass', 'fail', 'skipped', 'unreached', 'pending']),
   checks: z.array(StageCheck),
 })
 
@@ -68,8 +69,11 @@ const QuestionDetail = z.looseObject({
   nlq: z.string(),
   evidence: z.array(z.string()),
   meanings: z.array(Meaning).min(1),
-  outcome: z.enum(['accepted', 'rejected']),
+  /** pending: a run of an uploaded database is validating it now */
+  outcome: z.enum(['accepted', 'rejected', 'pending']),
   rejected_at_stage: z.number().int().optional(),
+  /** pending: the last step that the run ended (-1 none yet, 0 the placeholder check, 1 to 10 the stages) */
+  validated_through: z.number().int().min(-1).max(10).optional(),
   generation: z.array(z.looseObject({ step: z.enum(['question', 'sql']), model: z.string(), meaning: z.number().int().nullable() })),
   /** one entry per stage of validation_stages */
   validation: z.array(StageRun),

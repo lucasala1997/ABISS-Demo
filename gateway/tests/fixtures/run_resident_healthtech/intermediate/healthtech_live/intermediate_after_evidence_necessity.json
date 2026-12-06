@@ -101,7 +101,7 @@
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -141,7 +141,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -181,7 +181,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -221,7 +221,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -261,7 +261,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -301,7 +301,7 @@
                     "question_text": "I would like to know the number of contracts that have a status of active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -356,7 +356,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -396,7 +396,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -436,7 +436,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -476,7 +476,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -516,7 +516,7 @@
                     "question_text": "I would like to know the number of contracts that have a status of active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [

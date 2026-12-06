@@ -1,0 +1,6 @@
+# Local campaigns, annotator packages and caches stay out of the repository.
+workspace/
+*.zip
+__pycache__/
+# The repository ignores *.json; the tool needs its taxonomy and the test fixtures.
+!*.json

@@ -2,7 +2,7 @@
     "format_version": 11,
     "settings": {
         "db_name": "uploaded",
-        "db_root_path": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/db",
+        "db_root_path": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/db",
         "db_ids": [
             "bikeshare_toy"
         ],
@@ -40,7 +40,7 @@
             "StructureAmbiguityScopeCategory"
         ],
         "generator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
         ],
         "generator_sampling": [
             {
@@ -52,7 +52,7 @@
             }
         ],
         "validator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
         ],
         "validator_sampling": [
             {
@@ -69,7 +69,7 @@
             null
         ],
         "model_files_sha256": {
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                 "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
                 "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
                 "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
@@ -96,19 +96,19 @@
     "attempts": [
         {
             "started_at": "2026-11-21T05:55:54+00:00",
-            "hostname": "luca-gpu-priv-0",
+            "hostname": "abiss-gpu-pod-0",
             "command": [
                 "do_question_generation.py",
                 "--config",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-0550/protocol.toml",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/protocol.toml",
                 "--machine",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-0550/machine.toml",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/machine.toml",
                 "--db_ids",
                 "bikeshare_toy",
                 "--intermediate_results_folder",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-0550/run/intermediate/bikeshare_toy/",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/run/intermediate/bikeshare_toy/",
                 "--output_path",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-0550/run/questions/questions.json",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/run/questions/questions.json",
                 "--council_backend",
                 "openai_compatible",
                 "--api_base_url",
@@ -153,10 +153,10 @@
                 "max_retries": 3,
                 "max_concurrency": 8
             },
-            "usage_log": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/run/usage.jsonl",
-            "trace_log": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/run/traces.jsonl",
+            "usage_log": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/run/usage.jsonl",
+            "trace_log": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/run/traces.jsonl",
             "sampling_sources": {
-                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                     "source": "generation_config.json",
                     "overrides": {
                         "temperature": 1.0,
@@ -165,9 +165,9 @@
                 }
             },
             "run_config": {
-                "protocol_file": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/protocol.toml",
+                "protocol_file": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/protocol.toml",
                 "protocol_sha256": "77024f36729cdba05843ce2726f3950e7788edea8986496aa4a3eff7e32cc8b7",
-                "machine_file": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/machine.toml",
+                "machine_file": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/machine.toml",
                 "machine_sha256": "eb498a9dad05a0624862ced1f9401be193d4a9735751e078a699663de8404267",
                 "arguments": {
                     "api_base_url": "http://127.0.0.1:8011/v1",
@@ -186,32 +186,32 @@
                         "LexicalVagueness",
                         "MissingSchemaRelationships"
                     ],
-                    "config": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/protocol.toml",
+                    "config": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/protocol.toml",
                     "copy_max_tokens": 2048,
                     "council_backend": "openai_compatible",
                     "db_ids": [
                         "bikeshare_toy"
                     ],
                     "db_name": "uploaded",
-                    "db_root_path": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/db",
+                    "db_root_path": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/db",
                     "difficulties": [
                         "simple"
                     ],
                     "engine_overrides": null,
                     "generator_max_tokens": 8192,
                     "gpu_memory_utilization": 0.9,
-                    "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/run/intermediate/bikeshare_toy/",
+                    "intermediate_results_folder": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/run/intermediate/bikeshare_toy/",
                     "limit_categories": false,
-                    "machine": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/machine.toml",
+                    "machine": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/machine.toml",
                     "max_num_seqs": null,
                     "model_names": [
-                        "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+                        "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
                     ],
                     "n_samples": 1,
-                    "output_path": "/home/luca-sala/abiss-live/jobs/exp-resident-0550/run/questions/questions.json",
+                    "output_path": "/home/abiss-pod/abiss-live/jobs/exp-resident-0550/run/questions/questions.json",
                     "quantization": null,
                     "resume": false,
-                    "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+                    "sampling_overrides": "/home/abiss-pod/abiss-live/abiss/configs/sampling.json",
                     "schema_rows": 5,
                     "seed": 42,
                     "sleep_level": null,

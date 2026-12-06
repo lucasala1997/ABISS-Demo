@@ -9,7 +9,7 @@ import { useData } from '../data/context'
 import { useDialogues } from '../data/detail'
 import { resolveSelection } from '../data/questions'
 import type { Turn } from '../data/schema'
-import { collectionTable } from '../data/dbStats'
+import { collectionTable, councilOf } from '../data/dbStats'
 import { subLabelById } from '../data/selectors'
 import { useReplay } from '../replay/useReplay'
 import { useJobs } from '../live/jobs'
@@ -72,6 +72,8 @@ export function Overview() {
 
   // the table of the collection's databases: tables, written, accepted (an uploaded collection's by their own name)
   const databases = collectionTable(d, collection)
+  // the council of the collection: the paper's, or the lighter one of the uploads at the booth
+  const councilSize = councilOf(d, collection).length
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -145,7 +147,7 @@ export function Overview() {
                 </>
               }
             >
-              An LLM writes a question of a given subcategory, style and difficulty with its SQL. {stages.length} stages, mostly judged by a council of {d.models.council.length} LLMs, filter it.
+              An LLM writes a question of a given subcategory, style and difficulty with its SQL. {stages.length} stages, mostly judged by {councilSize === 1 ? 'one LLM' : `a council of ${councilSize} LLMs`}, filter it.
               {inCollection.length > 0 && (
                 <span className="mt-1 block font-semibold text-ink">
                   {collections.find((c) => c.id === collection)?.name}: {n(inCollection.length)} written · {n(inCollection.filter((r) => r.outcome === 'accepted').length)} accepted

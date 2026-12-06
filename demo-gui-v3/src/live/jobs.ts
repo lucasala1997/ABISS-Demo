@@ -40,6 +40,10 @@ export const JobSchema = z.looseObject({
   /** its questions are in the demo data (Generate and Validate, Results), also while it benchmarks or after a failed
    * benchmark */
   generation_imported: z.boolean().optional(),
+  /** the checkpoints of its run at work are in the data: the last step they ended (-1 the candidates written, 0 to 10);
+   * its candidates show on Generate and Validate while they are validated. Absent or null before (and on an older
+   * gateway) */
+  partial_stage: z.number().int().nullable().optional(),
 })
 export type Job = z.infer<typeof JobSchema>
 
@@ -70,7 +74,8 @@ const BUSY: Phase[] = ['queued', 'sending', 'starting', 'generating', 'validatin
 export const isBusy = (j: Job) => BUSY.includes(j.phase)
 /** Whether the job's questions are in the data: ready, benchmarking, or failed or cancelled after its questions were
  * imported (the benchmark failed): the database can be explored on Generate and Validate and Results. */
-export const questionsIn = (j: Job) => j.phase === 'ready' || j.phase === 'benchmarking' || j.generation_imported === true
+export const questionsIn = (j: Job) =>
+  j.phase === 'ready' || j.phase === 'benchmarking' || j.generation_imported === true || (isBusy(j) && j.partial_stage != null)
 /** Every busy job can be cancelled, an import too (one whose download never gets through would else hold the queue) */
 export const canCancel = (j: Job) => isBusy(j)
 
@@ -79,7 +84,7 @@ export type CardAction = 'cancel' | 'retry' | 'remove' | 'open'
 /** The buttons of a job's card, in order. A ready database is removed by the operator only (the gateway answers 403 to a
  * visitor): plan-B databases must not be one click from gone. Open needs the database in the data (the card checks it). */
 export function cardActions(j: Job, operator: boolean): CardAction[] {
-  if (j.phase === 'benchmarking') return ['cancel', 'open']
+  if (j.phase === 'benchmarking' || (isBusy(j) && j.partial_stage != null)) return ['cancel', 'open']
   if (canCancel(j)) return ['cancel']
   if (j.phase === 'failed' || j.phase === 'cancelled') return questionsIn(j) ? ['retry', 'remove', 'open'] : ['retry', 'remove']
   if (j.phase === 'ready') return operator ? ['remove', 'open'] : ['open']
@@ -207,6 +212,7 @@ export const openTarget = (j: Pick<Job, 'db_id' | 'databases'>): Partial<Selecti
  * runs "<db>: questions ready, benchmark running". */
 export const toastText = (t: Pick<Toast, 'db_id' | 'databases' | 'label' | 'kind'>): { name: string; text: string } => {
   const name = t.label || t.db_id
+  if (t.kind === 'candidates') return { name, text: ': first candidates written, validation running' }
   if (t.kind === 'questions') return { name, text: t.databases?.length ? `: questions of ${t.databases.length} databases ready, benchmark running` : ': questions ready, benchmark running' }
   return t.databases?.length ? { name, text: `: ${t.databases.length} databases ready` } : { name, text: ' is ready' }
 }
@@ -220,8 +226,9 @@ export function readyTransitions(seen: Readonly<Record<string, Phase>>, jobs: Jo
   return jobs.filter((j) => NEWS.includes(j.phase) && seen[j.id] !== undefined && seen[j.id] !== j.phase)
 }
 
-/** The pending toast of a job in this phase: `<job id>:questions` or `<job id>:ready` */
-const pendingKey = (j: Job) => `${j.id}:${j.phase === 'benchmarking' ? 'questions' : 'ready'}`
+/** The pending toast of a job in this phase: `<job id>:candidates`, `<job id>:questions` or `<job id>:ready` */
+const pendingKey = (j: Job) => `${j.id}:${j.phase === 'benchmarking' ? 'questions' : j.phase === 'ready' ? 'ready' : 'candidates'}`
+const kindOf = (j: Job): Toast['kind'] => (j.phase === 'benchmarking' ? 'questions' : j.phase === 'ready' ? 'ready' : 'candidates')
 
 /** The wait before the next poll: 3 s while the gateway answers, doubling up to a minute while it does not. */
 export const nextDelay = (prev: number, ok: boolean) => (ok ? POLL_MS : Math.min(ABSENT_MAX_MS, Math.max(POLL_MS, prev) * 2))
@@ -267,10 +274,12 @@ export function createPoller(deps: PollerDeps) {
 /* ---------- the store ---------- */
 
 export interface Toast {
-  /** the job id and what is new: `<job id>:questions` (benchmark running), `<job id>:ready` */
+  /** the job id and what is new: `<job id>:candidates` (validation running), `<job id>:questions` (benchmark running),
+   * `<job id>:ready` */
   id: string
-  /** questions: the questions are in, the dialogues follow; ready: everything is in */
-  kind?: 'questions' | 'ready'
+  /** candidates: the first candidates are in, being validated; questions: the questions are in, the dialogues follow;
+   * ready: everything is in */
+  kind?: 'candidates' | 'questions' | 'ready'
   db_id: string
   /** the databases of a collection's job */
   databases?: string[]
@@ -284,6 +293,8 @@ interface JobsState {
   jobs: Job[]
   /** the last phase seen of every job in this session */
   seen: Record<string, Phase>
+  /** the last partial_stage seen of every job in this session (the data change at each of its steps) */
+  seenPartial: Record<string, number | null>
   /** the toasts (`<job id>:questions`, `<job id>:ready`) of the jobs that turned benchmarking or ready in this session,
    * waiting for their database to be in the data */
   pendingReady: string[]
@@ -301,6 +312,7 @@ export const useJobsStore = create<JobsState>((set) => ({
   available: false,
   jobs: [],
   seen: {},
+  seenPartial: {},
   pendingReady: [],
   lastReloadOk: null,
   toasts: [],
@@ -341,14 +353,23 @@ export async function applyJobs(available: boolean, jobs: Job[], deps: ApplyDeps
     return
   }
   const turned = readyTransitions(s.seen, jobs).map(pendingKey)
+  // a run at work whose checkpoints moved on: new candidates or a new stage are in the data. The first time, a toast
+  const stepped = jobs.filter((j) => isBusy(j) && j.phase !== 'benchmarking' && j.partial_stage != null && s.seen[j.id] !== undefined && (s.seenPartial[j.id] ?? null) !== j.partial_stage)
+  const firstCandidates = stepped.filter((j) => (s.seenPartial[j.id] ?? null) === null).map(pendingKey)
   const live = new Set(jobs.map(pendingKey))
-  const pendingReady = [...new Set([...s.pendingReady, ...turned])].filter((key) => live.has(key))
-  useJobsStore.setState({ available, jobs, seen: Object.fromEntries(jobs.map((j) => [j.id, j.phase])), pendingReady })
+  const pendingReady = [...new Set([...s.pendingReady, ...turned, ...firstCandidates])].filter((key) => live.has(key))
+  useJobsStore.setState({
+    available,
+    jobs,
+    seen: Object.fromEntries(jobs.map((j) => [j.id, j.phase])),
+    seenPartial: Object.fromEntries(jobs.map((j) => [j.id, j.partial_stage ?? null])),
+    pendingReady,
+  })
 
   const inData = new Set(deps.inData())
   const missing = jobs.some((j) => questionsIn(j) && !inData.has(j.db_id))
   const spaced = s.lastReloadOk === null || deps.now() - s.lastReloadOk >= MISSING_RELOAD_MS
-  if (reloading || !(turned.length > 0 || (missing && spaced))) return
+  if (reloading || !(turned.length > 0 || stepped.length > 0 || (missing && spaced))) return
   reloading = true
   let ok: boolean
   try {
@@ -368,7 +389,7 @@ export async function applyJobs(available: boolean, jobs: Job[], deps: ApplyDeps
       pendingReady: st.pendingReady.filter((key) => !show.includes(key)),
       toasts: [...st.toasts.filter((t) => !show.includes(t.id) && !jobsShown.has(t.id.slice(0, t.id.lastIndexOf(':')))), ...show.map((key): Toast => {
         const j = byKey.get(key)!
-        return { id: key, kind: j.phase === 'benchmarking' ? 'questions' : 'ready', db_id: j.db_id, ...(j.label ? { label: j.label } : {}), ...(j.databases?.length ? { databases: j.databases } : {}) }
+        return { id: key, kind: kindOf(j), db_id: j.db_id, ...(j.label ? { label: j.label } : {}), ...(j.databases?.length ? { databases: j.databases } : {}) }
       })],
     }
   })

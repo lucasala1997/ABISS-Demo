@@ -135,7 +135,8 @@ export function options(d: DemoData, sel: Selection, field: Field, screen: Scree
 function defaultSystemMode(d: DemoData, collection: string, screen: Screen): { system: string | null; mode: string | null } {
   const wanted = screen === 'generate' ? undefined : d.demo_defaults?.[screen]
   const rows = index(d).filter((r) => r.collection === collection && r.benchmarked?.length)
-  const entry = (rows.find((r) => r.id === wanted) ?? rows[0])?.benchmarked?.[0]
+  const benchmarked = (rows.find((r) => r.id === wanted) ?? rows[0])?.benchmarked
+  const entry = benchmarked?.find((b) => b.system === d.demo_defaults?.system) ?? benchmarked?.[0]
   return { system: entry?.system ?? null, mode: entry ? (Object.keys(entry.results)[0] ?? null) : null }
 }
 

@@ -13,4 +13,4 @@ seed = 42
 generator_max_tokens = 8192
 validator_max_tokens = 8192
 copy_max_tokens = 2048
-sampling_overrides = "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json"
+sampling_overrides = "/home/abiss-pod/abiss-live/abiss/configs/sampling.json"

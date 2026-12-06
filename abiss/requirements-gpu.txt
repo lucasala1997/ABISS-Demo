@@ -1,0 +1,8 @@
+# The inference engine of the council models and of the local tested systems, for a machine
+# with a CUDA GPU: pip install -r requirements.txt -r requirements-gpu.txt
+# Pinned to the versions of the paper's runs. vLLM brings xgrammar, which builds the grammars of
+# the JSON formats, and transformers, which renders the models' chat templates; both are pinned
+# here too, because they decide the prompts and the decoding.
+vllm==0.32.0
+xgrammar==0.2.8
+transformers==5.19.0

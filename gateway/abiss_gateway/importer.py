@@ -136,14 +136,43 @@ def import_collection(run_dir: Path, db_root: Path, data_json: Path, gui_dir: Pa
             {db: member_id(collection, db) for db in databases}, ["--collection-name", label] if label else [])
 
 
+def _stage_partial(run_dir: Path, dest: Path, names: dict[str, str] | None = None) -> None:
+    """The checkpoints of a run at work (intermediate/*.json, as the gateway downloaded them), as the importer's --partial
+    reads them; names: the databases renamed (rename_databases)."""
+    files = sorted((run_dir / "intermediate").glob("*.json"))
+    if not files:
+        raise ImportFailed("the run has no checkpoint yet")
+    (dest / "intermediate").mkdir(parents=True)
+    for f in files:
+        if names:
+            data = rename_databases(json.loads(f.read_text(encoding="utf-8")), names)
+            (dest / "intermediate" / f.name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        else:
+            shutil.copyfile(f, dest / "intermediate" / f.name)
+
+
+def import_partial(run_dir: Path, db_root: Path, data_json: Path, gui_dir: Path, collection: str | None = None,
+                   databases: list[str] | None = None, label: str | None = None) -> None:
+    """Import a run still at work (run_dir: its checkpoints in intermediate/) so that its candidates show while they
+    are validated: those still in are "pending". A single database goes into Uploaded, a collection (collection,
+    databases) into its own, as import_run and import_collection. Raises ImportFailed; on failure nothing is written."""
+    if databases:
+        _import(Path(run_dir), Path(db_root), Path(data_json), Path(gui_dir), collection,
+                {db: member_id(collection, db) for db in databases},
+                ["--collection-name", label] if label else [], partial=True)
+    else:
+        _import(Path(run_dir), Path(db_root), Path(data_json), Path(gui_dir), UPLOADED, None,
+                ["--database-name", label] if label else [], partial=True)
+
+
 def _import(run_dir: Path, db_root: Path, data_json: Path, gui_dir: Path, collection: str,
-            names: dict[str, str] | None, extra: list[str] = ()) -> None:
+            names: dict[str, str] | None, extra: list[str] = (), partial: bool = False) -> None:
     npm = shutil.which("npm")
     if npm is None:
         raise ImportFailed("npm is not installed on the gateway machine")
     with tempfile.TemporaryDirectory(prefix="abiss-import-") as tmp:
         package = Path(tmp) / "run"
-        _stage_package(run_dir, package, names)
+        (_stage_partial if partial else _stage_package)(run_dir, package, names)
         if names:  # the databases under their id in the demo, as the importer finds them: <root>/<id>/<id>.sqlite
             staged = Path(tmp) / "databases"
             for db, new in names.items():
@@ -158,7 +187,7 @@ def _import(run_dir: Path, db_root: Path, data_json: Path, gui_dir: Path, collec
         cmd = [npm, "run", "--silent", "import:run", "--",
                "--generation", str(package), "--databases", str(db_root),
                "--collection", collection, "--source", f"Uploaded at the booth, {run_date(run_dir)}",
-               *(["--upload"] if names else []), *extra,
+               *(["--upload"] if names else []), *(["--partial"] if partial else []), *extra,
                "--data", str(data_json.resolve()), "--write"]
         try:
             proc = subprocess.run(cmd, cwd=gui_dir, capture_output=True, text=True, timeout=IMPORT_TIMEOUT,
@@ -198,6 +227,21 @@ def import_benchmark(bench_dir: Path, data_json: Path, gui_dir: Path, collection
                   proc.stdout, proc.stderr)
         raise ImportFailed(_error_line(proc))
     log.info("imported the benchmark %s\n%s", bench_dir, proc.stdout.strip())
+
+
+def make_on_partial(*, data_dir: Path, gui_dir: Path, state_dir: Path,
+                    lock: threading.Lock = DATA_LOCK) -> Callable[[object, Path], None]:
+    """The JobManager's on_partial: import the checkpoints of a job at work (its candidates show as they are validated)."""
+    data_dir, gui_dir, state_dir = Path(data_dir), Path(gui_dir), Path(state_dir)
+
+    def on_partial(job, run_dir: Path) -> None:
+        db_root = state_dir / "jobs" / job.id / "db"
+        databases = getattr(job, "databases", None)
+        with lock:
+            import_partial(run_dir, db_root, data_dir / "abiss_demo_data.json", gui_dir,
+                           job.db_id if databases else None, databases, getattr(job, "label", None))
+
+    return on_partial
 
 
 def make_on_benchmark(*, data_dir: Path, gui_dir: Path, state_dir: Path,

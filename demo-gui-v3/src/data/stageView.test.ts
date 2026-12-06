@@ -68,3 +68,33 @@ describe('trackStates', () => {
     expect(trackStates(row(q('rejected_stage_0')), stages)).toEqual(Array(10).fill('off'))
   })
 })
+
+describe('a candidate still in validation (a run at work, v4)', () => {
+  // the accepted question as a partial import shows it after stage 4: the stages after it are pending
+  const pending = (through: number): QuestionDetail => {
+    const x = q('accepted_ambiguous')
+    return {
+      ...x,
+      outcome: 'pending',
+      validated_through: through,
+      validation: x.validation.map((s) => (s.stage > through && s.outcome !== 'skipped' ? { ...s, outcome: 'pending' as const, checks: [] } : s)),
+    }
+  }
+
+  it('replays only the stages that the run ended, and shows the others as in validation', () => {
+    const p = pending(4)
+    // stage 5 does not apply to an ambiguous question (n/a): it comes before the first pending stage, 6
+    expect(replaySteps(p).filter((s) => s.kind === 'stage').map((s) => s.stage)).toEqual([1, 2, 3, 4, 5])
+    expect(stopState(p, 6, true)).toBe('pending')
+    expect(stopState(p, 3, true)).toBe('pass')
+  })
+
+  it('its card notches: passed up to the last stage ended, then not decided', () => {
+    const r = { ...row(q('accepted_ambiguous')), outcome: 'pending', validated_through: 4 } as QuestionIndexRow
+    const notches = trackStates(r, stages)
+    expect(notches.slice(0, 4).every((n) => n === 'pass' || n === 'skipped')).toBe(true)
+    expect(notches.slice(4).every((n) => n === 'off' || n === 'skipped')).toBe(true)
+    const written = trackStates({ ...r, validated_through: -1 }, stages)
+    expect(written.every((n) => n === 'off' || n === 'skipped')).toBe(true)
+  })
+})

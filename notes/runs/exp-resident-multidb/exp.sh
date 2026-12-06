@@ -34,8 +34,8 @@ until curl -sf "http://127.0.0.1:$PORT/v1/models" > "$RUN/models.json" 2>/dev/nu
     sleep 5
 done
 mark server_ready
-git -C "$ABISS_HOME/ABISS-dev" rev-parse HEAD > "$RUN/abiss_commit.txt" 2> /dev/null || true
-cd "$ABISS_HOME/ABISS-dev"
+git -C "$ABISS_HOME/abiss" rev-parse HEAD > "$RUN/abiss_commit.txt" 2> /dev/null || true
+cd "$ABISS_HOME/abiss"
 left=$(( DEADLINE_EPOCH - $(date +%s) ))
 mark generation_start
 timeout --signal=TERM --kill-after=30 "$left" "$ABISS_HOME/.venv/bin/python" do_question_generation.py \

@@ -191,7 +191,7 @@ def test_script_preview(client):
     assert r.status_code == 200
     body = r.json()
     # the Results tile counts candidates (an ambiguous pair once); the writers write questions (both readings)
-    assert (body["candidates"], body["questions"]) == (12, 18)
+    assert (body["candidates"], body["questions"]) == (9, 12)
     assert "--db_ids bikeshare_toy" in body["script"] and "BASH_SOURCE" in body["script"]
 
 
@@ -790,20 +790,19 @@ def test_the_script_and_the_job_of_a_collection_count_every_database(client, tmp
     up = upload(client, name="toys", path=collection_zip(tmp_path)).json()
     r = client.post("/api/script", json={"upload_id": up["upload_id"], "settings": {}})
     assert r.status_code == 200
-    assert r.json()["candidates"] == 24 and r.json()["questions"] == 36  # the mini run (12 / 18), twice
+    assert r.json()["candidates"] == 18 and r.json()["questions"] == 24  # the mini run (9 / 12), twice
     assert "--db_ids alpha beta" in r.json()["script"]
     r = client.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": {}})
     assert r.status_code == 200, r.text
     assert r.json()["db_id"] == "toys" and r.json()["databases"] == ["alpha", "beta"]
 
 
-def test_the_candidate_cap_of_a_visitor_holds_for_the_whole_collection(client, op_client, tmp_path):
+def test_a_visitor_may_queue_a_whole_collection_with_the_default_settings(client, tmp_path):
     three = collection_zip(tmp_path, names=("a1", "b2", "c3"))
     up = upload(client, name="toys", path=three).json()
     r = client.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": {}})
-    assert r.status_code == 400 and "at most 24 candidates" in r.json()["error"] and "36" in r.json()["error"]
-    one_cat = {"categories": ["AnswerableWithoutEvidence"]}
-    assert client.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": one_cat}).status_code == 200
+    assert r.status_code == 200, r.text
+    assert r.json()["databases"] == ["a1", "b2", "c3"]
 
 
 def mark_collection_imported(data_dir, name="toys", dbs=("alpha", "beta")):
@@ -1003,3 +1002,80 @@ def test_the_readme_of_a_download_names_the_upload_by_its_label_and_the_zip_file
     mark_imported(data_dir, "bikeshare")
     with zipfile.ZipFile(io.BytesIO(client.get("/api/export/bikeshare.zip").content)) as zf:
         assert "# ABISS benchmark for database `BikeShare`" in zf.read("README.md").decode()
+
+
+# --- keys confirmed or corrected by the visitor (CSV and Excel) -------------------------------------------------------
+
+def _keys_of(meta, table):
+    return {(k["kind"], k["column"], (k["references"] or {}).get("table"), bool(k.get("inferred")), bool(k.get("chosen")))
+            for t in meta["tables"] if t["name"] == table for k in t["keys"]}
+
+
+def test_the_visitor_corrects_the_inferred_keys_of_a_csv_upload(client):
+    up = upload(client).json()
+    trips = next(t for t in up["tables"] if t["name"] == "trips")
+    assert any(k["inferred"] for k in trips["keys"])
+    fks = {k["column"]: k["references"] for k in trips["keys"] if k["kind"] == "foreign"}
+    # keep the primary key, drop every foreign key but the first
+    first = sorted(fks)[0]
+    pk = next(k["column"] for k in trips["keys"] if k["kind"] == "primary")
+    r = client.post("/api/keys", json={"upload_id": up["upload_id"], "tables": {"trips": {
+        "primary_key": pk, "foreign_keys": {first: fks[first]}}}})
+    assert r.status_code == 200, r.text
+    keys = _keys_of(r.json(), "trips")
+    assert keys == {("primary", pk, None, False, True), ("foreign", first, fks[first]["table"], False, True)}
+    # the other tables keep their inferred keys, and the upload's meta holds the change
+    stations = next(t for t in r.json()["tables"] if t["name"] == "stations")
+    assert all(k["inferred"] and not k.get("chosen") for k in stations["keys"])
+    job = client.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": {}})
+    assert job.status_code == 200, job.text
+    # after the job is submitted the keys stay as they are
+    again = client.post("/api/keys", json={"upload_id": up["upload_id"], "tables": {"trips": {"primary_key": None}}})
+    assert again.status_code == 409
+
+
+def test_keys_that_do_not_hold_are_refused_and_change_nothing(client):
+    up = upload(client).json()
+    r = client.post("/api/keys", json={"upload_id": up["upload_id"], "tables": {"trips": {"primary_key": "bike_id"}}})
+    assert r.status_code == 400 and "cannot be the primary key" in r.json()["error"]
+    r = client.post("/api/keys", json={"upload_id": up["upload_id"], "tables": {"nope": {"primary_key": None}}})
+    assert r.status_code == 400 and "No table" in r.json()["error"]
+    assert client.post("/api/keys", json={"upload_id": "nope", "tables": {}}).status_code == 404
+
+
+def test_the_keys_of_a_sqlite_upload_are_declared_and_cannot_be_changed(client, tmp_path):
+    import sqlite3
+    db = tmp_path / "decl.sqlite"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)")
+    con.commit()
+    con.close()
+    up = upload(client, name="declared", path=db).json()
+    r = client.post("/api/keys", json={"upload_id": up["upload_id"], "tables": {"t": {"primary_key": None}}})
+    assert r.status_code == 400 and "CSV and Excel" in r.json()["error"]
+
+
+# --- a smaller system under test (gateway --extra-system) ----------------------------------------------------------------
+
+def test_a_smaller_system_is_offered_and_accepted_only_with_extra_system_and_a_benchmark(tmp_path, data_dir, gui_dist):
+    def app_with(sub, **kw):
+        return create_app(data_dir=data_dir, gui_dist=gui_dist, state_dir=tmp_path / sub / "state",
+                          pod=LocalPod(tmp_path / sub / "home"), poll_interval=None, **kw)
+    bench = lambda job, path: None  # noqa: E731
+    offered = tc(app_with("on", extra_system=True, on_benchmark=bench))
+    assert offered.get("/api/settings").json()["extra_systems"] == ["Qwen2.5-7B-Instruct"]
+    assert offered.get("/api/settings").json()["defaults"]["extra_systems"] == []
+    for sub, kw in (("off", {"on_benchmark": bench}), ("nobench", {"extra_system": True})):
+        c = tc(app_with(sub, **kw))
+        assert c.get("/api/settings").json()["extra_systems"] == []
+        up = upload(c).json()
+        r = c.post("/api/jobs", json={"upload_id": up["upload_id"],
+                                      "settings": {"extra_systems": ["Qwen2.5-7B-Instruct"]}})
+        assert r.status_code == 400 and "--extra-system" in r.json()["error"], (sub, r.text)
+    up = upload(offered).json()
+    r = offered.post("/api/script", json={"upload_id": up["upload_id"],
+                                          "settings": {"extra_systems": ["Qwen2.5-32B-Instruct"]}})
+    assert r.status_code == 400 and "Unknown smaller system" in r.json()["error"]
+    r = offered.post("/api/script", json={"upload_id": up["upload_id"],
+                                          "settings": {"extra_systems": ["Qwen2.5-7B-Instruct"]}})
+    assert r.status_code == 200, r.text

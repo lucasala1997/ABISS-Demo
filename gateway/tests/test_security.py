@@ -186,18 +186,14 @@ def test_a_visitor_still_removes_a_failed_or_unstarted_upload(app):
 
 # --- I7: what a visitor may queue -----------------------------------------------------------------------------
 
-def test_a_visitor_run_is_capped_in_candidates(app, op_app):
-    from abiss_gateway.server import MAX_VISITOR_CANDIDATES
-    assert MAX_VISITOR_CANDIDATES == 24
-    big = {"styles": ["formal", "colloquial", "interrogative"]}  # 36 candidates
+def test_a_visitor_run_has_no_cap_in_candidates(app):
+    """The presenter watches the booth: a visitor may queue a run of any size (here 27 candidates)."""
+    big = {"styles": ["formal", "colloquial", "interrogative"]}  # 27 candidates
     c = tc(app)
     up = upload(c).json()
-    for url in ("/api/script", "/api/jobs"):
-        r = c.post(url, json={"upload_id": up["upload_id"], "settings": big})
-        assert r.status_code == 400 and "at most 24 candidates" in r.json()["error"] and "36" in r.json()["error"]
-    o = tc(op_app)  # same state folder: another name
-    up = upload(o, name="operator_db").json()
-    assert o.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": big}).status_code == 200
+    r = c.post("/api/script", json={"upload_id": up["upload_id"], "settings": big})
+    assert r.status_code == 200 and r.json()["candidates"] == 27
+    assert c.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": big}).status_code == 200
 
 
 def test_one_queued_or_running_job_per_database(app):

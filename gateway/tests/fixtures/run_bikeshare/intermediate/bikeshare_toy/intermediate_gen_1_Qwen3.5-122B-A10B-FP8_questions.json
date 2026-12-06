@@ -123,7 +123,7 @@
     "tracking": [],
     "generation_answers": [
         {
-            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
             "step": "question",
             "question_ids": [
                 "q_ddf2f589573d6253_0"
@@ -152,7 +152,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
             "step": "question",
             "question_ids": [
                 "q_3a64945d031d066f_0",
@@ -184,7 +184,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
             "step": "question",
             "question_ids": [
                 "q_73237701732d608f_0",
@@ -216,7 +216,7 @@
             ]
         },
         {
-            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
             "step": "question",
             "question_ids": [
                 "q_533c86c59ded875c_0"

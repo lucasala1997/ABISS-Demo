@@ -1,0 +1,41 @@
+[
+ {
+  "id": "turn-00001",
+  "question_type": "ambiguous",
+  "category": "Lexical Vagueness",
+  "question_style": "colloquial",
+  "db_id": "shop",
+  "question": "Hey, which customers spend a *lot* with us?",
+  "evidence": null,
+  "hidden_knowledge": "Spending a lot means orders that total more than 200.",
+  "reference_sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200",
+  "conversation_so_far": [
+   {
+    "clarification_question": "Do you mean customers whose orders total more than a threshold?",
+    "user_reply": "Yes, I mean customers whose orders add up to more than 200."
+   }
+  ],
+  "clarification_question": "Should I show the customers in alphabetical order?",
+  "label": "Irrelevant",
+  "reply": "I have nothing to add to my question.",
+  "reference_lines": []
+ },
+ {
+  "id": "turn-00002",
+  "question_type": "answerable",
+  "category": "Answerable / Without Evidence",
+  "question_style": "formal",
+  "db_id": "shop",
+  "question": "List the amount of every order.",
+  "evidence": null,
+  "hidden_knowledge": null,
+  "reference_sql": "SELECT amount FROM orders ORDER BY amount DESC",
+  "conversation_so_far": [],
+  "clarification_question": "Should the amounts be sorted?",
+  "label": "Technical",
+  "reply": "Yes, please list them from the largest amount to the smallest.",
+  "reference_lines": [
+   "The amounts are sorted from the largest to the smallest."
+  ]
+ }
+]

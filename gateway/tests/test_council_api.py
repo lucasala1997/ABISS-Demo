@@ -48,7 +48,7 @@ def test_live_mode_jobs_have_one_model_and_the_server_run_sh(live):
     r = c.post("/api/script", json={"upload_id": up["upload_id"], "settings": {"models": ["nope"]}})
     assert r.status_code == 400 and "Unknown model" in r.json()["error"]
     preview = c.post("/api/script", json={"upload_id": up["upload_id"], "settings": {"models": ["gpt-oss-120b"]}}).json()
-    assert "serve.sh\" start gpt-oss-120b" in preview["script"] and preview["candidates"] == 4
+    assert "serve.sh\" start gpt-oss-120b" in preview["script"] and preview["candidates"] == 3
     job = c.post("/api/jobs", json={"upload_id": up["upload_id"], "settings": {}}).json()  # defaults: one model
     assert job["settings"]["models"] == ["gpt-oss-120b"] and job["backend"] == BACKEND_SERVER
     assert "--council_backend openai_compatible" in job["script"] and job["edited"] is False

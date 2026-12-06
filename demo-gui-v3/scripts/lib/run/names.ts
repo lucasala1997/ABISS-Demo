@@ -27,8 +27,12 @@ export function stageNumber(stageName: string): number {
 
 export const stageName = (n: number) => STAGE_NAMES[n]
 
-const folder = (raw: string) => raw.slice(raw.lastIndexOf('/') + 1)
+/** The folder name of a model, from the path the run wrote. */
+export const folder = (raw: string) => raw.slice(raw.lastIndexOf('/') + 1)
 const key = (name: string) => folder(name).toLowerCase().replace(/^nvidia-/, '').replace(/-fp8$/, '')
+
+/** The id of an agent the import adds, from its name. */
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-|-$/g, '')
 
 /** The name of a model in the demo, from the path or the folder name the run wrote. */
 export function modelName(raw: string, known: string[]): string {
@@ -36,6 +40,49 @@ export function modelName(raw: string, known: string[]): string {
   if (!found) throw new Error(`unknown model "${raw}": the demo knows ${known.join(', ')}`)
   return found
 }
+
+/** A model of a run that the demo did not know: an agent outside the paper's council. */
+export interface CouncilAgent {
+  id: string
+  name: string
+  in_council: false
+}
+
+export interface RunModels {
+  /** every model name the demo knows, those added included (grows as models are added) */
+  known: string[]
+  /** the models added, in the order met */
+  added: CouncilAgent[]
+  /** the name of a model in the demo; one it does not know is added (its folder name, an agent with in_council false) */
+  name: (raw: string) => string
+}
+
+/**
+ * The models of a run whose council may not be the paper's (the lighter council of the uploads at the booth): a model
+ * the demo does not know becomes an agent named by its folder, outside the paper's council, instead of an error.
+ * declared: the models the run lists (its settings), added first so that the new agents come in the order of the run.
+ */
+export function runModels(d: { models: { council: string[]; agents: { id: string; name: string }[] } }, declared: string[] = []): RunModels {
+  const known = [...new Set([...d.models.council, ...d.models.agents.map((a) => a.name)])]
+  const ids = new Set(d.models.agents.map((a) => a.id))
+  const added: CouncilAgent[] = []
+  const name = (raw: string): string => {
+    const found = known.find((k) => key(k) === key(raw))
+    if (found) return found
+    const agent: CouncilAgent = { id: slug(folder(raw)), name: folder(raw), in_council: false }
+    if (!agent.id) throw new Error(`unknown model "${raw}": it has no folder name to show`)
+    if (ids.has(agent.id)) throw new Error(`model "${raw}": the demo has an agent with the id "${agent.id}" and another name`)
+    ids.add(agent.id)
+    known.push(agent.name)
+    added.push(agent)
+    return agent.name
+  }
+  for (const raw of declared) name(raw)
+  return { known, added, name }
+}
+
+/** Two lists name the same models, in any order. */
+export const sameModels = (a: string[], b: string[]) => a.length === b.length && a.every((m) => b.includes(m))
 
 export function subcategoryId(c: { name: string; subname: string | null }, tax: TaxonomyLike): string {
   const want = c.subname ?? c.name

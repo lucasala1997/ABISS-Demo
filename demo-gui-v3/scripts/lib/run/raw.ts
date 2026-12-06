@@ -141,3 +141,47 @@ export function loadRunPackage(dir: string): RunPackage {
     tracking: read(path.join(questionsDir, tracking[0])),
   }
 }
+
+/** The stages of a run in order, as the labels of its checkpoints (intermediate_after_<label>.json): generator.py. */
+const STEP_ORDER = ['placeholder_check', 'duplicate_removal', 'sql_executability', 'category_conformance', 'gt_satisfaction', 'evidence_necessity',
+  'information_sufficiency', 'unsolvability_verification', 'feedback_quality_check', 'category_consistency', 'style_conformance']
+
+export interface PartialRunPackage extends RunPackage {
+  /** the last step whose checkpoint is in the package: -1 none (the candidates are written, validation has not ended a
+   * step), 0 the placeholder check, 1 to 10 the stages */
+  reached: number
+}
+
+/**
+ * A run still at work, from its checkpoints (intermediate/): the candidates of the writers that finished
+ * (intermediate_gen_<i>_<model>.json) or, once validation started, intermediate_initial.json; the questions left and
+ * the stage records after the latest step (intermediate_after_<step>.json); the writers' answers (who wrote each
+ * question and SQL) of the writing checkpoints; the settings of generation_manifest.json.
+ */
+export function loadPartialRunPackage(dir: string): PartialRunPackage {
+  const inter = path.join(dir, 'intermediate')
+  const names = fs.existsSync(inter) ? fs.readdirSync(inter) : []
+  const gens = names.filter((n) => /^intermediate_gen_\d+_.+\.json$/.test(n) && !n.endsWith('_questions.json')).sort()
+  const after = names
+    .map((n) => n.match(/^intermediate_after_(\w+)\.json$/)?.[1])
+    .filter((l): l is string => !!l && STEP_ORDER.includes(l))
+    .sort((a, b) => STEP_ORDER.indexOf(a) - STEP_ORDER.indexOf(b))
+  const initial = path.join(inter, 'intermediate_initial.json')
+  const genFiles = gens.map((n) => read(path.join(inter, n)))
+  const candidates: RunRecord[] = fs.existsSync(initial) ? read(initial).questions : genFiles.flatMap((g) => g.questions)
+  if (!candidates.length) throw new Error(`${inter}: no candidate written yet`)
+  const latest = after.at(-1)
+  const step = latest ? read(path.join(inter, `intermediate_after_${latest}.json`)) : null
+  const manifest = path.join(inter, 'generation_manifest.json')
+  return {
+    dir,
+    candidates,
+    kept: step ? step.questions : candidates,
+    tracking: {
+      stages: step ? step.tracking : [],
+      generation_answers: genFiles.flatMap((g) => g.generation_answers ?? []),
+      run_manifest: fs.existsSync(manifest) ? { settings: read(manifest).settings } : null,
+    },
+    reached: latest ? STEP_ORDER.indexOf(latest) : -1,
+  }
+}

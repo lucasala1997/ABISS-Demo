@@ -37,11 +37,12 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from . import convert
-from .convert import COLLECTION_DIR, CollectionReport, ConversionError, ConversionReport, Limits, convert_any
+from .convert import COLLECTION_DIR, CollectionReport, ConversionError, ConversionReport, Limits, convert_any, rekey
 from .export import build_collection_export, build_export
 from .importer import DATA_LOCK, UPLOADED
-from .jobs import (CATEGORIES, COLLECTION_SEP, DIFFICULTIES, KINDS, LIVE_MODELS, MODELS, N_SAMPLES_RANGE, STYLES, RunSettings,
-                   SettingsError, bench_dir, candidate_count, check_id, member_id, question_count)
+from .jobs import (CATEGORIES, COLLECTION_SEP, DIFFICULTIES, KINDS, N_SAMPLES_RANGE, PAPER, STYLES, Council, RunSettings,
+                   SettingsError, bench_dir, candidate_count, check_id, live_model_error, member_id, question_count)
+from .jobs import council as council_profile
 from .manager import ACTIVE, TERMINAL, Job, JobManager, Phase
 from .pod import BridgeError, Pod
 
@@ -55,11 +56,10 @@ TOKEN_HEADER = "X-Operator-Token"
 TOKEN_ERROR = "The operator token is missing or wrong (the gateway printed it at start)"
 # The Host names the gateway answers by default (DNS rebinding: another name that resolves to 127.0.0.1 is refused)
 DEFAULT_HOSTS = ("127.0.0.1", "localhost")
-# What a visitor (no operator token) may queue: a run of at most 2x the mini run's 12 candidates, one queued or running
+# What a visitor (no operator token) may queue: a run of any size (the presenter watches the booth), one queued or running
 # job per database, at most MAX_QUEUED jobs waiting. A visitor's upload that never got a job goes after UPLOAD_TTL_S
 # (a reload or a closed tab leaves one behind; the GUI also removes it on pagehide), the operator's after
 # OPERATOR_UPLOAD_TTL_S; swept at start and every SWEEP_EVERY_S
-MAX_VISITOR_CANDIDATES = 24
 MAX_QUEUED = 3
 UPLOAD_TTL_S = 15 * 60
 OPERATOR_UPLOAD_TTL_S = 2 * 3600
@@ -168,8 +168,9 @@ class OriginCheck:
         await self.app(scope, receive, send)
 
 
-def _settings_from(raw: object, single_model: bool = False) -> RunSettings:
-    """The settings of a request over the mini run; single_model: the live mode (its mini run has one model)."""
+def _settings_from(raw: object, single_model: bool = False, council: Council = PAPER) -> RunSettings:
+    """The settings of a request over the mini run; single_model: the live mode (its mini run has one model); council:
+    the gateway's council profile (its models)."""
     if raw is None:
         raw = {}
     if not isinstance(raw, dict):
@@ -178,7 +179,7 @@ def _settings_from(raw: object, single_model: bool = False) -> RunSettings:
     unknown = set(raw) - fields
     if unknown:
         raise SettingsError(f"Unknown settings: {', '.join(sorted(unknown))}")
-    d = dataclasses.asdict(RunSettings.mini_run(single_model))
+    d = dataclasses.asdict(RunSettings.mini_run(single_model, council))
     for k, v in raw.items():
         if k in ("n_samples", "seed"):
             if not isinstance(v, int) or isinstance(v, bool):
@@ -189,7 +190,7 @@ def _settings_from(raw: object, single_model: bool = False) -> RunSettings:
                 raise SettingsError(f"{k} must be a list of strings")
             d[k] = tuple(v)
     s = RunSettings(**d)
-    s.validate(single_model=single_model)
+    s.validate(single_model=single_model, council=council)
     return s
 
 
@@ -322,16 +323,26 @@ def export_names(meta: dict) -> list[str]:
 def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, operator: bool = False,
                on_finished: Callable[[Job, Path], None] | None = None,
                on_benchmark: Callable[[Job, Path], None] | None = None, resident: bool = False,
-               poll_interval: float | None = 10.0, db_roots: Sequence[Path] = (),
+               on_partial: Callable[[Job, Path], None] | None = None, two_awake: bool = False,
+               extra_system: bool = False, poll_interval: float | None = 10.0, db_roots: Sequence[Path] = (),
                council_server: bool = False, operator_token: str | None = None,
                allowed_hosts: Sequence[str] = DEFAULT_HOSTS, max_pending_uploads: int = MAX_PENDING_UPLOADS,
                max_upload_storage: int = MAX_UPLOAD_STORAGE, min_free_disk: int = MIN_FREE_DISK,
-               max_upload_databases: int = MAX_UPLOAD_DATABASES, max_upload_mb: int | None = None) -> Starlette:
+               max_upload_databases: int = MAX_UPLOAD_DATABASES, max_upload_mb: int | None = None,
+               council: str = PAPER.name, tensor_parallel: int | None = None) -> Starlette:
     """db_roots: folders holding <db>/<db>.sqlite for the demo's own databases (BIRD, Spider), so that
     their downloads include the database; the first folder that has a database is used.
 
     council_server: the live mode, a one-model council behind the resident vLLM server of the pod (exactly one
     model per job; /api/health and /api/settings say council_server: true).
+
+    extra_system: a job may add the smaller systems of EXTRA_SYSTEMS to its benchmark (RunSettings.extra_systems; at the
+    booth, a visitor's choice); /api/settings lists them in extra_systems. Without it a job naming one is refused.
+
+    council: the council profile of the jobs (jobs.COUNCILS: "paper", the default, or "light"), tensor_parallel the
+    tensor parallel size of their engines in place of the profile's (gateway --council, --tensor-parallel).
+    /api/settings offers the profile's models, and its smaller systems (the light council has none). SettingsError for
+    an unknown profile, and for a profile without live models in the live mode.
 
     operator: run.sh may be edited, but only by a request with the operator token (header X-Operator-Token):
     operator_token, or a random one (app.state.operator_token). Such a request is also exempt from the visitor's limits
@@ -342,6 +353,9 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
     limits (upload_limits); None: MAX_UPLOAD_BYTES and the defaults of convert (a local run of big datasets raises it)."""
     if max_upload_databases < 1:
         raise ValueError("max_upload_databases must be at least 1")
+    profile = council_profile(council, tensor_parallel)
+    if council_server and not profile.live_models:
+        raise SettingsError(live_model_error(profile))
     limits = upload_limits(max_upload_mb)
 
     def upload_bytes() -> int:
@@ -353,8 +367,13 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
     if not operator:
         operator_token = None
     manager = JobManager(pod, state_dir, on_finished or log_finished, council_server=council_server,
-                         on_benchmark=on_benchmark, resident=resident)
-    settings_of = lambda raw: _settings_from(raw, council_server)  # noqa: E731
+                         on_benchmark=on_benchmark, resident=resident, on_partial=on_partial, two_awake=two_awake,
+                         on_dropped=lambda job: remove_from_data(data_dir, job.db_id), council=profile)
+    def settings_of(raw: object) -> RunSettings:
+        s = _settings_from(raw, council_server, profile)
+        if s.extra_systems and (not extra_system or on_benchmark is None):
+            raise SettingsError("This gateway evaluates no smaller system (gateway --extra-system)")
+        return s
     # Set when a job is queued: the poll thread ticks at once, so a lone job does not wait a whole interval in the queue
     wake = threading.Event()
     uploads = Uploads(state_dir / "uploads")
@@ -469,11 +488,13 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
     async def settings(request: Request):
         return JSONResponse({
             "council_server": council_server,
-            "defaults": dataclasses.asdict(RunSettings.mini_run(council_server)),
-            "models": list(LIVE_MODELS if council_server else MODELS), "categories": list(CATEGORIES),
+            "defaults": dataclasses.asdict(RunSettings.mini_run(council_server, profile)),
+            "models": list(profile.live_models if council_server else profile.models), "categories": list(CATEGORIES),
             "styles": list(STYLES), "difficulties": list(DIFFICULTIES),
             "category_kinds": dict(KINDS), "n_samples_range": list(N_SAMPLES_RANGE),
-            "max_upload_mb": upload_bytes() // 2**20})
+            "max_upload_mb": upload_bytes() // 2**20,
+            "extra_systems": list(profile.extra_systems) if extra_system and on_benchmark is not None and not council_server
+            else []})
 
     def visitors_converting() -> list[Path]:
         """The folders of the visitors' conversions in progress."""
@@ -645,14 +666,64 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
         with uploads.lock:
             return disk_refusal(0) or (storage_refusal() if visitor and storage_used() > max_upload_storage else None)
 
+    def _keys(body: dict) -> JSONResponse:
+        """The keys of an uploaded CSV or Excel database, as the visitor confirmed or corrected them: the tables are rebuilt
+        with them (convert.rekey checks that they hold) before any run; the schema answered marks them "chosen"."""
+        with uploads.lock:
+            try:
+                meta = upload_of(body)
+            except KeyError:
+                return _error("Unknown upload", 404)
+            if any(j.db_id == meta["db_id"] and j.phase not in (Phase.FAILED, Phase.CANCELLED) for j in manager.jobs()):
+                return _error("The keys can be changed only before the run starts", 409)
+            db = body.get("db")
+            if meta.get("collection"):
+                entry = next((d for d in meta["databases"] if d["db_id"] == db), None)
+                if entry is None:
+                    return _error("Unknown database of the collection", 404)
+                path = uploads.sqlite_dir(meta) / db / f"{db}.sqlite"
+            else:
+                entry = meta
+                path = uploads.sqlite_dir(meta) / f"{meta['db_id']}.sqlite"
+            if entry.get("source_format") not in ("csv", "xlsx"):
+                return _error("Only the keys of CSV and Excel files are inferred, and can be changed", 400)
+            tables = body.get("tables")
+            try:
+                chosen = rekey(path, tables if isinstance(tables, dict) else {})
+            except ConversionError as exc:
+                return _error(str(exc))
+            # the keys still inferred: those of the tables not changed now (a key of a changed table is the visitor's)
+            changed = set(tables)
+            inferred = {(t["name"], k["column"], k["kind"], (k["references"]["table"], k["references"]["column"])
+                         if k["references"] else None)
+                        for t in entry["tables"] if t["name"] not in changed for k in t["keys"] if k.get("inferred")}
+            mine = {(t, c, kind, ref) for t, c, kind, ref in chosen}
+            mine |= {(t["name"], k["column"], k["kind"], (k["references"]["table"], k["references"]["column"])
+                      if k["references"] else None)
+                     for t in entry["tables"] if t["name"] not in changed for k in t["keys"] if k.get("chosen")}
+            fresh = _tables_summary(path, inferred)
+            for t in fresh:
+                for k in t["keys"]:
+                    ref = (k["references"]["table"], k["references"]["column"]) if k["references"] else None
+                    if (t["name"], k["column"], k["kind"], ref) in mine:
+                        k["chosen"] = True
+            entry["tables"] = fresh
+            folder = uploads.root / meta["upload_id"]
+            tmp = folder / "meta.json.tmp"
+            tmp.write_text(json.dumps(meta), encoding="utf-8")
+            os.replace(tmp, folder / "meta.json")
+            return JSONResponse(meta)
+
+    async def post_keys(request: Request):
+        body = await body_json(request)
+        return await run_in_threadpool(_keys, body)
+
     async def post_script(request: Request):
         body = await body_json(request)
         meta = upload_of(body)
         dbs = databases_of(meta)
         try:
             s = settings_of(body.get("settings"))
-            if not is_operator(request):
-                visitor_cap(s, len(dbs or [1]))
         except SettingsError as exc:
             return _error(str(exc))
         # A placeholder job id: run.sh finds its folder from its own location
@@ -661,15 +732,6 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
         n = len(dbs or [1])
         return JSONResponse({"script": manager.generated_script("job", meta["db_id"], s, dbs),
                              "candidates": n * candidate_count(s), "questions": n * question_count(s)})
-
-    def visitor_cap(s: RunSettings, n_databases: int = 1) -> None:
-        """The candidates of the whole job: a collection writes those of the settings for each of its databases."""
-        n = candidate_count(s) * n_databases
-        if n > MAX_VISITOR_CANDIDATES:
-            what = f" ({n_databases} databases)" if n_databases > 1 else ""
-            raise SettingsError(f"A run at the booth writes at most {MAX_VISITOR_CANDIDATES} candidates; "
-                                f"these settings write {n}{what}: choose fewer subcategories, styles, difficulties or "
-                                "samples")
 
     class _Busy(Exception):
         """A visitor's limit on the queue (409)."""
@@ -705,8 +767,6 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
         visitor = not is_operator(request)
         try:
             s = settings_of(body.get("settings"))
-            if visitor:
-                visitor_cap(s, len(databases_of(meta) or [1]))
             job = await run_in_threadpool(_submit, meta, s, script, visitor)
         except _Busy as exc:
             return _error(str(exc), 409)
@@ -778,7 +838,6 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
             try:
                 s = settings_of(job.settings)
                 if not is_operator(request):
-                    visitor_cap(s, len(job.db_ids))
                     # the job being retried is finished: the per-database check sees only others
                     visitor_queue_check(job.db_id)
                 new = manager.submit(job.db_id, uploads.sqlite_dir(meta), s, job.script if custom else None,
@@ -975,6 +1034,7 @@ def create_app(*, data_dir: Path, gui_dist: Path, state_dir: Path, pod: Pod, ope
         Route("/api/settings", settings),
         Route("/api/uploads", post_upload, methods=["POST"]),
         Route("/api/uploads/{db_id}", delete_upload, methods=["DELETE"]),
+        Route("/api/keys", post_keys, methods=["POST"]),
         Route("/api/script", post_script, methods=["POST"]),
         Route("/api/jobs", post_job, methods=["POST"]),
         Route("/api/jobs", get_jobs, methods=["GET"]),

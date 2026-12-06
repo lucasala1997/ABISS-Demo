@@ -5,7 +5,7 @@ import { DbTokens, Sentence } from '../components/ConfigSentence'
 import { Card, EmptyState, Eyebrow, TypeChip } from '../components/ui'
 import { TYPE_STYLE, cx } from '../components/styles'
 import { useData } from '../data/context'
-import { collectionDownloadUrl, collectionTable, councilNote, dbStats, downloadUrl, highlighted, noDownloadHint, share, subcategoryTarget, type CollectionRow, type DbStats } from '../data/dbStats'
+import { collectionDownloadUrl, collectionTable, councilNote, dbStats, recordedCouncil, downloadUrl, highlighted, noDownloadHint, share, subcategoryTarget, type CollectionRow, type DbStats } from '../data/dbStats'
 import { agentById, dbLabel, shortModel, subLabelById } from '../data/selectors'
 import { useJobs } from '../live/jobs'
 import { useApp } from '../state/app'
@@ -260,7 +260,7 @@ export function Results() {
   const ctx = useMemo(() => ({ stages: d.validation_stages, subcategories: d.taxonomy.categories.flatMap((c) => c.subcategories.map((s) => ({ id: s.id, type: c.type }))) }), [d])
   // every row of the collection: the numbers do not depend on the other parts of the sentence
   const s = useMemo(() => dbStats((d.question_index ?? []).filter((r) => r.collection === sel.collection), sel.db, ctx), [d, sel.collection, sel.db, ctx])
-  const note = councilNote(sel.collection, s.byWriter, d.collections?.find((c) => c.id === sel.collection)?.status === 'upload')
+  const note = councilNote(sel.collection, s.byWriter, d.collections?.find((c) => c.id === sel.collection)?.status === 'upload', recordedCouncil(d, sel.collection))
   const collectionUrl = collectionDownloadUrl(d, sel.collection)
   const perDb = useMemo(() => (collectionUrl !== null && sel.db === 'all' ? collectionTable(d, sel.collection) : null), [d, sel.collection, sel.db, collectionUrl])
   const open = (subcategory: string) => {

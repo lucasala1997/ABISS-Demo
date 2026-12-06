@@ -60,7 +60,7 @@
           "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -100,7 +100,7 @@
           "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -140,7 +140,7 @@
           "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -180,7 +180,7 @@
           "question_text": "I would like to see employees with high salaries.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -220,7 +220,7 @@
           "question_text": "I would like to see employees with high salaries.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -260,7 +260,7 @@
           "question_text": "I would like to know the number of contracts that have a status of active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -315,7 +315,7 @@
           "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -355,7 +355,7 @@
           "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -395,7 +395,7 @@
           "question_text": "I would like to see employees with high salaries.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -435,7 +435,7 @@
           "question_text": "I would like to see employees with high salaries.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -475,7 +475,7 @@
           "question_text": "I would like to know the number of contracts that have a status of active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -543,7 +543,7 @@
           "question_text": "I would like to know the number of contracts that have a status of active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [],
@@ -564,7 +564,7 @@
         {
           "question_index": 0,
           "question_id": "q_eb455c59622ee7db_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "SELECT COUNT(*) AS count FROM contracts WHERE status = 'active';",
           "problem": null,
           "row_count": 1,
@@ -604,7 +604,7 @@
           "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [],
@@ -625,11 +625,11 @@
           "question_index": 0,
           "question_id": "q_7fd1c06658625ce0_0",
           "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
-          "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "attempt_model": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "attempt_sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n",
           "judge_votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": false,
               "competitor": null,
               "tries": [
@@ -668,7 +668,7 @@
         {
           "question_index": 0,
           "question_id": "q_7fd1c06658625ce0_0",
-          "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+          "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
           "sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n",
           "problem": null,
           "row_count": 36,
@@ -708,7 +708,7 @@
           "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -759,7 +759,7 @@
           "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Improper Question",
               "tries": [
@@ -791,7 +791,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Missing External Knowledge",
               "tries": [
@@ -823,7 +823,7 @@
               "confirmation_tries": []
             },
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": 0,
               "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
               "tries": [
@@ -875,7 +875,7 @@
           "question_text": "I would like to know the number of contracts that have a status of active.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -915,7 +915,7 @@
           "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
           "votes": [
             {
-              "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+              "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
               "vote": true,
               "competitor": null,
               "tries": [
@@ -958,7 +958,7 @@
   ],
   "generation_answers": [
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_eb455c59622ee7db_0"
@@ -987,7 +987,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_b2539b959dec8bb8_0",
@@ -1019,7 +1019,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_ac7d641624eb816a_0",
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "question",
       "question_ids": [
         "q_7fd1c06658625ce0_0"
@@ -1081,7 +1081,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_eb455c59622ee7db_0"
@@ -1110,7 +1110,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_b2539b959dec8bb8_0"
@@ -1139,7 +1139,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_b2539b959dec8bb8_1"
@@ -1168,7 +1168,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_ac7d641624eb816a_0"
@@ -1197,7 +1197,7 @@
       ]
     },
     {
-      "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+      "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
       "step": "sql",
       "question_ids": [
         "q_ac7d641624eb816a_1"
@@ -1230,7 +1230,7 @@
     "format_version": 11,
     "settings": {
       "db_name": "uploaded",
-      "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/db",
+      "db_root_path": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/db",
       "db_ids": [
         "healthtech_live"
       ],
@@ -1268,7 +1268,7 @@
         "StructureAmbiguityScopeCategory"
       ],
       "generator_models": [
-        "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+        "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
       ],
       "generator_sampling": [
         {
@@ -1280,7 +1280,7 @@
         }
       ],
       "validator_models": [
-        "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+        "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
       ],
       "validator_sampling": [
         {
@@ -1297,7 +1297,7 @@
         null
       ],
       "model_files_sha256": {
-        "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+        "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
           "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
           "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
           "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
@@ -1324,19 +1324,19 @@
     "attempts": [
       {
         "started_at": "2026-11-22T11:21:18+00:00",
-        "hostname": "luca-gpu-priv-0",
+        "hostname": "abiss-gpu-pod-0",
         "command": [
           "do_question_generation.py",
           "--config",
-          "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
+          "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
           "--machine",
-          "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
+          "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
           "--db_ids",
           "healthtech_live",
           "--intermediate_results_folder",
-          "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
+          "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
           "--output_path",
-          "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
+          "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
           "--council_backend",
           "openai_compatible",
           "--api_base_url",
@@ -1381,10 +1381,10 @@
           "max_retries": 3,
           "max_concurrency": 8
         },
-        "usage_log": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/usage.jsonl",
-        "trace_log": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/traces.jsonl",
+        "usage_log": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/usage.jsonl",
+        "trace_log": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/traces.jsonl",
         "sampling_sources": {
-          "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+          "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
             "source": "generation_config.json",
             "overrides": {
               "temperature": 1.0,
@@ -1393,9 +1393,9 @@
           }
         },
         "run_config": {
-          "protocol_file": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
+          "protocol_file": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
           "protocol_sha256": "337fbc0ce6ab4dd6cdb4c927a747be62870bc4b4325d299db89f94e5c57772fc",
-          "machine_file": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
+          "machine_file": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
           "machine_sha256": "a1f96350ab3f3c6a68c4987c47e6e70265499f6032666dba7709d6ceac722360",
           "arguments": {
             "api_base_url": "http://127.0.0.1:8011/v1",
@@ -1414,32 +1414,32 @@
               "LexicalVagueness",
               "MissingSchemaRelationships"
             ],
-            "config": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
+            "config": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
             "copy_max_tokens": 2048,
             "council_backend": "openai_compatible",
             "db_ids": [
               "healthtech_live"
             ],
             "db_name": "uploaded",
-            "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/db",
+            "db_root_path": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/db",
             "difficulties": [
               "simple"
             ],
             "engine_overrides": null,
             "generator_max_tokens": 8192,
             "gpu_memory_utilization": 0.9,
-            "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
+            "intermediate_results_folder": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
             "limit_categories": false,
-            "machine": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
+            "machine": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
             "max_num_seqs": null,
             "model_names": [
-              "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+              "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
             ],
             "n_samples": 1,
-            "output_path": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
+            "output_path": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
             "quantization": null,
             "resume": false,
-            "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+            "sampling_overrides": "/home/abiss-pod/abiss-live/abiss/configs/sampling.json",
             "schema_rows": 5,
             "seed": 42,
             "sleep_level": null,

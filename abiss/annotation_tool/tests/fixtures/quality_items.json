@@ -1,0 +1,158 @@
+[
+ {
+  "item_id": "r382cf272",
+  "dataset": "bird_dev",
+  "db_id": "shop",
+  "question_type": "answerable",
+  "category": "Answerable (Without Evidence)",
+  "question_style": "formal",
+  "question": "List the amount of every order.",
+  "evidence": null,
+  "meanings": [
+   {
+    "hidden_knowledge": null,
+    "reference_sql": "SELECT amount FROM orders",
+    "result_rows_first_10": [
+     [
+      120.5
+     ],
+     [
+      80.0
+     ],
+     [
+      15.25
+     ],
+     [
+      230.0
+     ],
+     [
+      42.0
+     ],
+     [
+      99.9
+     ],
+     [
+      10.0
+     ],
+     [
+      310.75
+     ],
+     [
+      55.5
+     ],
+     [
+      60.0
+     ]
+    ],
+    "result_row_count": 30
+   }
+  ]
+ },
+ {
+  "item_id": "r08484164",
+  "dataset": "bird_dev",
+  "db_id": "shop",
+  "question_type": "ambiguous",
+  "category": "Lexical Vagueness",
+  "question_style": "colloquial",
+  "question": "Hey, which customers spend a *lot* with us?",
+  "evidence": null,
+  "meanings": [
+   {
+    "hidden_knowledge": "Spending a lot means orders that total more than 200.",
+    "reference_sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200",
+    "result_rows_first_10": [
+     [
+      "Ada"
+     ],
+     [
+      "Bruno"
+     ],
+     [
+      "Carla"
+     ],
+     [
+      "Dario"
+     ],
+     [
+      "Fabio"
+     ],
+     [
+      "Gaia"
+     ],
+     [
+      "Irene"
+     ]
+    ],
+    "result_row_count": 7
+   },
+   {
+    "hidden_knowledge": "Spending a lot means orders that total more than 300.",
+    "reference_sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 300",
+    "result_rows_first_10": [
+     [
+      "Ada"
+     ],
+     [
+      "Fabio"
+     ]
+    ],
+    "result_row_count": 2
+   }
+  ]
+ },
+ {
+  "item_id": "r86eba494",
+  "dataset": "bird_dev",
+  "db_id": "shop",
+  "question_type": "unanswerable",
+  "category": "Missing Schema Elements (Missing Entities or Attributes)",
+  "question_style": "interrogative",
+  "question": "What is the birthday of each customer?",
+  "evidence": null,
+  "meanings": [
+   {
+    "hidden_knowledge": "The customers table records no date of birth, so no query can return a birthday.",
+    "reference_sql": null,
+    "result_rows_first_10": null,
+    "result_row_count": null
+   }
+  ]
+ },
+ {
+  "item_id": "r10b41ee2",
+  "dataset": "bird_dev",
+  "db_id": "shop",
+  "question_type": "unanswerable",
+  "category": "Improper Question",
+  "question_style": "formal",
+  "question": "Could you write a short poem about shopping?",
+  "evidence": null,
+  "meanings": [
+   {
+    "hidden_knowledge": "The question asks for a poem, which is unrelated to the shop database.",
+    "reference_sql": null,
+    "result_rows_first_10": null,
+    "result_row_count": null
+   }
+  ]
+ },
+ {
+  "item_id": "rab760b60",
+  "dataset": "bird_dev",
+  "db_id": "shop",
+  "question_type": "answerable",
+  "category": "Answerable (With Evidence)",
+  "question_style": "interrogative",
+  "question": "How many orders were placed in each country?",
+  "evidence": "Country means the city of the customer.",
+  "meanings": [
+   {
+    "hidden_knowledge": null,
+    "reference_sql": "SELECT country, COUNT(*) FROM orders GROUP BY country",
+    "result_rows_first_10": null,
+    "result_row_count": null
+   }
+  ]
+ }
+]

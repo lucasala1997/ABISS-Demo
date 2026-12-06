@@ -111,9 +111,9 @@ def main(argv=None):
 
 @pytest.fixture
 def home(tmp_path, monkeypatch):
-    """A pod home with abiss-live/ABISS-dev (the fake), models/, worker/ (the gateway's files) and an empty env.sh."""
+    """A pod home with abiss-live/abiss (the fake), models/, worker/ (the gateway's files) and an empty env.sh."""
     h = tmp_path / "home"
-    abiss = h / "abiss-live" / "ABISS-dev"
+    abiss = h / "abiss-live" / "abiss"
     for rel, text in FAKE.items():
         (abiss / rel).parent.mkdir(parents=True, exist_ok=True)
         (abiss / rel).write_text(text)
@@ -240,7 +240,7 @@ def test_a_stopped_job_ends_the_worker_and_the_next_job_starts_it_again(home, tm
 
 def test_while_the_worker_warms_up_run_sh_says_so(home, tmp_path, monkeypatch):
     # a slow warm-up: the fake's model init waits for the go file
-    model_vllm = home / "abiss-live" / "ABISS-dev" / "models" / "model_vllm.py"
+    model_vllm = home / "abiss-live" / "abiss" / "models" / "model_vllm.py"
     model_vllm.write_text(model_vllm.read_text().replace(
         "    def init(self):\n", "    def init(self):\n        import time\n"
         "        while not os.path.exists(os.environ['FAKE_GO']): time.sleep(0.02)\n"))
@@ -280,3 +280,191 @@ def test_a_job_that_fails_with_a_model_awake_ends_the_worker_and_the_next_job_st
     r = run_job(home, resident_run_script("j2", "ok", str(home)), home / "abiss-live" / "jobs" / "j2")
     assert r.returncode == 0, r.stderr
     assert len(engines(tmp_path)) == 6  # a new worker, warmed again: never an engine beside an awake one
+
+
+def test_keep_awake_leaves_the_named_engines_awake_and_the_others_asleep(monkeypatch):
+    import types
+    from abiss_gateway import worker as worker_module
+
+    class Engine:
+        def __init__(self):
+            self.users, self.asleep, self.sleep_level = 1, False, 1
+
+    class ModelVLLM:
+        def __init__(self, name):
+            self.model_name, self._engine, self.model, self.tokenizer = name, Engine(), object(), object()
+
+        def _do_close(self):
+            engine = self._engine
+            self._engine = None
+            del self.model
+            del self.tokenizer
+            engine.users -= 1
+            engine.asleep = engine.users == 0
+
+    fake = types.ModuleType("models.model_vllm")
+    fake.ModelVLLM = ModelVLLM
+    monkeypatch.setitem(sys.modules, "models.model_vllm", fake)
+    worker_module.keep_awake({"gpt-oss-120b"})
+    awake, other = ModelVLLM("/m/gpt-oss-120b"), ModelVLLM("/m/Qwen3.5-122B-A10B-FP8")
+    e1, e2 = awake._engine, other._engine
+    awake._do_close()
+    other._do_close()
+    assert (e1.users, e1.asleep) == (0, False) and (e2.users, e2.asleep) == (0, True)
+
+
+def test_a_smaller_system_on_the_pod_is_warmed_too_and_its_benchmark_loads_nothing(home, tmp_path):
+    extra = home / "abiss-live" / "models" / "Qwen2.5-7B-Instruct"
+    extra.mkdir(parents=True)
+    (extra / "config.json").write_text("{}")
+    wsh(home, "start")
+    wait(lambda: state(home).get("state") == "ready")
+    assert state(home)["engines"] == 4 and engines(tmp_path)[-1].endswith("Qwen2.5-7B-Instruct")
+    job = home / "abiss-live" / "jobs" / "j1"
+    assert run_job(home, resident_run_script("j1", "a", str(home)), job).returncode == 0
+    r = run_job(home, resident_bench_script("j1", "a", 1, pod_home=str(home), extras=("Qwen2.5-7B-Instruct",)), job,
+                "bench1/bench.sh")
+    assert r.returncode == 0, r.stderr
+    names = {p.name for p in (job / "bench1" / "results").iterdir()}
+    assert {"Qwen2.5-7B-Instruct.json", "Qwen2.5-7B-Instruct_council_tracking.json"} <= names
+    # four engines, as warmed: the worker lives on (a fifth would have ended it)
+    assert len(engines(tmp_path)) == 4 and state(home)["state"] == "ready" and state(home)["engines"] == 4
+
+
+# --- the benchmark chained to the generation (jobs._CHAIN): run.sh becomes bench1/bench.sh --------------------------------
+
+def fake_option(home: Path, old: str, new: str) -> None:
+    """Patch the fake ABISS before its worker starts (an option read from the environment of the job's worker)."""
+    p = home / "abiss-live" / "abiss" / "fakecommon.py"
+    text = p.read_text()
+    assert old in text
+    p.write_text(text.replace(old, new))
+
+
+SLOW_BENCH = ("    if 'SLOW' in ' '.join(argv):\n",
+              "    if 'SLOW' in ' '.join(argv) or (kind == 'benchmark' and os.environ.get('FAKE_SLOW_BENCH')):\n")
+
+
+def test_run_sh_goes_on_with_the_benchmark_by_itself(home, tmp_path):
+    job = home / "abiss-live" / "jobs" / "j1"
+    (job / "bench1").mkdir(parents=True)
+    (job / "bench1" / "bench.sh").write_text(resident_bench_script("j1", "a", 1, pod_home=str(home)))
+    (job / "run.sh").write_text(resident_run_script("j1", "a", str(home)))
+    p = subprocess.Popen(["bash", "run.sh"], cwd=job, start_new_session=True, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, text=True)
+    _, err = p.communicate(timeout=60)
+    # the same process ran the benchmark (exec): run.sh's exit is bench.sh's, after its results
+    assert p.returncode == 0, err
+    assert json.loads((job / "status.json").read_text()) == {"phase": "finished", "exit_code": 0, "chained": "bench1"}
+    assert json.loads((job / "bench1" / "status.json").read_text()) == {"phase": "finished", "exit_code": 0}
+    assert (job / "bench1" / "launched").is_file()
+    assert sorted(p.name for p in (job / "bench1" / "results").iterdir()) == sorted(
+        [f"{m}.json" for m in MODELS] + [f"{m}_council_tracking.json" for m in MODELS])
+    assert len(engines(tmp_path)) == 3
+
+
+@pytest.mark.parametrize("case", ["failed", "no question", "no end event", "no bench.sh"])
+def test_a_generation_that_does_not_pass_the_gateway_checks_starts_no_benchmark(home, tmp_path, case):
+    db = "BOOM" if case == "failed" else "a"
+    if case == "no question":
+        fake_option(home, """f.write('[{"question": "q"}]' if""", """f.write('[\\n]' if""")
+    if case == "no end event":
+        fake_option(home, "'outcome': 'finished'", "'outcome': 'stopped'")
+    job = home / "abiss-live" / "jobs" / "j1"
+    if case != "no bench.sh":
+        (job / "bench1").mkdir(parents=True)
+        (job / "bench1" / "bench.sh").write_text(resident_bench_script("j1", "a", 1, pod_home=str(home)))
+    r = run_job(home, resident_run_script("j1", db, str(home)), job)
+    assert r.returncode == (1 if case == "failed" else 0), r.stderr
+    status = json.loads((job / "status.json").read_text())
+    assert "chained" not in status and status["phase"] == ("failed" if case == "failed" else "finished")
+    assert not (job / "bench1" / "status.json").exists() and not (job / "bench1" / "launched").exists()
+
+
+def test_a_resident_gateway_job_chains_its_benchmark_and_adopts_it(home, tmp_path, sqlite_dir):  # noqa: F811
+    imported = []
+    mgr = JobManager(LocalPod(home), tmp_path / "state", lambda job, run: imported.append(run), pod_home=str(home),
+                     on_benchmark=lambda job, bench: imported.append(bench), resident=True)
+    job = mgr.submit("toy", sqlite_dir, RunSettings.mini_run())
+    mgr.tick()  # the files and the start of run.sh at once
+    assert mgr.get(job.id).phase is Phase.STARTING and mgr.get(job.id).started is not None
+    d = home / "abiss-live" / "jobs" / job.id
+    assert (d / "bench1" / "bench.sh").read_text() == resident_bench_script(job.id, "toy", 1, pod_home=str(home))
+    assert (d / "bench1" / "benchmark.toml").is_file()
+    job = tick_until(mgr, job.id, lambda j: j.phase in (Phase.READY, Phase.FAILED), timeout=60)
+    assert job.phase is Phase.READY, job.message
+    assert json.loads((d / "status.json").read_text())["chained"] == "bench1"
+    assert [p.name for p in imported] == ["run", "bench1"] and job.bench_attempt == 1 and not job.chained
+    assert len(engines(tmp_path)) == 3
+
+
+def _chained_job_importing(home, tmp_path, sqlite_dir, monkeypatch, on_finished):
+    """A resident job whose benchmark (slow: it waits for the go file) runs, chained, while the gateway cannot download
+    the run folder yet (the bridge fails): the job stays in IMPORTING."""
+    from test_manager import FlakyPod
+    fake_option(home, *SLOW_BENCH)
+    monkeypatch.setenv("FAKE_SLOW_BENCH", "1")
+    pod = FlakyPod(LocalPod(home, stop_grace=5))
+    pod.failing.add("get_dir")
+    mgr = JobManager(pod, tmp_path / "state", on_finished, pod_home=str(home),
+                     on_benchmark=lambda job, bench: None, resident=True)
+    job = mgr.submit("toy", sqlite_dir, RunSettings.mini_run())
+    job = tick_until(mgr, job.id, lambda j: j.phase is Phase.IMPORTING, timeout=60)
+    assert job.chained and job.bench_attempt == 0
+    wait(lambda: state(home).get("job") == f"{job.id}-bench1", timeout=30)
+    return mgr, pod, job
+
+
+def test_a_cancel_while_a_chained_job_imports_stops_its_benchmark(home, tmp_path, sqlite_dir, monkeypatch):  # noqa: F811
+    mgr, pod, job = _chained_job_importing(home, tmp_path, sqlite_dir, monkeypatch, lambda job, run: None)
+    job = mgr.cancel(job.id)
+    assert job.phase is Phase.CANCELLED and not job.chained and job.bench_attempt == 1
+    d = home / "abiss-live" / "jobs" / job.id
+    assert json.loads((d / "bench1" / "status.json").read_text())["phase"] == "failed"
+    wait(lambda: wsh(home, "running", check=False).returncode != 0)  # the worker dropped the benchmark (its group)
+
+
+def test_a_failed_import_stops_the_chained_benchmark_and_a_retry_runs_bench2(home, tmp_path, sqlite_dir,  # noqa: F811
+                                                                              monkeypatch):
+    calls = []
+
+    def on_finished(job, run):
+        calls.append(run)
+        if len(calls) == 1:
+            raise RuntimeError("the importer broke")
+    mgr, pod, job = _chained_job_importing(home, tmp_path, sqlite_dir, monkeypatch, on_finished)
+    pod.failing.discard("get_dir")
+    job = tick_until(mgr, job.id, lambda j: j.phase is Phase.FAILED, timeout=30)
+    assert job.message.startswith("Import failed") and not job.chained and job.bench_attempt == 1
+    d = home / "abiss-live" / "jobs" / job.id
+    assert json.loads((d / "bench1" / "status.json").read_text())["phase"] == "failed"
+    (tmp_path / "go").write_text("")
+    mgr.retry_import(job.id)
+    job = tick_until(mgr, job.id, lambda j: j.phase in (Phase.READY, Phase.FAILED), timeout=60)
+    assert job.phase is Phase.READY, job.message
+    assert job.bench_attempt == 2 and (d / "bench2" / "results").is_dir()
+
+
+def test_a_resident_job_through_the_bridge_takes_one_call_to_start_and_none_to_download_its_benchmark(
+        home, tmp_path, sqlite_dir, monkeypatch):  # noqa: F811
+    from abiss_gateway.pod import BridgePod
+    from test_pod import FakeBridge
+    fake = FakeBridge(home, monkeypatch)
+    pod = BridgePod(bridge_dir=str(tmp_path / "no-bridge"))
+    pod._bridge = fake
+    imported = []
+    mgr = JobManager(pod, tmp_path / "state", lambda job, run: imported.append(run), pod_home=str(home),
+                     on_benchmark=lambda job, bench: imported.append(bench), resident=True)
+    shutil.rmtree(home / "abiss-live" / "worker")  # the worker's files go with the job's
+    job = mgr.submit("toy", sqlite_dir, RunSettings.mini_run())
+    mgr.tick()
+    assert [c["action"] for c in fake.commands] == ["execute"] and mgr.get(job.id).phase is Phase.STARTING
+    assert (home / "abiss-live" / "worker" / "worker.py").read_text() == worker_file("worker.py")
+    job = tick_until(mgr, job.id, lambda j: j.phase in (Phase.READY, Phase.FAILED), timeout=60)
+    assert job.phase is Phase.READY, job.message
+    assert [p.name for p in imported] == ["run", "bench1"]
+    assert (tmp_path / "state" / "jobs" / job.id / "bench1" / "results").is_dir()
+    # the run folder is downloaded while the chained benchmark runs; the benchmark's comes back with the last poll
+    assert len(fake.downloads) == 1
+    codes = [c["code"] for c in fake.commands if c["action"] == "execute"]
+    assert not any("_stop_group(os.path" in c for c in codes)  # no group was stopped: none was left

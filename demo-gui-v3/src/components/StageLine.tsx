@@ -3,7 +3,7 @@ import type { ValidationStage } from '../data/schema'
 import { Tip } from './ui'
 import { cx } from './styles'
 
-const RESULT: Record<Exclude<StopState, 'hidden'>, string> = { pass: '✓', fail: '✗ rejected', skipped: 'n/a', unreached: 'not reached' }
+const RESULT: Record<Exclude<StopState, 'hidden'>, string> = { pass: '✓', fail: '✗ rejected', skipped: 'n/a', unreached: 'not reached', pending: 'in validation' }
 
 /**
  * The ten stages as stops on a line. A stop is passed (dark), failed (red), not applicable to this question (dashed)
@@ -43,6 +43,7 @@ export function StageLine({ stages, state, selected, onSelect }: { stages: Valid
                     st === 'pass' && 'bg-ink text-surface',
                     st === 'fail' && 'bg-fail text-surface',
                     (st === 'skipped' || st === 'unreached') && 'border-2 border-dashed border-line-strong bg-bg text-ink-3',
+                    st === 'pending' && 'border-2 border-dashed border-ambiguous bg-ambiguous-soft text-ink-2',
                     on && 'ring-4 ring-accent/35',
                     on && st === 'pass' && 'bg-accent',
                   )}

@@ -13,6 +13,8 @@
  * replace only those of the databases of the run, as for Uploaded, and it is listed with status upload.
  * --collection-name: the name shown for the collection (the visitor's "DataHealth_DBs"; --collection is its id).
  * --database-name: the name shown for the one database of the run (a single upload as typed; its id is the lowercase).
+ * --partial: --generation is a run still at work, read from its checkpoints (intermediate/): its candidates still in are
+ *   "pending", with the stages that the run has not ended yet (an upload whose candidates show while they are validated).
  */
 import path from 'node:path'
 import { parseDialoguesFile, parseQuestionsFile } from '../src/data/detailSchema'
@@ -24,10 +26,10 @@ import { legacyDialogues } from './lib/run/legacy'
 import { descriptionsSha256, fileSha256, readDatabase } from './lib/run/databases'
 import { buildGeneration, type DemoJson, type GenerationImport } from './lib/run/generation'
 import { internalNames } from './lib/run/names'
-import { loadRunPackage, type RunPackage } from './lib/run/raw'
+import { loadPartialRunPackage, loadRunPackage, type RunPackage } from './lib/run/raw'
 import type { Table } from '../src/data/schema'
 
-const FLAGS = new Set(['write', 'upload'])
+const FLAGS = new Set(['write', 'upload', 'partial'])
 const opt: Record<string, string | true> = {}
 const argv = process.argv.slice(2)
 for (let i = 0; i < argv.length; i++) {
@@ -63,8 +65,15 @@ if (str('generation')) {
   if (dataPath === DEFAULT_DATA && /smoke/i.test(dir)) throw new Error(`${dir} is a test of the pipeline: it is not data of the demo. Use --data with a copy of the JSON.`)
   say(`reading ${dir} …`)
   const collection = { id: collectionId, source, upload: opt.upload === true }
-  pkg = loadRunPackage(dir)
-  generation = buildGeneration(pkg, data, collection)
+  if (opt.partial === true) {
+    const partial = loadPartialRunPackage(dir)
+    pkg = partial
+    generation = buildGeneration(pkg, data, collection, partial.reached)
+    say(`a run at work: its last step ended is ${partial.reached < 0 ? 'none (candidates written)' : partial.reached}`)
+  } else {
+    pkg = loadRunPackage(dir)
+    generation = buildGeneration(pkg, data, collection)
+  }
   if (collection.upload || isUpload(collectionId)) {
     // every database of the run, also one for which nothing was written (0 written, 0 accepted): those of its settings
     const runDbs = (pkg.tracking.run_manifest?.settings as { db_ids?: unknown } | undefined)?.db_ids
@@ -87,6 +96,7 @@ if (str('generation')) {
   say(`combinations: ${cells.size}, candidates per combination: ${Math.min(...cells.values())} to ${Math.max(...cells.values())}`)
   say(`databases: ${generation.databases.length}, detail files: ${generation.files.size}`)
   say(`longest gt_sql: ${generation.longestSql.id} (${generation.longestSql.chars} chars)`)
+  if (generation.agents.length) say(`council of the run: ${generation.council.join(', ')} (new models, outside the paper's council: ${generation.agents.map((a) => a.name).join(', ')})`)
 }
 
 if (str('databases')) {
@@ -132,8 +142,10 @@ const dialogueDbs = dialogues && collectionId && dialogues.kind === 'benchmark' 
   : undefined
 if (dialogues && collectionId) {
   data = applyDialogues(data, dialogues, collectionId, dialogueDbs)
+  const councilModels = dialogues.agents.filter((a) => a.in_council === false)
+  const systems = dialogues.agents.filter((a) => a.in_council !== false)
   const runs = [...dialogues.files.values()].reduce((n, f) => n + f.dialogues.reduce((m, q) => m + q.runs.length, 0), 0)
-  say(`dialogues (${dialogues.kind === 'legacy' ? 'recorded before the final run' : 'benchmark'}): ${dialogues.files.size} files, ${runs} dialogues${dialogues.agents.length ? `, new systems: ${dialogues.agents.map((a) => a.name).join(', ')}` : ''}`)
+  say(`dialogues (${dialogues.kind === 'legacy' ? 'recorded before the final run' : 'benchmark'}): ${dialogues.files.size} files, ${runs} dialogues${systems.length ? `, new systems: ${systems.map((a) => a.name).join(', ')}` : ''}${councilModels.length ? `, new models of the council of the run: ${councilModels.map((a) => a.name).join(', ')}` : ''}`)
   for (const s of dialogues.skipped) say(`  left out: ${s}`)
 }
 

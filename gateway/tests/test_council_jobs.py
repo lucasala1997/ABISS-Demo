@@ -86,7 +86,7 @@ def test_the_abiss_call_has_a_time_limit_in_run_sh_s_own_process_group(backend, 
 def test_run_sh_records_the_abiss_commit_without_failing_outside_git(backend):
     s = run_script("j1", "toy", backend=backend, model="gpt-oss-120b")
     line = next(l for l in s.splitlines() if "rev-parse HEAD" in l)
-    assert 'git -C "$ABISS_HOME/ABISS-dev" rev-parse HEAD > "$RUN/abiss_commit.txt"' in line and "||" in line
+    assert 'git -C "$ABISS_HOME/abiss" rev-parse HEAD > "$RUN/abiss_commit.txt"' in line and "||" in line
     assert s.index("rev-parse HEAD") < s.index("do_question_generation.py")
 
 

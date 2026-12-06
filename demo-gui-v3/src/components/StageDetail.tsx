@@ -28,6 +28,7 @@ export function StageDetail({ q, stage, collection }: { q: QuestionDetail; stage
         </p>
       )}
       {(!run || run.outcome === 'unreached') && <p className="text-[0.88rem] text-ink-2">Not reached: the question was removed at an earlier stage.</p>}
+      {run?.outcome === 'pending' && <p className="text-[0.88rem] text-ink-2">Not checked yet: the run of this uploaded database is validating the question now. This stage fills in when the run gets to it.</p>}
       {run?.outcome === 'skipped' && (
         <p className="text-[0.88rem] text-ink-2">
           {(stage.applies_to as string[]).includes(q.type) && only ? `Applies to ${only} questions only.` : `Not applied to ${typeLabel(d, q.type).toLowerCase()} questions.`}

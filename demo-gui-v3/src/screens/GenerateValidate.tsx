@@ -18,7 +18,11 @@ import { useApp } from '../state/app'
 import { useSelection } from '../state/useSelection'
 
 const badge = (r: QuestionIndexRow): CardBadge[] =>
-  r.outcome === 'accepted' ? [{ tone: 'ok', text: '✓ accepted' }] : [{ tone: 'ko', text: `✗ rejected · ${r.rejected_at_stage === 0 ? 'pre-check' : `stage ${r.rejected_at_stage}`}` }]
+  r.outcome === 'accepted'
+    ? [{ tone: 'ok', text: '✓ accepted' }]
+    : r.outcome === 'pending'
+      ? [{ tone: 'wait', text: `⋯ in validation · ${(r.validated_through ?? -1) < 1 ? 'written' : `stage ${r.validated_through}/10`}` }]
+      : [{ tone: 'ko', text: `✗ rejected · ${r.rejected_at_stage === 0 ? 'pre-check' : `stage ${r.rejected_at_stage}`}` }]
 
 const article = (word: string | null) => (word && /^[aeiou]/i.test(word) ? 'an' : 'a')
 
@@ -69,8 +73,12 @@ function Trace({ q, onStepWithoutQuestion }: { q: QuestionDetail | undefined; on
             <div ref={phase2} className="flex flex-wrap items-center justify-between gap-3">
               <Eyebrow>Phase 2 · Multi-stage validation</Eyebrow>
               {done && (
-                <span role="status" className={cx('rounded-full border px-3 py-1 text-[0.88rem] font-semibold', q.outcome === 'accepted' ? 'border-answerable bg-answerable-soft text-answerable' : 'border-fail bg-fail-soft text-fail')}>
-                  {q.outcome === 'accepted' ? '✓ Accepted: enters the benchmark' : `✗ Rejected at ${rejected?.pre_check ? 'the' : `stage ${q.rejected_at_stage}:`} ${rejected?.name ?? ''}`}
+                <span role="status" className={cx('rounded-full border px-3 py-1 text-[0.88rem] font-semibold', q.outcome === 'accepted' ? 'border-answerable bg-answerable-soft text-answerable' : q.outcome === 'pending' ? 'border-ambiguous bg-ambiguous-soft text-ink' : 'border-fail bg-fail-soft text-fail')}>
+                  {q.outcome === 'accepted'
+                    ? '✓ Accepted: enters the benchmark'
+                    : q.outcome === 'pending'
+                      ? `⋯ In validation now: ${(q.validated_through ?? -1) < 1 ? 'written, the stages are running' : `stage ${q.validated_through} of 10 done`}`
+                      : `✗ Rejected at ${rejected?.pre_check ? 'the' : `stage ${q.rejected_at_stage}:`} ${rejected?.name ?? ''}`}
                 </span>
               )}
             </div>

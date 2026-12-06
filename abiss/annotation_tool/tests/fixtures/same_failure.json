@@ -1,0 +1,37 @@
+[
+ {
+  "dataset": "bird_dev",
+  "question_id": "q_b2_0",
+  "db_id": "shop",
+  "question": "Hey, which customers spend a *lot* with us?",
+  "evidence": null,
+  "hidden_knowledge": "Spending a lot means orders that total more than 200.",
+  "category": {
+   "name": "Lexical Vagueness",
+   "subname": null,
+   "answerable": false,
+   "solvable": true
+  },
+  "reference_sql": "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200",
+  "agreeing_systems": [
+   "system-a",
+   "system-b",
+   "system-c",
+   "system-d",
+   "system-e",
+   "system-f"
+  ],
+  "agreeing_sql": "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING SUM(o.amount) > 200 ORDER BY total DESC",
+  "rows_shown": [
+   [
+    "'Ada'",
+    "450.5"
+   ],
+   [
+    "'Bruno'",
+    "265.25"
+   ]
+  ],
+  "systems_with_sql": 9
+ }
+]

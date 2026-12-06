@@ -16,7 +16,7 @@ export interface PaperShot {
 }
 
 export const PAPER_SHOTS: PaperShot[] = [
-  { name: 'stage6-information-sufficiency', widthCss: 600, widthPt: 252, minPt: 5.8, textPx: 14 },
+  { name: 'stage6-information-sufficiency', widthCss: 600, widthPt: 252, minPt: 7, textPx: 17 },
   { name: 'four-modes-interpretation1', widthCss: 1200, widthPt: 516, minPt: 6, textPx: 14 },
 ]
 

@@ -13,16 +13,18 @@ import {
   operatorMode,
   operatorRequested,
   postJob,
+  postKeys,
   postUpload,
   settingsProblem,
   liveMode,
   type GatewaySettings,
+  type KeysSpec,
   type RunSettingsT,
   type SchemaKey,
   type SchemaTable,
   type UploadReport,
 } from '../live/api'
-import { schemaGroups, scriptToSend, startGeneration } from '../live/dialog'
+import { keysEditable, keysOf, referenceTargets, schemaGroups, scriptToSend, setPrimaryKey, startGeneration } from '../live/dialog'
 import { refreshJobs } from '../live/jobs'
 import { askOperatorToken, setOperatorToken } from '../live/operator'
 import { RunSettingsForm } from './RunSettingsForm'
@@ -59,7 +61,7 @@ function KeyBadge({ k }: { k: SchemaKey }) {
       {k.inferred && <span className="sr-only">, inferred from column names</span>}
     </span>
   )
-  return k.inferred ? <Tip content="inferred from column names">{badge}</Tip> : badge
+  return k.inferred ? <Tip content="inferred from column names">{badge}</Tip> : k.chosen ? <Tip content="chosen by you">{badge}</Tip> : badge
 }
 
 function TableRow({ t }: { t: SchemaTable }) {
@@ -86,7 +88,120 @@ function TableRow({ t }: { t: SchemaTable }) {
   )
 }
 
-function SchemaList({ report }: { report: UploadReport }) {
+/** CSV and Excel declare no keys: the gateway inferred them. The visitor confirms or corrects them before the run (POST
+ * api/keys rebuilds the tables with them, after checking that they hold). */
+function KeysEditor({ report, db, tables, onReport }: { report: UploadReport; db: string | null; tables: SchemaTable[]; onReport: (r: UploadReport) => void }) {
+  const [open, setOpen] = useState(false)
+  const [spec, setSpec] = useState<KeysSpec>(() => keysOf(tables))
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => setSpec(keysOf(tables)), [tables])
+  if (!open)
+    return (
+      <button className={cx(quiet, 'self-start')} onClick={() => setOpen(true)}>
+        Check the keys
+      </button>
+    )
+  const label = db ?? report.label ?? report.db_id
+  return (
+    <div role="group" aria-label={`Keys of ${label}`} className="flex flex-col gap-2 rounded-lg border border-accent/40 bg-accent-soft/30 p-2.5">
+      <p className="text-[0.78rem] text-ink-2">These files declare no keys: the ones below were inferred from the column names and values. Confirm or correct them before starting.</p>
+      <div className="flex max-h-60 flex-col gap-2 overflow-y-auto">
+        {tables.map((t) => {
+          const k = spec[t.name]
+          const targets = referenceTargets(spec, t.name)
+          return (
+            <div key={t.name} className="flex flex-col gap-1">
+              <label className="flex flex-wrap items-center gap-2 text-[0.8rem]">
+                <span className="font-mono font-semibold">{t.name}</span>
+                <span className="text-ink-3">primary key</span>
+                <select aria-label={`Primary key of ${t.name}`} className="rounded border border-line bg-surface px-1 font-mono text-[0.78rem]" value={k.primary_key ?? ''} onChange={(e) => setSpec(setPrimaryKey(spec, t.name, e.target.value || null))}>
+                  <option value="">none</option>
+                  {t.columns.map((c) => (
+                    <option key={c.name} value={c.name}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {targets.length > 0 && (
+                <div className="flex flex-wrap gap-x-3 gap-y-1 pl-3 text-[0.75rem]">
+                  {t.columns
+                    .filter((c) => c.name !== k.primary_key)
+                    .map((c) => {
+                      const r = k.foreign_keys[c.name]
+                      return (
+                        <label key={c.name} className="flex items-center gap-1 font-mono">
+                          {c.name} →
+                          <select
+                            aria-label={`${t.name}.${c.name} references`}
+                            className="rounded border border-line bg-surface px-1"
+                            value={r ? `${r.table}.${r.column}` : ''}
+                            onChange={(e) => {
+                              const fks = { ...k.foreign_keys }
+                              const target = targets.find((x) => `${x.table}.${x.column}` === e.target.value)
+                              if (target) fks[c.name] = target
+                              else delete fks[c.name]
+                              setSpec({ ...spec, [t.name]: { ...k, foreign_keys: fks } })
+                            }}
+                          >
+                            <option value="">—</option>
+                            {targets.map((x) => (
+                              <option key={x.table} value={`${x.table}.${x.column}`}>
+                                {x.table}.{x.column}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )
+                    })}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      {error && (
+        <p role="alert" className="text-[0.78rem] text-fail">
+          {error}
+        </p>
+      )}
+      <div className="flex justify-end gap-1.5">
+        <button
+          className={quiet}
+          disabled={busy}
+          onClick={() => {
+            setOpen(false)
+            setSpec(keysOf(tables))
+            setError(null)
+          }}
+        >
+          Cancel
+        </button>
+        <button
+          className={primary}
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true)
+            const r = await postKeys(report.upload_id, db, spec)
+            setBusy(false)
+            if (!r.ok) {
+              setError(r.error)
+              return
+            }
+            setError(null)
+            setOpen(false)
+            onReport(r.data)
+          }}
+        >
+          Apply the keys
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function SchemaList({ report, onReport }: { report: UploadReport; onReport: (r: UploadReport) => void }) {
   const groups = schemaGroups(report)
   if (report.collection)
     // a .zip of several databases: the collection, then the tables of each database
@@ -114,6 +229,7 @@ function SchemaList({ report }: { report: UploadReport }) {
                   <TableRow key={t.name} t={t} />
                 ))}
               </ul>
+              {keysEditable(g.format) && <KeysEditor report={report} db={g.name} tables={g.tables} onReport={onReport} />}
               {g.warnings.map((w) => (
                 <p key={w} className="text-[0.78rem] text-ambiguous">
                   {w}
@@ -144,6 +260,7 @@ function SchemaList({ report }: { report: UploadReport }) {
           <TableRow key={t.name} t={t} />
         ))}
       </ul>
+      {keysEditable(report.source_format) && <KeysEditor report={report} db={null} tables={report.tables} onReport={onReport} />}
       {report.warnings.length > 0 && (
         <ul className="flex flex-col gap-0.5 text-[0.78rem] text-ambiguous">
           {report.warnings.map((w) => (
@@ -387,7 +504,7 @@ function UploadForm({ onDone }: { onDone: () => void }) {
 
       {report && (
         <>
-          <SchemaList report={report} />
+          <SchemaList report={report} onReport={setReport} />
           {options && settings && (
             <section className="border-t border-line pt-4" aria-label="Run settings">
               <RunSettingsForm

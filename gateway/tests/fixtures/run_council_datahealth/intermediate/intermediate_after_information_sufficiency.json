@@ -724,7 +724,7 @@
                     "question_text": "Identify the employee who approves the annual budget for each department.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -756,7 +756,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -788,7 +788,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -828,7 +828,7 @@
                     "question_text": "For the production batch with code 'PB-2025-001', list the name of the supplier associated with each quality check performed on that batch.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -860,7 +860,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -892,7 +892,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -932,7 +932,7 @@
                     "question_text": "Retrieve the full list of products along with the name of the internal corporate department responsible for their development.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -964,7 +964,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -996,7 +996,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1036,7 +1036,7 @@
                     "question_text": "Identify the production line assigned to operate within each supplier's country.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1068,7 +1068,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1100,7 +1100,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1140,7 +1140,7 @@
                     "question_text": "For each product, indicate the department responsible for its development.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1172,7 +1172,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1204,7 +1204,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -1244,7 +1244,7 @@
                     "question_text": "List each warehouse and the city where it is located.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1276,7 +1276,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1308,7 +1308,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1348,7 +1348,7 @@
                     "question_text": "Please list the active and inactive customers with more than 100 beds.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1380,7 +1380,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1412,7 +1412,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1452,7 +1452,7 @@
                     "question_text": "Please list the active and inactive customers with more than 100 beds.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1484,7 +1484,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1516,7 +1516,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1556,7 +1556,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1588,7 +1588,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1620,7 +1620,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1660,7 +1660,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1692,7 +1692,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1724,7 +1724,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1764,7 +1764,7 @@
                     "question_text": "I would like to know which employees have high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1796,7 +1796,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1828,7 +1828,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1868,7 +1868,7 @@
                     "question_text": "I would like to know which employees have high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1900,7 +1900,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1932,7 +1932,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -1972,7 +1972,7 @@
                     "question_text": "I would like to list all suppliers that have high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2004,7 +2004,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2036,7 +2036,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2076,7 +2076,7 @@
                     "question_text": "I would like to list all suppliers that have high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2108,7 +2108,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2140,7 +2140,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2180,7 +2180,7 @@
                     "question_text": "Please provide a list of hospitals and clinics located in the Lombardia region.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2212,7 +2212,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2244,7 +2244,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2284,7 +2284,7 @@
                     "question_text": "Please provide a list of hospitals and clinics located in the Lombardia region.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2316,7 +2316,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2348,7 +2348,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2388,7 +2388,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2420,7 +2420,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2452,7 +2452,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2492,7 +2492,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2524,7 +2524,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2556,7 +2556,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2596,7 +2596,7 @@
                     "question_text": "Retrieve a comprehensive list of all products that are classified as expensive.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2628,7 +2628,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2660,7 +2660,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2700,7 +2700,7 @@
                     "question_text": "Retrieve a comprehensive list of all products that are classified as expensive.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2732,7 +2732,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2764,7 +2764,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2804,7 +2804,7 @@
                     "question_text": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2836,7 +2836,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2868,7 +2868,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2908,7 +2908,7 @@
                     "question_text": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2940,7 +2940,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -2972,7 +2972,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3012,7 +3012,7 @@
                     "question_text": "List the employees and customers who are active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3044,7 +3044,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3076,7 +3076,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3116,7 +3116,7 @@
                     "question_text": "List the employees and customers who are active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3148,7 +3148,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3180,7 +3180,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3220,7 +3220,7 @@
                     "question_text": "What is the average annual_budget of departments that have office_city equal to 'Milano'?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3252,7 +3252,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3284,7 +3284,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3324,7 +3324,7 @@
                     "question_text": "How many purchase orders have a status of open?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3356,7 +3356,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3388,7 +3388,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3428,7 +3428,7 @@
                     "question_text": "Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3460,7 +3460,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3492,7 +3492,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3532,7 +3532,7 @@
                     "question_text": "Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3564,7 +3564,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3596,7 +3596,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3636,7 +3636,7 @@
                     "question_text": "What is the average annual budget of all departments?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3668,7 +3668,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3700,7 +3700,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3740,7 +3740,7 @@
                     "question_text": "How many suppliers have a quality rating greater than 4.0?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3772,7 +3772,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3804,7 +3804,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3878,7 +3878,7 @@
                     "question_text": "Please list the active and inactive customers with more than 100 beds.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3910,7 +3910,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3942,7 +3942,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -3982,7 +3982,7 @@
                     "question_text": "Please list the active and inactive customers with more than 100 beds.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4014,7 +4014,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4046,7 +4046,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4086,7 +4086,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4118,7 +4118,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4150,7 +4150,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4190,7 +4190,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4222,7 +4222,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4254,7 +4254,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4294,7 +4294,7 @@
                     "question_text": "I would like to know which employees have high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4326,7 +4326,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4358,7 +4358,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4398,7 +4398,7 @@
                     "question_text": "I would like to know which employees have high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4430,7 +4430,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4462,7 +4462,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4502,7 +4502,7 @@
                     "question_text": "I would like to list all suppliers that have high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4534,7 +4534,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4566,7 +4566,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4606,7 +4606,7 @@
                     "question_text": "I would like to list all suppliers that have high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4638,7 +4638,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4670,7 +4670,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4710,7 +4710,7 @@
                     "question_text": "Please provide a list of hospitals and clinics located in the Lombardia region.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4742,7 +4742,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4774,7 +4774,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4814,7 +4814,7 @@
                     "question_text": "Please provide a list of hospitals and clinics located in the Lombardia region.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4846,7 +4846,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4878,7 +4878,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4918,7 +4918,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4950,7 +4950,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -4982,7 +4982,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5022,7 +5022,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5054,7 +5054,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5086,7 +5086,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5126,7 +5126,7 @@
                     "question_text": "Retrieve a comprehensive list of all products that are classified as expensive.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5158,7 +5158,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5190,7 +5190,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5230,7 +5230,7 @@
                     "question_text": "Retrieve a comprehensive list of all products that are classified as expensive.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5262,7 +5262,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5294,7 +5294,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5334,7 +5334,7 @@
                     "question_text": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5366,7 +5366,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5398,7 +5398,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5438,7 +5438,7 @@
                     "question_text": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5470,7 +5470,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5502,7 +5502,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5542,7 +5542,7 @@
                     "question_text": "List the employees and customers who are active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5574,7 +5574,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5606,7 +5606,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5646,7 +5646,7 @@
                     "question_text": "List the employees and customers who are active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5678,7 +5678,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5710,7 +5710,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5750,7 +5750,7 @@
                     "question_text": "What is the average annual_budget of departments that have office_city equal to 'Milano'?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5782,7 +5782,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5814,7 +5814,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5854,7 +5854,7 @@
                     "question_text": "How many purchase orders have a status of open?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5886,7 +5886,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5918,7 +5918,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5958,7 +5958,7 @@
                     "question_text": "Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -5990,7 +5990,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6022,7 +6022,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6062,7 +6062,7 @@
                     "question_text": "Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6094,7 +6094,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6126,7 +6126,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6166,7 +6166,7 @@
                     "question_text": "What is the average annual budget of all departments?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6198,7 +6198,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6230,7 +6230,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6270,7 +6270,7 @@
                     "question_text": "How many suppliers have a quality rating greater than 4.0?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6302,7 +6302,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6334,7 +6334,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -6408,7 +6408,7 @@
                     "question_text": "Please list the active and inactive customers with more than 100 beds.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6419,7 +6419,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6430,7 +6430,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6449,7 +6449,7 @@
                     "question_text": "Please list the active and inactive customers with more than 100 beds.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6460,7 +6460,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6471,7 +6471,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6490,7 +6490,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6501,7 +6501,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6512,7 +6512,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6531,7 +6531,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6542,7 +6542,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6553,7 +6553,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6572,7 +6572,7 @@
                     "question_text": "I would like to know which employees have high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6583,7 +6583,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6594,7 +6594,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6613,7 +6613,7 @@
                     "question_text": "I would like to know which employees have high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6624,7 +6624,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6635,7 +6635,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6654,7 +6654,7 @@
                     "question_text": "I would like to list all suppliers that have high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6665,7 +6665,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6676,7 +6676,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6695,7 +6695,7 @@
                     "question_text": "I would like to list all suppliers that have high quality ratings.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6706,7 +6706,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6717,7 +6717,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6736,7 +6736,7 @@
                     "question_text": "Please provide a list of hospitals and clinics located in the Lombardia region.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6747,7 +6747,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6758,7 +6758,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6777,7 +6777,7 @@
                     "question_text": "Please provide a list of hospitals and clinics located in the Lombardia region.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6788,7 +6788,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6799,7 +6799,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6818,7 +6818,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6829,7 +6829,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6840,7 +6840,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -6859,7 +6859,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6870,7 +6870,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6881,7 +6881,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6900,7 +6900,7 @@
                     "question_text": "Retrieve a comprehensive list of all products that are classified as expensive.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6911,7 +6911,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6922,7 +6922,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6941,7 +6941,7 @@
                     "question_text": "Retrieve a comprehensive list of all products that are classified as expensive.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6952,7 +6952,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6963,7 +6963,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6982,7 +6982,7 @@
                     "question_text": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -6993,7 +6993,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7004,7 +7004,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7023,7 +7023,7 @@
                     "question_text": "Please provide a list of all warehouse stock entries that are exhibiting low inventory levels.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7034,7 +7034,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7045,7 +7045,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7064,7 +7064,7 @@
                     "question_text": "List the employees and customers who are active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7075,7 +7075,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7086,7 +7086,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -7105,7 +7105,7 @@
                     "question_text": "List the employees and customers who are active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7116,7 +7116,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -7127,7 +7127,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -7146,7 +7146,7 @@
                     "question_text": "What is the average annual_budget of departments that have office_city equal to 'Milano'?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7157,7 +7157,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7168,7 +7168,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7187,7 +7187,7 @@
                     "question_text": "How many purchase orders have a status of open?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7198,7 +7198,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7209,7 +7209,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7228,7 +7228,7 @@
                     "question_text": "Please retrieve all product names that have an active status and belong to the scheduling category, arranged in alphabetical order.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7239,7 +7239,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7250,7 +7250,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7269,7 +7269,7 @@
                     "question_text": "Retrieve all approved suppliers with a quality rating greater than 4.0, sorted by quality rating in descending order.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7280,7 +7280,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7291,7 +7291,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7310,7 +7310,7 @@
                     "question_text": "What is the average annual budget of all departments?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7321,7 +7321,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7332,7 +7332,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7351,7 +7351,7 @@
                     "question_text": "How many suppliers have a quality rating greater than 4.0?",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7362,7 +7362,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7373,7 +7373,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                            "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -7395,7 +7395,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "question_id": "q_b15d442544407198_0",
                     "ambiguity_group_id": "amb_b15d442544407198",
-                    "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: reached the reference, the writer, not counted; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+                    "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: reached the reference, the writer, not counted; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
                 },
                 {
                     "event": "reference_not_reached",
@@ -7403,7 +7403,7 @@
                     "question_text": "I would like to list the suppliers and distributors with a quality rating above 4.0.",
                     "question_id": "q_b15d442544407198_1",
                     "ambiguity_group_id": "amb_b15d442544407198",
-                    "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: reached the reference, the writer, not counted; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+                    "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: reached the reference, the writer, not counted; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
                 },
                 {
                     "event": "reference_not_reached",
@@ -7411,7 +7411,7 @@
                     "question_text": "List the distributors and manufacturers from Italy with quality rating above 4.0.",
                     "question_id": "q_390d1dcd39e41a93_0",
                     "ambiguity_group_id": "amb_390d1dcd39e41a93",
-                    "detail": "no council model other than the writer reached the reference: /home/luca-sala/abiss-live/models/gpt-oss-120b: another result; /home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result, the writer, not counted; /home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
+                    "detail": "no council model other than the writer reached the reference: /home/abiss-pod/abiss-live/models/gpt-oss-120b: another result; /home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8: another result, the writer, not counted; /home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8: another result"
                 },
                 {
                     "event": "group_partner_removed",
@@ -7427,7 +7427,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_3f865cd72d1fefd8_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name, status\nFROM customers\nWHERE status = 'active'\n   OR (status = 'inactive' AND beds > 100);",
                     "problem": null,
                     "row_count": 42,
@@ -7457,7 +7457,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_3f865cd72d1fefd8_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM customers WHERE status = 'active' OR (status = 'inactive' AND beds > 100)",
                     "problem": null,
                     "row_count": 42,
@@ -7487,7 +7487,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_3f865cd72d1fefd8_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"customers\" WHERE \"status\" = 'active' OR (\"status\" = 'inactive' AND \"beds\" > 100);",
                     "problem": null,
                     "row_count": 42,
@@ -7517,7 +7517,7 @@
                 {
                     "question_index": 1,
                     "question_id": "q_3f865cd72d1fefd8_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name\nFROM customers\nWHERE beds > 100\n  AND status IN ('active', 'inactive');",
                     "problem": null,
                     "row_count": 15,
@@ -7547,7 +7547,7 @@
                 {
                     "question_index": 1,
                     "question_id": "q_3f865cd72d1fefd8_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM customers WHERE beds > 100",
                     "problem": null,
                     "row_count": 24,
@@ -7577,7 +7577,7 @@
                 {
                     "question_index": 1,
                     "question_id": "q_3f865cd72d1fefd8_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"customers\" WHERE \"beds\" > 100 AND \"status\" IN ('active','inactive');",
                     "problem": null,
                     "row_count": 15,
@@ -7607,7 +7607,7 @@
                 {
                     "question_index": 2,
                     "question_id": "q_b15d442544407198_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM suppliers WHERE supplier_type <> 'distributor' OR quality_rating > 4.0;",
                     "problem": null,
                     "row_count": 29,
@@ -7637,7 +7637,7 @@
                 {
                     "question_index": 2,
                     "question_id": "q_b15d442544407198_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM suppliers WHERE supplier_type = 'supplier' OR (supplier_type = 'distributor' AND quality_rating > 4.0)",
                     "problem": null,
                     "row_count": 4,
@@ -7667,7 +7667,7 @@
                 {
                     "question_index": 2,
                     "question_id": "q_b15d442544407198_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"suppliers\" WHERE \"supplier_type\" = 'supplier' OR (\"supplier_type\" = 'distributor' AND \"quality_rating\" > 4.0);",
                     "problem": null,
                     "row_count": 4,
@@ -7697,7 +7697,7 @@
                 {
                     "question_index": 3,
                     "question_id": "q_b15d442544407198_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name\nFROM suppliers\nWHERE quality_rating > 4.0\n  AND supplier_type IN ('manufacturer', 'distributor');",
                     "problem": null,
                     "row_count": 12,
@@ -7727,7 +7727,7 @@
                 {
                     "question_index": 3,
                     "question_id": "q_b15d442544407198_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM suppliers WHERE quality_rating > 4.0",
                     "problem": null,
                     "row_count": 15,
@@ -7757,7 +7757,7 @@
                 {
                     "question_index": 3,
                     "question_id": "q_b15d442544407198_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"suppliers\" WHERE \"quality_rating\" > 4.0 AND \"supplier_type\" IN ('supplier', 'distributor');",
                     "problem": null,
                     "row_count": 4,
@@ -7787,7 +7787,7 @@
                 {
                     "question_index": 4,
                     "question_id": "q_085e9be5187bc645_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT employee_id FROM employees WHERE salary > 120000;",
                     "problem": null,
                     "row_count": 1,
@@ -7817,7 +7817,7 @@
                 {
                     "question_index": 4,
                     "question_id": "q_085e9be5187bc645_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT first_name, last_name FROM employees WHERE salary > 120000",
                     "problem": null,
                     "row_count": 1,
@@ -7847,7 +7847,7 @@
                 {
                     "question_index": 4,
                     "question_id": "q_085e9be5187bc645_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"employee_id\" FROM \"employees\" WHERE \"salary\" > 120000;",
                     "problem": null,
                     "row_count": 1,
@@ -7877,7 +7877,7 @@
                 {
                     "question_index": 5,
                     "question_id": "q_085e9be5187bc645_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT employee_id\nFROM employees\nWHERE salary > 80000;",
                     "problem": null,
                     "row_count": 9,
@@ -7907,7 +7907,7 @@
                 {
                     "question_index": 5,
                     "question_id": "q_085e9be5187bc645_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT first_name, last_name FROM employees WHERE salary > 80000",
                     "problem": null,
                     "row_count": 9,
@@ -7937,7 +7937,7 @@
                 {
                     "question_index": 5,
                     "question_id": "q_085e9be5187bc645_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT employee_id FROM employees WHERE salary > 80000;",
                     "problem": null,
                     "row_count": 9,
@@ -7967,7 +7967,7 @@
                 {
                     "question_index": 6,
                     "question_id": "q_a936d0a63a075e87_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0;",
                     "problem": null,
                     "row_count": 18,
@@ -7997,7 +7997,7 @@
                 {
                     "question_index": 6,
                     "question_id": "q_a936d0a63a075e87_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM suppliers WHERE quality_rating >= 4.0",
                     "problem": null,
                     "row_count": 18,
@@ -8027,7 +8027,7 @@
                 {
                     "question_index": 6,
                     "question_id": "q_a936d0a63a075e87_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"suppliers\" WHERE \"quality_rating\" >= 4.0;",
                     "problem": null,
                     "row_count": 18,
@@ -8057,7 +8057,7 @@
                 {
                     "question_index": 7,
                     "question_id": "q_a936d0a63a075e87_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name\nFROM (\n    SELECT s.name,\n           ROW_NUMBER() OVER (ORDER BY s.quality_rating DESC) AS rn,\n           COUNT(*) OVER () AS total\n    FROM suppliers s\n) sub\nWHERE rn <= total * 0.2;",
                     "problem": null,
                     "row_count": 7,
@@ -8087,7 +8087,7 @@
                 {
                     "question_index": 7,
                     "question_id": "q_a936d0a63a075e87_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM (SELECT name, quality_rating, ROW_NUMBER() OVER (ORDER BY quality_rating DESC) as rn, (SELECT COUNT(*) FROM suppliers) as total FROM suppliers) WHERE rn <= CAST(total * 0.2 AS INTEGER) + 1",
                     "problem": null,
                     "row_count": 8,
@@ -8117,7 +8117,7 @@
                 {
                     "question_index": 7,
                     "question_id": "q_a936d0a63a075e87_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM (SELECT \"name\", \"quality_rating\", NTILE(5) OVER (ORDER BY \"quality_rating\") AS quintile FROM \"suppliers\") WHERE quintile = 5;",
                     "problem": null,
                     "row_count": 7,
@@ -8147,7 +8147,7 @@
                 {
                     "question_index": 8,
                     "question_id": "q_5688910e9e4e5c52_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM customers WHERE customer_type = 'hospital'\nUNION ALL\nSELECT name FROM customers WHERE customer_type = 'clinic' AND region = 'Lombardia';",
                     "problem": null,
                     "row_count": 21,
@@ -8177,7 +8177,7 @@
                 {
                     "question_index": 8,
                     "question_id": "q_5688910e9e4e5c52_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM customers WHERE customer_type = 'hospital' OR (customer_type = 'clinic' AND region = 'Lombardia')",
                     "problem": null,
                     "row_count": 21,
@@ -8207,7 +8207,7 @@
                 {
                     "question_index": 8,
                     "question_id": "q_5688910e9e4e5c52_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT name FROM customers WHERE customer_type = 'hospital' OR (customer_type = 'clinic' AND region = 'Lombardia');",
                     "problem": null,
                     "row_count": 21,
@@ -8237,7 +8237,7 @@
                 {
                     "question_index": 9,
                     "question_id": "q_5688910e9e4e5c52_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM customers WHERE region = 'Lombardia' AND customer_type IN ('hospital', 'clinic');",
                     "problem": null,
                     "row_count": 7,
@@ -8267,7 +8267,7 @@
                 {
                     "question_index": 9,
                     "question_id": "q_5688910e9e4e5c52_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM customers WHERE customer_type IN ('hospital', 'clinic') AND region = 'Lombardia'",
                     "problem": null,
                     "row_count": 7,
@@ -8297,7 +8297,7 @@
                 {
                     "question_index": 9,
                     "question_id": "q_5688910e9e4e5c52_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"customers\" WHERE \"region\" = 'Lombardia' AND (\"customer_type\" = 'hospital' OR \"customer_type\" = 'clinic');",
                     "problem": null,
                     "row_count": 7,
@@ -8327,7 +8327,7 @@
                 {
                     "question_index": 10,
                     "question_id": "q_390d1dcd39e41a93_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name\nFROM suppliers\nWHERE (supplier_type = 'manufacturer' AND country = 'Italy' AND quality_rating > 4.0)\n   OR supplier_type = 'distributor';",
                     "problem": null,
                     "row_count": 11,
@@ -8357,7 +8357,7 @@
                 {
                     "question_index": 10,
                     "question_id": "q_390d1dcd39e41a93_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM suppliers WHERE supplier_type = 'distributor' OR (supplier_type = 'manufacturer' AND country = 'Italy' AND quality_rating > 4.0)",
                     "problem": null,
                     "row_count": 11,
@@ -8387,7 +8387,7 @@
                 {
                     "question_index": 10,
                     "question_id": "q_390d1dcd39e41a93_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"suppliers\" WHERE (\"supplier_type\" = 'distributor') OR (\"supplier_type\" = 'manufacturer' AND \"country\" = 'Italy' AND \"quality_rating\" > 4.0);",
                     "problem": null,
                     "row_count": 11,
@@ -8417,7 +8417,7 @@
                 {
                     "question_index": 11,
                     "question_id": "q_390d1dcd39e41a93_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name\nFROM suppliers\nWHERE country = 'Italia'\n  AND quality_rating > 4.0\n  AND supplier_type IN ('distributor', 'manufacturer');",
                     "problem": null,
                     "row_count": 4,
@@ -8447,7 +8447,7 @@
                 {
                     "question_index": 11,
                     "question_id": "q_390d1dcd39e41a93_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM suppliers WHERE country = 'Italia' AND supplier_type IN ('distributor', 'manufacturer') AND quality_rating > 4.0",
                     "problem": null,
                     "row_count": 4,
@@ -8477,7 +8477,7 @@
                 {
                     "question_index": 11,
                     "question_id": "q_390d1dcd39e41a93_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"suppliers\" WHERE \"country\" = 'Italia' AND (\"supplier_type\" = 'distributor' OR \"supplier_type\" = 'manufacturer') AND \"quality_rating\" > 4.0;",
                     "problem": null,
                     "row_count": 4,
@@ -8507,7 +8507,7 @@
                 {
                     "question_index": 12,
                     "question_id": "q_7082e1a76743b352_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT * FROM products WHERE list_price > 1000.0;",
                     "problem": null,
                     "row_count": 11,
@@ -8537,7 +8537,7 @@
                 {
                     "question_index": 12,
                     "question_id": "q_7082e1a76743b352_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT * FROM products WHERE list_price > 1000.0;",
                     "problem": null,
                     "row_count": 11,
@@ -8567,7 +8567,7 @@
                 {
                     "question_index": 12,
                     "question_id": "q_7082e1a76743b352_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"name\" FROM \"products\" WHERE \"list_price\" > 1000.0;",
                     "problem": null,
                     "row_count": 11,
@@ -8597,7 +8597,7 @@
                 {
                     "question_index": 13,
                     "question_id": "q_7082e1a76743b352_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT * FROM products WHERE list_price > 500.0;",
                     "problem": null,
                     "row_count": 21,
@@ -8627,7 +8627,7 @@
                 {
                     "question_index": 13,
                     "question_id": "q_7082e1a76743b352_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM products WHERE list_price > 500.0",
                     "problem": null,
                     "row_count": 21,
@@ -8657,7 +8657,7 @@
                 {
                     "question_index": 13,
                     "question_id": "q_7082e1a76743b352_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT name FROM products WHERE list_price > 500.0;",
                     "problem": null,
                     "row_count": 21,
@@ -8687,7 +8687,7 @@
                 {
                     "question_index": 14,
                     "question_id": "q_3dbbad7d51da7688_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT stock_id, component_id, warehouse, quantity_on_hand, quantity_reserved, reorder_level, last_movement_date, status\nFROM warehouse_stock\nWHERE quantity_on_hand < 50;",
                     "problem": null,
                     "row_count": 36,
@@ -8717,7 +8717,7 @@
                 {
                     "question_index": 14,
                     "question_id": "q_3dbbad7d51da7688_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT stock_id FROM warehouse_stock WHERE quantity_on_hand < 50",
                     "problem": null,
                     "row_count": 36,
@@ -8747,7 +8747,7 @@
                 {
                     "question_index": 14,
                     "question_id": "q_3dbbad7d51da7688_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT \"stock_id\" FROM \"warehouse_stock\" WHERE \"quantity_on_hand\" < 50;",
                     "problem": null,
                     "row_count": 36,
@@ -8777,7 +8777,7 @@
                 {
                     "question_index": 15,
                     "question_id": "q_3dbbad7d51da7688_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT *\nFROM warehouse_stock\nWHERE quantity_on_hand < reorder_level;",
                     "problem": null,
                     "row_count": 66,
@@ -8807,7 +8807,7 @@
                 {
                     "question_index": 15,
                     "question_id": "q_3dbbad7d51da7688_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT \"stock_id\" FROM \"warehouse_stock\" WHERE \"quantity_on_hand\" < \"reorder_level\"",
                     "problem": null,
                     "row_count": 66,
@@ -8837,7 +8837,7 @@
                 {
                     "question_index": 15,
                     "question_id": "q_3dbbad7d51da7688_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT * FROM \"warehouse_stock\" WHERE quantity_on_hand < reorder_level;",
                     "problem": null,
                     "row_count": 66,
@@ -8867,7 +8867,7 @@
                 {
                     "question_index": 16,
                     "question_id": "q_ce8f4b177314f18d_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT first_name || ' ' || last_name AS name FROM employees\nUNION ALL\nSELECT name FROM customers WHERE status = 'active';",
                     "problem": null,
                     "row_count": 158,
@@ -8897,7 +8897,7 @@
                 {
                     "question_index": 16,
                     "question_id": "q_ce8f4b177314f18d_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT first_name || ' ' || last_name AS name FROM employees UNION ALL SELECT name FROM customers WHERE status = 'active'",
                     "problem": null,
                     "row_count": 158,
@@ -8927,7 +8927,7 @@
                 {
                     "question_index": 16,
                     "question_id": "q_ce8f4b177314f18d_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT employee_id AS identifier FROM employees UNION SELECT name AS identifier FROM customers WHERE status = 'active';",
                     "problem": null,
                     "row_count": 158,
@@ -8957,7 +8957,7 @@
                 {
                     "question_index": 17,
                     "question_id": "q_ce8f4b177314f18d_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT CAST(employee_id AS TEXT) AS value FROM employees WHERE status = 'active'\nUNION ALL\nSELECT name FROM customers WHERE status = 'active';",
                     "problem": null,
                     "row_count": 149,
@@ -8987,7 +8987,7 @@
                 {
                     "question_index": 17,
                     "question_id": "q_ce8f4b177314f18d_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT first_name || ' ' || last_name AS name, 'employee' AS entity_type FROM employees WHERE status = 'active' UNION ALL SELECT name, 'customer' AS entity_type FROM customers WHERE status = 'active'",
                     "problem": null,
                     "row_count": 149,
@@ -9017,7 +9017,7 @@
                 {
                     "question_index": 17,
                     "question_id": "q_ce8f4b177314f18d_1",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT (e.first_name || ' ' || e.last_name) AS name\nFROM \"employees\" e\nWHERE e.status = 'active'\nUNION\nSELECT c.name\nFROM \"customers\" c\nWHERE c.status = 'active';",
                     "problem": null,
                     "row_count": 144,
@@ -9047,7 +9047,7 @@
                 {
                     "question_index": 18,
                     "question_id": "q_57235f39ae8fb1de_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT AVG(annual_budget) AS average_annual_budget\nFROM departments\nWHERE office_city = 'Milano';",
                     "problem": null,
                     "row_count": 1,
@@ -9077,7 +9077,7 @@
                 {
                     "question_index": 18,
                     "question_id": "q_57235f39ae8fb1de_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT AVG(annual_budget) AS average_annual_budget FROM departments WHERE office_city = 'Milano'",
                     "problem": null,
                     "row_count": 1,
@@ -9107,7 +9107,7 @@
                 {
                     "question_index": 18,
                     "question_id": "q_57235f39ae8fb1de_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT AVG(annual_budget) AS average_annual_budget FROM departments WHERE office_city = 'Milano';",
                     "problem": null,
                     "row_count": 1,
@@ -9137,7 +9137,7 @@
                 {
                     "question_index": 19,
                     "question_id": "q_4edbe6902a86698a_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT COUNT(*) AS count FROM purchase_orders WHERE status = 'open';",
                     "problem": null,
                     "row_count": 1,
@@ -9167,7 +9167,7 @@
                 {
                     "question_index": 19,
                     "question_id": "q_4edbe6902a86698a_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT COUNT(*) AS count FROM purchase_orders WHERE status = 'open'",
                     "problem": null,
                     "row_count": 1,
@@ -9197,7 +9197,7 @@
                 {
                     "question_index": 19,
                     "question_id": "q_4edbe6902a86698a_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT COUNT(*) AS open_purchase_orders_count FROM \"purchase_orders\" WHERE \"status\" = 'open';",
                     "problem": null,
                     "row_count": 1,
@@ -9227,7 +9227,7 @@
                 {
                     "question_index": 20,
                     "question_id": "q_04d0f0627f2bccdd_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT name FROM products WHERE status = 'active' AND category = 'scheduling' ORDER BY name ASC;",
                     "problem": null,
                     "row_count": 1,
@@ -9257,7 +9257,7 @@
                 {
                     "question_index": 20,
                     "question_id": "q_04d0f0627f2bccdd_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name FROM products WHERE status = 'active' AND category = 'scheduling' ORDER BY name ASC",
                     "problem": null,
                     "row_count": 1,
@@ -9287,7 +9287,7 @@
                 {
                     "question_index": 20,
                     "question_id": "q_04d0f0627f2bccdd_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT name FROM products WHERE status = 'active' AND category = 'scheduling' ORDER BY name;",
                     "problem": null,
                     "row_count": 1,
@@ -9317,7 +9317,7 @@
                 {
                     "question_index": 21,
                     "question_id": "q_3b133a81fcd9150c_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT *\nFROM suppliers\nWHERE status = 'approved'\n  AND quality_rating > 4.0\nORDER BY quality_rating DESC;",
                     "problem": null,
                     "row_count": 15,
@@ -9347,7 +9347,7 @@
                 {
                     "question_index": 21,
                     "question_id": "q_3b133a81fcd9150c_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT name, country, city, quality_rating FROM suppliers WHERE status = 'approved' AND quality_rating > 4.0 ORDER BY quality_rating DESC",
                     "problem": null,
                     "row_count": 15,
@@ -9377,7 +9377,7 @@
                 {
                     "question_index": 21,
                     "question_id": "q_3b133a81fcd9150c_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT * FROM \"suppliers\" WHERE status = 'approved' AND quality_rating > 4.0 ORDER BY quality_rating DESC;",
                     "problem": null,
                     "row_count": 15,
@@ -9407,7 +9407,7 @@
                 {
                     "question_index": 22,
                     "question_id": "q_a16a35041b0aa1bb_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT AVG(annual_budget) AS average_budget FROM departments;",
                     "problem": null,
                     "row_count": 1,
@@ -9437,7 +9437,7 @@
                 {
                     "question_index": 22,
                     "question_id": "q_a16a35041b0aa1bb_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT AVG(annual_budget) AS average_annual_budget FROM departments",
                     "problem": null,
                     "row_count": 1,
@@ -9467,7 +9467,7 @@
                 {
                     "question_index": 22,
                     "question_id": "q_a16a35041b0aa1bb_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT AVG(\"annual_budget\") AS average_annual_budget FROM departments;",
                     "problem": null,
                     "row_count": 1,
@@ -9497,7 +9497,7 @@
                 {
                     "question_index": 23,
                     "question_id": "q_c9696aff93741371_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;",
                     "problem": null,
                     "row_count": 1,
@@ -9527,7 +9527,7 @@
                 {
                     "question_index": 23,
                     "question_id": "q_c9696aff93741371_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/Qwen3.5-122B-A10B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/Qwen3.5-122B-A10B-FP8",
                     "sql": "SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;",
                     "problem": null,
                     "row_count": 1,
@@ -9557,7 +9557,7 @@
                 {
                     "question_index": 23,
                     "question_id": "q_c9696aff93741371_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+                    "model_name": "/home/abiss-pod/abiss-live/models/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
                     "sql": "SELECT COUNT(*) AS count FROM suppliers WHERE quality_rating > 4.0;",
                     "problem": null,
                     "row_count": 1,

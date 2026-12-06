@@ -2,7 +2,7 @@
     "format_version": 11,
     "settings": {
         "db_name": "uploaded",
-        "db_root_path": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/db",
+        "db_root_path": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/db",
         "db_ids": [
             "bikeshare_toy",
             "healthtech_toy"
@@ -43,7 +43,7 @@
             "StructureAmbiguityScopeCategory"
         ],
         "generator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
         ],
         "generator_sampling": [
             {
@@ -55,7 +55,7 @@
             }
         ],
         "validator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
         ],
         "validator_sampling": [
             {
@@ -72,7 +72,7 @@
             null
         ],
         "model_files_sha256": {
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                 "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
                 "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
                 "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
@@ -99,20 +99,20 @@
     "attempts": [
         {
             "started_at": "2026-11-22T11:25:01+00:00",
-            "hostname": "luca-gpu-priv-0",
+            "hostname": "abiss-gpu-pod-0",
             "command": [
                 "do_question_generation.py",
                 "--config",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/protocol.toml",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/protocol.toml",
                 "--machine",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/machine.toml",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/machine.toml",
                 "--db_ids",
                 "bikeshare_toy",
                 "healthtech_toy",
                 "--intermediate_results_folder",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/run/intermediate/",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/run/intermediate/",
                 "--output_path",
-                "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/run/questions/questions.json",
+                "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/run/questions/questions.json",
                 "--council_backend",
                 "openai_compatible",
                 "--api_base_url",
@@ -157,10 +157,10 @@
                 "max_retries": 3,
                 "max_concurrency": 8
             },
-            "usage_log": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/run/usage.jsonl",
-            "trace_log": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/run/traces.jsonl",
+            "usage_log": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/run/usage.jsonl",
+            "trace_log": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/run/traces.jsonl",
             "sampling_sources": {
-                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                     "source": "generation_config.json",
                     "overrides": {
                         "temperature": 1.0,
@@ -169,9 +169,9 @@
                 }
             },
             "run_config": {
-                "protocol_file": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/protocol.toml",
+                "protocol_file": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/protocol.toml",
                 "protocol_sha256": "f19acbde11ba63ab81c7ed69f2e7aef6e99cdb4ab684e112f70d8274bff2f467",
-                "machine_file": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/machine.toml",
+                "machine_file": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/machine.toml",
                 "machine_sha256": "dfe2070b2fcf0387f59d1c245e486d3fbf017781b08feccf67d74c6df0b987ec",
                 "arguments": {
                     "api_base_url": "http://127.0.0.1:8011/v1",
@@ -190,7 +190,7 @@
                         "LexicalVagueness",
                         "MissingSchemaRelationships"
                     ],
-                    "config": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/protocol.toml",
+                    "config": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/protocol.toml",
                     "copy_max_tokens": 2048,
                     "council_backend": "openai_compatible",
                     "db_ids": [
@@ -198,25 +198,25 @@
                         "healthtech_toy"
                     ],
                     "db_name": "uploaded",
-                    "db_root_path": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/db",
+                    "db_root_path": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/db",
                     "difficulties": [
                         "simple"
                     ],
                     "engine_overrides": null,
                     "generator_max_tokens": 8192,
                     "gpu_memory_utilization": 0.9,
-                    "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/run/intermediate/",
+                    "intermediate_results_folder": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/run/intermediate/",
                     "limit_categories": false,
-                    "machine": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/machine.toml",
+                    "machine": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/machine.toml",
                     "max_num_seqs": null,
                     "model_names": [
-                        "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+                        "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
                     ],
                     "n_samples": 1,
-                    "output_path": "/home/luca-sala/abiss-live/jobs/exp-resident-multidb/run/questions/questions.json",
+                    "output_path": "/home/abiss-pod/abiss-live/jobs/exp-resident-multidb/run/questions/questions.json",
                     "quantization": null,
                     "resume": false,
-                    "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+                    "sampling_overrides": "/home/abiss-pod/abiss-live/abiss/configs/sampling.json",
                     "schema_rows": 5,
                     "seed": 42,
                     "sleep_level": null,

@@ -2,7 +2,7 @@
     "format_version": 11,
     "settings": {
         "db_name": "uploaded",
-        "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/db",
+        "db_root_path": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/db",
         "db_ids": [
             "healthtech_live"
         ],
@@ -40,7 +40,7 @@
             "StructureAmbiguityScopeCategory"
         ],
         "generator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
         ],
         "generator_sampling": [
             {
@@ -52,7 +52,7 @@
             }
         ],
         "validator_models": [
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
         ],
         "validator_sampling": [
             {
@@ -69,7 +69,7 @@
             null
         ],
         "model_files_sha256": {
-            "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+            "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                 "config.json": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
                 "generation_config.json": "f9970ada892d2d1f72e3ed0a6535ccebadd11897318794ca671d8c7014c957da",
                 "tokenizer_config.json": "9279e942392b742d633c7adbb89ebe002c98399db8926a7af5125c726f404070",
@@ -96,19 +96,19 @@
     "attempts": [
         {
             "started_at": "2026-11-22T11:21:18+00:00",
-            "hostname": "luca-gpu-priv-0",
+            "hostname": "abiss-gpu-pod-0",
             "command": [
                 "do_question_generation.py",
                 "--config",
-                "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
+                "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
                 "--machine",
-                "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
+                "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
                 "--db_ids",
                 "healthtech_live",
                 "--intermediate_results_folder",
-                "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
+                "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
                 "--output_path",
-                "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
+                "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
                 "--council_backend",
                 "openai_compatible",
                 "--api_base_url",
@@ -153,10 +153,10 @@
                 "max_retries": 3,
                 "max_concurrency": 8
             },
-            "usage_log": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/usage.jsonl",
-            "trace_log": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/traces.jsonl",
+            "usage_log": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/usage.jsonl",
+            "trace_log": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/traces.jsonl",
             "sampling_sources": {
-                "/home/luca-sala/abiss-live/models/gpt-oss-120b": {
+                "/home/abiss-pod/abiss-live/models/gpt-oss-120b": {
                     "source": "generation_config.json",
                     "overrides": {
                         "temperature": 1.0,
@@ -165,9 +165,9 @@
                 }
             },
             "run_config": {
-                "protocol_file": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
+                "protocol_file": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
                 "protocol_sha256": "337fbc0ce6ab4dd6cdb4c927a747be62870bc4b4325d299db89f94e5c57772fc",
-                "machine_file": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
+                "machine_file": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
                 "machine_sha256": "a1f96350ab3f3c6a68c4987c47e6e70265499f6032666dba7709d6ceac722360",
                 "arguments": {
                     "api_base_url": "http://127.0.0.1:8011/v1",
@@ -186,32 +186,32 @@
                         "LexicalVagueness",
                         "MissingSchemaRelationships"
                     ],
-                    "config": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
+                    "config": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/protocol.toml",
                     "copy_max_tokens": 2048,
                     "council_backend": "openai_compatible",
                     "db_ids": [
                         "healthtech_live"
                     ],
                     "db_name": "uploaded",
-                    "db_root_path": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/db",
+                    "db_root_path": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/db",
                     "difficulties": [
                         "simple"
                     ],
                     "engine_overrides": null,
                     "generator_max_tokens": 8192,
                     "gpu_memory_utilization": 0.9,
-                    "intermediate_results_folder": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
+                    "intermediate_results_folder": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/intermediate/healthtech_live/",
                     "limit_categories": false,
-                    "machine": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
+                    "machine": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/machine.toml",
                     "max_num_seqs": null,
                     "model_names": [
-                        "/home/luca-sala/abiss-live/models/gpt-oss-120b"
+                        "/home/abiss-pod/abiss-live/models/gpt-oss-120b"
                     ],
                     "n_samples": 1,
-                    "output_path": "/home/luca-sala/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
+                    "output_path": "/home/abiss-pod/abiss-live/jobs/20261122-122035-healthtech_live/run/questions/questions.json",
                     "quantization": null,
                     "resume": false,
-                    "sampling_overrides": "/home/luca-sala/abiss-live/ABISS-dev/configs/sampling.json",
+                    "sampling_overrides": "/home/abiss-pod/abiss-live/abiss/configs/sampling.json",
                     "schema_rows": 5,
                     "seed": 42,
                     "sleep_level": null,

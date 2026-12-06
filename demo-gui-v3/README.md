@@ -89,7 +89,7 @@ del campo e non una pagina bianca.
 | Generazione Spider (stesso run) | importata l'11 nov: 5.148 domande scritte, 2.213 accettate, 11 database |
 | Benchmark finale di BIRD (11 nov 2026) | importato: 3 sistemi in prova (i tre modelli del council), 722 domande, 11.856 dialoghi |
 | Benchmark finale di Spider (11 nov 2026) | importato: 3 sistemi in prova, 779 domande, 12.792 dialoghi |
-| Domande predefinite | provvisorie: vanno scelte con Luca (candidate in D56 di `../decision.md`) |
+| Domande predefinite | provvisorie |
 | Non ancora girati | floor, oracle, controlli del feedback, altri sistemi in prova |
 
 I database di Spider sono in `../abiss_spider_april_and_spider/spider/test_databases` (stessi hash del run).
@@ -145,7 +145,7 @@ Il pacchetto del run di BIRD è `../risposte giovanni/V2/mail 2/abiss_r5_bird_de
 l'import della generazione va prima estratto in una cartella temporanea (`tar -xJf <file> -C <cartella>`, circa 260 MB);
 `--generation` vuole la cartella `abiss_r5_bird_dev_2026-11-09` che c'è dentro.
 
-I database di BIRD non stanno in questa cartella (1,4 GB). Sulla macchina di Luca sono in
+I database di BIRD non stanno in questa cartella (1,4 GB). Per esempio, in
 `~/abiss-datasets/bird_dev/dev_20240627/dev_databases`.
 
 ### Altri comandi

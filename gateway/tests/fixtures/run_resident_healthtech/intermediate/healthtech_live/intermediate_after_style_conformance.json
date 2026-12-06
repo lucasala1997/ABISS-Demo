@@ -101,7 +101,7 @@
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -141,7 +141,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -181,7 +181,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -221,7 +221,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -261,7 +261,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -301,7 +301,7 @@
                     "question_text": "I would like to know the number of contracts that have a status of active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -356,7 +356,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -396,7 +396,7 @@
                     "question_text": "I would like to retrieve the list of employees and interns hired after 2020.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -436,7 +436,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -476,7 +476,7 @@
                     "question_text": "I would like to see employees with high salaries.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -516,7 +516,7 @@
                     "question_text": "I would like to know the number of contracts that have a status of active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -584,7 +584,7 @@
                     "question_text": "I would like to know the number of contracts that have a status of active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [],
@@ -605,7 +605,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_eb455c59622ee7db_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "SELECT COUNT(*) AS count FROM contracts WHERE status = 'active';",
                     "problem": null,
                     "row_count": 1,
@@ -645,7 +645,7 @@
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [],
@@ -666,11 +666,11 @@
                     "question_index": 0,
                     "question_id": "q_7fd1c06658625ce0_0",
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
-                    "attempt_model": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "attempt_model": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "attempt_sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n",
                     "judge_votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": false,
                             "competitor": null,
                             "tries": [
@@ -709,7 +709,7 @@
                 {
                     "question_index": 0,
                     "question_id": "q_7fd1c06658625ce0_0",
-                    "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                    "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                     "sql": "\nSELECT \n    p.name AS product_name,\n    GROUP_CONCAT(DISTINCT d.name) AS departments_responsible\nFROM products p\nLEFT JOIN support_tickets st ON st.product_id = p.product_id\nLEFT JOIN employees e ON e.employee_id = st.assigned_to_id\nLEFT JOIN departments d ON d.department_id = e.department_id\nGROUP BY p.product_id;\n",
                     "problem": null,
                     "row_count": 36,
@@ -749,7 +749,7 @@
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -800,7 +800,7 @@
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": 0,
                             "competitor": "Improper Question",
                             "tries": [
@@ -832,7 +832,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": 0,
                             "competitor": "Missing External Knowledge",
                             "tries": [
@@ -864,7 +864,7 @@
                             "confirmation_tries": []
                         },
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": 0,
                             "competitor": "Missing Schema Elements (Missing Entities or Attributes)",
                             "tries": [
@@ -916,7 +916,7 @@
                     "question_text": "I would like to know the number of contracts that have a status of active.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [
@@ -956,7 +956,7 @@
                     "question_text": "I would like to know which department is responsible for each product listed in the product catalog.",
                     "votes": [
                         {
-                            "model_name": "/home/luca-sala/abiss-live/models/gpt-oss-120b",
+                            "model_name": "/home/abiss-pod/abiss-live/models/gpt-oss-120b",
                             "vote": true,
                             "competitor": null,
                             "tries": [

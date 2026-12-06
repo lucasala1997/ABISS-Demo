@@ -16,7 +16,11 @@ const run = (q: QuestionDetail, stage: number) => q.validation.find((s) => s.sta
 export function replaySteps(q: QuestionDetail): ReplayStep[] {
   return [
     ...q.generation.map((_, index): ReplayStep => ({ kind: 'generation', index })),
-    ...q.validation.filter((s) => s.outcome !== 'unreached' && (s.stage !== 0 || s.outcome === 'fail')).map((s): ReplayStep => ({ kind: 'stage', stage: s.stage })),
+    // a candidate in validation: the replay stops at the first stage that the run has not ended
+    ...q.validation
+      .slice(0, q.validation.findIndex((s) => s.outcome === 'pending') >>> 0)
+      .filter((s) => s.outcome !== 'unreached' && (s.stage !== 0 || s.outcome === 'fail'))
+      .map((s): ReplayStep => ({ kind: 'stage', stage: s.stage })),
   ]
 }
 
@@ -33,14 +37,17 @@ export function defaultStop(q: QuestionDetail): number {
 }
 
 /** The ten notches on a card (stages 1 to 10), from the index row alone. */
-export function trackStates(row: Pick<QuestionIndexRow, 'type' | 'subcategory' | 'outcome' | 'rejected_at_stage'>, stages: ValidationStage[]): NotchState[] {
+export function trackStates(row: Pick<QuestionIndexRow, 'type' | 'subcategory' | 'outcome' | 'rejected_at_stage' | 'validated_through'>, stages: ValidationStage[]): NotchState[] {
   const stop = row.rejected_at_stage
+  // a candidate in validation: the stages after the last one that the run ended are not decided yet
+  const through = row.outcome === 'pending' ? (row.validated_through ?? -1) : undefined
   return stages
     .filter((s) => !s.pre_check)
     .sort((a, b) => a.id - b.id)
     .map((s) => {
       if (stop !== undefined && s.id > stop) return 'off'
       if (stop === s.id) return 'fail'
-      return stageApplies(s, row.type, row.subcategory) ? 'pass' : 'skipped'
+      if (!stageApplies(s, row.type, row.subcategory)) return 'skipped'
+      return through !== undefined && s.id > through ? 'off' : 'pass'
     })
 }

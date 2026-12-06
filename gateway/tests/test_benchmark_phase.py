@@ -1,5 +1,6 @@
 """The benchmark phase of a job (v4): after the import of its generation, bench<n>/bench.sh runs on the pod and its
 dialogues are imported. JobManager on a LocalPod, with a fake run.sh and a fake bench.sh (manager.bench_script patched)."""
+import dataclasses
 import json
 import time
 from pathlib import Path
@@ -71,7 +72,7 @@ class Imports:
 
 @pytest.fixture(autouse=True)
 def fake_bench(monkeypatch):
-    monkeypatch.setattr(manager_module, "bench_script", lambda job_id, db_ids, attempt: FAKE_BENCH)
+    monkeypatch.setattr(manager_module, "bench_script", lambda job_id, db_ids, attempt, extras=(), council=None: FAKE_BENCH)
 
 
 def make(tmp_path, imports: Imports, benchmark: bool = True) -> JobManager:
@@ -173,7 +174,7 @@ def test_a_failed_dialogue_import_is_imported_again_without_a_new_benchmark(tmp_
 
 def test_a_benchmark_without_its_result_files_fails(tmp_path, sqlite_dir, monkeypatch):
     monkeypatch.setattr(manager_module, "bench_script",
-                        lambda *a: FAKE_BENCH.replace(f"for m in {' '.join(MODELS)};", f"for m in {MODELS[0]};"))
+                        lambda *a, **kw: FAKE_BENCH.replace(f"for m in {' '.join(MODELS)};", f"for m in {MODELS[0]};"))
     imp = Imports()
     mgr = make(tmp_path, imp)
     job = mgr.submit("toy", sqlite_dir, RunSettings.mini_run(), ONE)
@@ -271,3 +272,24 @@ def test_a_group_that_never_goes_fails_the_benchmark_instead_of_sharing_the_gpus
     job = tick_until(mgr, job.id, lambda j: j.phase is Phase.FAILED)
     assert job.message == manager_module.BENCH_GPUS_HELD and mgr.can_retry_benchmark(job)
     assert not (tmp_path / "home" / job_dir(job) / "bench1" / "launched").exists()
+
+
+# --- a smaller system under test (gateway --extra-system) ----------------------------------------------------------------
+
+def test_a_smaller_system_joins_the_benchmark_and_its_result_files_are_required(tmp_path, sqlite_dir, monkeypatch):
+    seen: list[tuple] = []
+
+    def bench(job_id, db_ids, attempt, extras=(), council=None):
+        seen.append(tuple(extras))
+        # the fake writes the three models' files only: the job must fail, since the smaller system has none
+        return FAKE_BENCH
+    monkeypatch.setattr(manager_module, "bench_script", bench)
+    imp = Imports()
+    mgr = make(tmp_path, imp)
+    settings = dataclasses.replace(RunSettings.mini_run(), extra_systems=("Qwen2.5-7B-Instruct",))
+    job = mgr.submit("toy", sqlite_dir, settings, ONE)
+    assert job.settings["extra_systems"] == ["Qwen2.5-7B-Instruct"]
+    d = tmp_path / "home" / job_dir(tick_until(mgr, job.id, lambda j: j.bench_started is not None))
+    assert seen == [("Qwen2.5-7B-Instruct",)]
+    (d / "bgo").write_text("")
+    assert tick_until(mgr, job.id, lambda j: j.phase is Phase.FAILED).message == BENCH_NO_RESULTS

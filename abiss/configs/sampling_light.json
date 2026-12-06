@@ -1,0 +1,7 @@
+{
+    "gemma-4-26B-A4B-it": {"temperature": 1.0, "top_p": 0.95, "top_k": 64},
+    "Qwen3.6-35B-A3B-FP8": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},
+    "Inkling-2-Mini": {"temperature": 1.0},
+    "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": {"temperature": 1.0, "top_p": 0.95},
+    "gpt-oss-20b": {"temperature": 1.0, "top_p": 1.0}
+}

@@ -194,17 +194,17 @@ describe('councilNote (M5): a database made by a one-model council says so', () 
 describe('councilLabel: who sits in the council of the selected database', () => {
   const size = d.models.council.length
   it('keeps the paper council for BIRD', () => {
-    expect(councilLabel(index, 'BIRD', 'financial', size)).toEqual({ label: `council · ${size} LLMs`, models: null })
+    expect(councilLabel(index, 'BIRD', 'financial', d.models.council)).toEqual({ label: `council · ${size} LLMs`, models: null })
     expect(size).toBe(3)
   })
   it('names the one model of an uploaded database made by one model', () => {
     for (const db of ['bikeshare_toy', 'bikeshare_live'])
-      expect(councilLabel(index, 'Uploaded', db, size)).toEqual({ label: 'GPT-OSS-120B alone', models: ['GPT-OSS-120B'] })
+      expect(councilLabel(index, 'Uploaded', db, d.models.council)).toEqual({ label: 'GPT-OSS-120B alone', models: ['GPT-OSS-120B'] })
   })
   it('all databases: one shared model is named, mixed councils say they vary', () => {
-    expect(councilLabel(index, 'Uploaded', 'all', size).label).toBe('GPT-OSS-120B alone')
+    expect(councilLabel(index, 'Uploaded', 'all', d.models.council).label).toBe('GPT-OSS-120B alone')
     const mixed = [row({ db_id: 'a', generator_model: 'M1' }), row({ db_id: 'b', generator_model: 'M2' })]
-    expect(councilLabel(mixed, 'Uploaded', 'all', size)).toEqual({ label: 'council · varies by database', models: null })
+    expect(councilLabel(mixed, 'Uploaded', 'all', d.models.council)).toEqual({ label: 'council · varies by database', models: null })
   })
 })
 
@@ -241,11 +241,11 @@ describe('the database table of a collection (Overview, and Results of an upload
 describe('the council of an uploaded collection', () => {
   const rows = [row({ collection: 'toys', db_id: 'toys.a', generator_model: 'GPT-OSS-120B' }), row({ collection: 'toys', db_id: 'toys.b', generator_model: 'GPT-OSS-120B' })]
   it('is named as that of Uploaded: one model that wrote and judged', () => {
-    expect(councilLabel(rows, 'toys', 'toys.a', 3, true)).toEqual({ label: 'GPT-OSS-120B alone', models: ['GPT-OSS-120B'] })
-    expect(councilLabel(rows, 'toys', 'all', 3, true).label).toBe('GPT-OSS-120B alone')
+    expect(councilLabel(rows, 'toys', 'toys.a', d.models.council, { upload: true })).toEqual({ label: 'GPT-OSS-120B alone', models: ['GPT-OSS-120B'] })
+    expect(councilLabel(rows, 'toys', 'all', d.models.council, { upload: true }).label).toBe('GPT-OSS-120B alone')
     expect(councilNote('toys', [{ model: 'GPT-OSS-120B', candidates: 2, kept: 1 }], true)).toBe('Made by one model that also judged its questions')
     // a replayed collection keeps the paper's council
-    expect(councilLabel(rows, 'toys', 'toys.a', 3, false).label).toBe('council · 3 LLMs')
+    expect(councilLabel(rows, 'toys', 'toys.a', d.models.council, { upload: false }).label).toBe('council · 3 LLMs')
   })
 })
 

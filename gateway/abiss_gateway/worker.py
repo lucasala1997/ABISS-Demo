@@ -13,6 +13,11 @@ share and level as the jobs' machine files), then puts it to sleep: the first jo
 
 Files in abiss-live/worker:
   machine.toml            the engine settings of the warm-up (the gateway writes it: the jobs' [benchmark] section)
+  council.json            the models of the warm-up, the gateway's council profile (gateway --council):
+                          {"council": name, "models": [...], "extra_models": [...]}; without it ABISS_WORKER_MODELS and
+                          ABISS_WORKER_EXTRA_MODELS, else the paper's three and Qwen2.5-7B-Instruct
+  awake.json              the models whose engines never sleep (--two-awake, or a council whose models all stay awake)
+  engine_overrides.json   their GPU shares (ABISS --engine_overrides, named by machine.toml)
   requests/<name>.json    a job's request, written by its run.sh (through a temp file and mv):
                           {"kind": "generation" | "benchmark", "argv": [...], "log": <file>, "env": {name: value}}
   done/<name>.json        the outcome, written by the worker: {"exit_code": n, "error": str | null, "seconds": s}
@@ -44,14 +49,59 @@ from pathlib import Path
 
 ABISS_HOME = Path(os.environ.get("ABISS_HOME") or Path.home() / "abiss-live")
 WORKER = ABISS_HOME / "worker"
-ABISS_DIR = Path(os.environ.get("ABISS_WORKER_ABISS_DIR") or ABISS_HOME / "ABISS-dev")
+ABISS_DIR = Path(os.environ.get("ABISS_WORKER_ABISS_DIR") or ABISS_HOME / "abiss")
 MODELS_DIR = Path(os.environ.get("ABISS_WORKER_MODELS_DIR") or ABISS_HOME / "models")
+# The models of the warm-up when the gateway wrote no council.json (warm_models): a worker started by hand
 MODELS = [m for m in os.environ.get("ABISS_WORKER_MODELS", "gpt-oss-120b,Qwen3.5-122B-A10B-FP8,"
                                     "NVIDIA-Nemotron-3-Super-120B-A12B-FP8").split(",") if m]
+# Smaller systems under test (gateway --extra-system): warmed too when their folder is on the pod, so that a visitor's
+# choice of one loads nothing either (BF16 7B: about 15 GiB more of pinned host memory, one more sleeping engine)
+EXTRA_MODELS = [m for m in os.environ.get("ABISS_WORKER_EXTRA_MODELS", "Qwen2.5-7B-Instruct").split(",") if m]
 IDLE_S = float(os.environ.get("ABISS_WORKER_IDLE_S", 8 * 3600))
 POLL_S = float(os.environ.get("ABISS_WORKER_POLL_S", 1.0))
 HEARTBEAT_S = float(os.environ.get("ABISS_WORKER_HEARTBEAT_S", 5.0))
 KINDS = {"generation": "do_question_generation", "benchmark": "do_interaction"}
+
+
+def warm_models() -> tuple[list[str], list[str]]:
+    """The models that the warm-up loads, and the smaller systems that it loads too when their folder is on the pod: those
+    of council.json, which the gateway writes for its council profile (the light council warms no smaller system: its
+    three engines stay awake, and a fourth would not fit beside them), else MODELS and EXTRA_MODELS."""
+    try:
+        data = json.loads((WORKER / "council.json").read_text(encoding="utf-8"))
+        models = [str(m) for m in data["models"] if m]
+        extras = [str(m) for m in data.get("extra_models") or [] if m]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return MODELS, EXTRA_MODELS
+    return (models, extras) if models else (MODELS, EXTRA_MODELS)
+
+
+def awake_models() -> set[str]:
+    """The model folders whose engines never sleep (awake.json, written by the gateway for --two-awake), else none."""
+    try:
+        names = json.loads((WORKER / "awake.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {str(n) for n in names} if isinstance(names, list) else set()
+
+
+def keep_awake(names: set[str]) -> None:
+    """ABISS puts an engine to sleep when its last user closes it (ModelVLLM._do_close); these models' engines stay
+    awake instead, so that their next use needs no wake-up. Everything else of ABISS is unchanged."""
+    from models.model_vllm import ModelVLLM
+    original = ModelVLLM._do_close
+
+    def _do_close(self):
+        engine = self._engine
+        if engine is not None and engine.sleep_level is not None and Path(self.model_name).name in names:
+            self._engine = None
+            del self.model
+            del self.tokenizer
+            engine.users -= 1
+            return
+        return original(self)
+
+    ModelVLLM._do_close = _do_close
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -94,6 +144,7 @@ class Worker:
                       "engines": 0}
         self.lock = threading.Lock()
         self.last_job_end = time.time()
+        self.expected = len(MODELS)  # the engines of the warm-up: more after a job means its settings differ
         # ABISS's logging.basicConfig does nothing once the root logger has a handler: this one follows the job
         root = logging.getLogger()
         root.handlers[:] = []
@@ -141,10 +192,22 @@ class Worker:
         os.environ.pop("ABISS_TRACE_LOG", None)
         import do_interaction  # noqa: E402 (ABISS's own module, from its checkout)
         from models.model_vllm import ModelVLLM, _SLEEPING_ENGINES
+        self.awake = awake_models()
+        if self.awake:
+            keep_awake(self.awake)
+            self.log.info("engines that stay awake: %s", sorted(self.awake))
         from utils.model_configs import load_engine_overrides
         machine = str(WORKER / "machine.toml")
         dummy = str(WORKER / "machine.toml")  # an existing file where the parser wants one: nothing is read from it
-        paths = [str(MODELS_DIR / m) for m in MODELS]
+        models, extras = warm_models()
+        self.log.info("warming up: %s", models)
+        if models and set(models) <= self.awake:
+            # every engine of the council stays awake: the jobs ask its models at once (ABISS models.parallel)
+            os.environ["ABISS_PARALLEL_MODELS"] = "1"
+            self.log.info("the council's models run at once (ABISS_PARALLEL_MODELS=1)")
+        paths = [str(MODELS_DIR / m) for m in models]
+        paths += [str(MODELS_DIR / m) for m in extras if (MODELS_DIR / m / "config.json").is_file()]
+        self.expected = len(paths)
         args, _ = do_interaction.parse_args([
             "--machine", machine, "--db_name", "warmup", "--db_root_path", str(WORKER), "--question_path", dummy,
             "--model_names", *paths, "--system_models", *paths, "--output_paths", *[dummy] * len(paths)])
@@ -213,7 +276,7 @@ class Worker:
         awake = self.awake_engines()
         _write_json(WORKER / "done" / f"{name}.json",
                     {"exit_code": code, "error": error, "seconds": round(time.time() - start, 1), "engines": engines})
-        if awake or engines > len(MODELS):
+        if awake or engines > self.expected:
             # A job that failed between a model's init() and its close() leaves that engine awake and in use: the next
             # job would start a second engine beside it, which the GPUs cannot hold. An engine more than the warm-up's
             # means a job's settings differ from it. Either way the worker ends, and the next job starts a clean one.
@@ -231,8 +294,9 @@ class Worker:
             from models.model_vllm import _SLEEPING_ENGINES
         except ImportError:
             return []
+        awake = getattr(self, "awake", set())
         return [k for k, e in _SLEEPING_ENGINES.items()
-                if getattr(e, "users", 0) != 0 or not getattr(e, "asleep", True)]
+                if getattr(e, "users", 0) != 0 or (not getattr(e, "asleep", True) and not any(n in k for n in awake))]
 
     def engines(self) -> int:
         try:

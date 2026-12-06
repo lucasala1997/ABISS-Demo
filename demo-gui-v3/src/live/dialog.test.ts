@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ApiResult } from './api'
-import { countLine, schemaGroups, scriptEditor, scriptToSend, startGeneration } from './dialog'
+import type { ApiResult, SchemaTable } from './api'
+import { countLine, keysEditable, keysOf, referenceTargets, schemaGroups, scriptEditor, scriptToSend, setPrimaryKey, startGeneration } from './dialog'
 import type { Job } from './jobs'
 
 const job: Job = { id: 'j1', db_id: 'bikeshare_toy', phase: 'queued', stage: null, message: '', created: 1, started: null, finished: null, settings: {}, script: '', connection_ok: true }
@@ -92,5 +92,46 @@ describe('the schema of a collection', () => {
       { name: 'beta', format: 'csv', tables: [t('c')], warnings: ['w'] },
     ])
     expect(schemaGroups({ upload_id: 'u', db_id: 'one', source_format: 'csv', tables: [t('a')], warnings: [] })).toEqual([{ name: 'one', format: 'csv', tables: [t('a')], warnings: [] }])
+  })
+})
+
+describe('the keys of a CSV or Excel upload, as the visitor checks them', () => {
+  const t = (name: string, columns: string[], keys: SchemaTable['keys']): SchemaTable => ({ name, columns: columns.map((c) => ({ name: c, type: 'INTEGER' })), rows: 3, keys })
+  const tables = [
+    t('stations', ['station_id', 'name'], [{ column: 'station_id', kind: 'primary', references: null, inferred: true }]),
+    t('trips', ['trip_id', 'start_station_id', 'bike'], [
+      { column: 'trip_id', kind: 'primary', references: null, inferred: true },
+      { column: 'start_station_id', kind: 'foreign', references: { table: 'stations', column: 'station_id' }, inferred: true },
+    ]),
+    t('notes', ['text'], []),
+  ]
+
+  it('only CSV and Excel keys can be changed (the others are declared in the file)', () => {
+    expect(['csv', 'xlsx', 'sqlite', 'sql'].map(keysEditable)).toEqual([true, true, false, false])
+  })
+
+  it('starts from the keys as they are', () => {
+    expect(keysOf(tables)).toEqual({
+      stations: { primary_key: 'station_id', foreign_keys: {} },
+      trips: { primary_key: 'trip_id', foreign_keys: { start_station_id: { table: 'stations', column: 'station_id' } } },
+      notes: { primary_key: null, foreign_keys: {} },
+    })
+  })
+
+  it('a column may reference the primary key of every other table that has one', () => {
+    expect(referenceTargets(keysOf(tables), 'trips')).toEqual([{ table: 'stations', column: 'station_id' }])
+    expect(referenceTargets(keysOf(tables), 'notes')).toEqual([
+      { table: 'stations', column: 'station_id' },
+      { table: 'trips', column: 'trip_id' },
+    ])
+  })
+
+  it("changing a primary key drops the references to the old one, and the new key's own reference", () => {
+    const spec = setPrimaryKey(keysOf(tables), 'stations', 'name')
+    expect(spec.stations.primary_key).toBe('name')
+    expect(spec.trips.foreign_keys).toEqual({}) // it referenced stations.station_id
+    const again = setPrimaryKey(keysOf(tables), 'trips', 'start_station_id')
+    expect(again.trips).toEqual({ primary_key: 'start_station_id', foreign_keys: {} })
+    expect(setPrimaryKey(keysOf(tables), 'stations', 'station_id')).toEqual(keysOf(tables)) // unchanged
   })
 })

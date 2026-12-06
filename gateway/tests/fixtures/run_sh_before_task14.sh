@@ -27,7 +27,7 @@ source "$ABISS_HOME/env.sh"
 export ABISS_USAGE_LOG="$RUN/usage.jsonl"
 export ABISS_TRACE_LOG="$RUN/traces.jsonl"
 
-cd "$ABISS_HOME/ABISS-dev"
+cd "$ABISS_HOME/abiss"
 "$ABISS_HOME/.venv/bin/python" do_question_generation.py \
     --config "$JOB/protocol.toml" \
     --machine "$JOB/machine.toml" \

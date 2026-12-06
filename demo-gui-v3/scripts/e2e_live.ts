@@ -5,7 +5,8 @@
  * (--operator, --pod local:<temp pod home>, its own --state-dir and --data-dir): the real gateway on 8765, its state and
  * ./data are never touched (dist/ is not rebuilt either: the gateway on 8765 serves it). A visitor, in operator mode:
  *   1. opens the Overview, uploads toy_db/exports/bikeshare_toy_csv.zip as bikeshare_toy, checks the schema (5 tables,
- *      inferred keys), the count line, and the full-taxonomy button there and back (39 candidates, then the 12 again);
+ *      inferred keys), the keys checked (one that does not hold refused, one that holds applied), the count line, and
+ *      the full-taxonomy button there and back (39 candidates, then the 9 of the mini run again);
  *   2. replaces run.sh with gateway/scripts/replay_run.sh (the replay pod: it replays the fixture run_bikeshare);
  *   3. sees the database under Uploaded in the menu (disabled, spinner), the chip, the panel's stepper advancing;
  *   4. gets the toast "bikeshare_toy is ready · Open", opens Generate & Validate on it, checks Results against dbStats of
@@ -342,21 +343,42 @@ async function main() {
     check(tables === 5, `the schema lists 5 tables (${tables})`)
     const inferred = await schema.getByText(', inferred from column names').count()
     check(inferred > 0, `keys inferred from the column names are marked (${inferred} badges)`)
+    // the keys: the visitor checks them; one that does not hold is refused with its reason, one that holds is applied
+    await d.getByRole('button', { name: 'Check the keys' }).click()
+    const keys = d.getByRole('group', { name: /^Keys of / })
+    await keys.waitFor()
+    await keys.getByLabel('Primary key of trips').selectOption('bike_id')
+    const before = w.errors.length
+    await keys.getByRole('button', { name: 'Apply the keys' }).click()
+    await keys.getByRole('alert').waitFor({ timeout: 10_000 })
+    // the refusal is a 400 of api/keys, which the browser logs: expected here, so it does not count as a console error
+    const refusal = w.errors.slice(before).filter((e) => /status of 400/.test(e))
+    check(refusal.length === 1, `the refusal is the one expected 400 of api/keys (${refusal.length})`)
+    w.errors.splice(before, w.errors.length - before, ...w.errors.slice(before).filter((e) => !/status of 400/.test(e)))
+    check(/cannot be the primary key/.test((await keys.getByRole('alert').textContent()) ?? ''), 'a primary key that does not hold (bike_id of trips) is refused, with the reason')
+    await keys.getByLabel('Primary key of trips').selectOption('trip_id')
+    await keys.getByLabel('trips.end_station_id references').selectOption('')
+    await keys.getByRole('button', { name: 'Apply the keys' }).click()
+    await keys.waitFor({ state: 'detached', timeout: 10_000 })
+    const tripsRow = schema.locator('ul > li').filter({ hasText: /^trips/ })
+    const tripsInferred = await tripsRow.getByText(', inferred from column names').count()
+    const tripsKeys = await tripsRow.locator('span.font-mono.whitespace-nowrap, span.inline-flex').count()
+    check(tripsInferred === 0 && !(await tripsRow.textContent())?.includes('end_station_id →'), `the keys of trips are the visitor's now (none inferred, end_station_id no longer a reference; ${tripsKeys} badges)`)
     const countText = (await d.locator('p[aria-live="polite"]').first().textContent({ timeout: 10_000 })) ?? ''
     await page.waitForFunction(() => /candidates/.test(document.querySelector('[role=dialog] p[aria-live="polite"]')?.textContent ?? ''))
     const countLine = (await d.locator('p[aria-live="polite"]').first().textContent()) ?? countText
-    check(countLine.includes('≈ 12 candidates (18 questions: ambiguous ones have two readings)'), `the count line predicts the tile: "${countLine.trim()}"`)
+    check(countLine.includes('≈ 9 candidates (12 questions: ambiguous ones have two readings)'), `the count line predicts the tile: "${countLine.trim()}"`)
     const blocks = await d.locator('[role="group"][aria-label$=" subcategories"]').count()
     check(blocks === 3, `the subcategories sit in one block per category (${blocks})`)
     const full = d.getByRole('button', { name: /Full taxonomy · ABISS default/ })
-    check((await full.getAttribute('aria-pressed')) === 'false', 'the full-taxonomy button is not active on the four of the mini run')
+    check((await full.getAttribute('aria-pressed')) === 'false', 'the full-taxonomy button is not active on the three of the mini run')
     const countIs = (re: RegExp) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector('[role=dialog] p[aria-live="polite"]')?.textContent ?? ''), re.source, { timeout: 10_000 })
     await full.click()
     await countIs(/≈ 39 candidates \(60 questions/)
     check((await full.getAttribute('aria-pressed')) === 'true', 'Full taxonomy selects all 13 subcategories: ≈ 39 candidates (60 questions) with the three models, button active')
     await full.click()
-    await countIs(/≈ 12 candidates \(18 questions/)
-    check((await full.getAttribute('aria-pressed')) === 'false', 'a second click gives back the four: ≈ 12 candidates again')
+    await countIs(/≈ 9 candidates \(12 questions/)
+    check((await full.getAttribute('aria-pressed')) === 'false', 'a second click gives back the three: ≈ 9 candidates again')
     await shot(page, '02-dialog-schema')
     await page.setViewportSize(PHONE)
     await shot(page, '03-dialog-phone-390')
@@ -495,7 +517,7 @@ async function main() {
     }
     await cpage.waitForFunction(() => /over 2 databases/.test(document.querySelector('[role=dialog] p[aria-live="polite"]')?.textContent ?? ''), null, { timeout: 10_000 })
     const cline = ((await cd.locator('p[aria-live="polite"]').first().textContent()) ?? '').trim()
-    check(cline.includes('≈ 24 candidates') && cline.includes('over 2 databases'), `the count line counts both databases: "${cline}"`)
+    check(cline.includes('≈ 18 candidates') && cline.includes('over 2 databases'), `the count line counts both databases: "${cline}"`)
     await shot(cpage, '15-collection-dialog')
     await replaceScript(cpage, replayScript(FIXTURE_MULTI))
     await cd.getByRole('button', { name: 'Start generation' }).click()

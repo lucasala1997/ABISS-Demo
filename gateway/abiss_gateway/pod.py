@@ -26,6 +26,13 @@ PID_FILE = "run/pid"
 READ_TEXT_MAX_BYTES = 256 * 1024
 # stop: seconds between SIGTERM and SIGKILL of the job's process group
 STOP_GRACE_S = 20.0
+# BridgePod.deliver: an archive up to this size travels inside its kernel call (base64 in the code, under the bridge's
+# 1 MiB message limit, as an upload_chunk of the bridge carries 512 KiB); a bigger one is uploaded first
+DELIVER_INLINE_MAX = 512 * 1024
+# BridgePod.snapshot(archive=...): a folder whose run ended comes back in the same call when its tar.gz is at most this
+# size (as the bridge's download_chunk returns 1 MiB per kernel call) and its files at most ARCHIVE_RAW_MAX; else None
+ARCHIVE_INLINE_MAX = 1024 * 1024
+ARCHIVE_RAW_MAX = 64 * 1024 * 1024
 
 
 class BridgeError(RuntimeError):
@@ -63,8 +70,48 @@ class Pod(Protocol):
     def start_detached(self, remote_script: str, cwd: str) -> None: ...
     def stop(self, cwd: str) -> None: ...
     def running(self, cwd: str) -> bool: ...
-    def get_dir(self, remote_dir: str, local: Path) -> None: ...
+    def get_dir(self, remote_dir: str, local: Path, only: list[str] | None = None) -> None: ...
     def alive(self) -> bool: ...
+    def snapshot(self, cwd: str, status: str, usage: str | None = None, usage_bytes: int = 0,
+                 listing: str | None = None) -> dict: ...
+
+
+def _snapshot_of(pod, cwd: str, status: str, usage: str | None = None, usage_bytes: int = 0,
+                 listing: str | None = None, archive: str | None = None) -> dict:
+    """What a poll of a job reads, one call after the other: status (a file's text or None), usage (the tail of a file
+    or None), listing (a folder's names or None) and alive (whether the group of <cwd>/run/pid lives). BridgePod.snapshot
+    reads them in one call to the pod. archive: a folder that only BridgePod.snapshot packs (here always None: the
+    caller downloads it with get_dir)."""
+    snap = {"status": pod.read_text(status), "usage": pod.read_tail(usage, usage_bytes) if usage else None,
+            "listing": pod.list_dir(listing) if listing else None, "alive": pod.running(cwd)}
+    if archive:
+        snap["archive"] = None
+    return snap
+
+
+def _deliver_of(pod, files: list[tuple[str, "Path | str"]], cwd: str, script: str, guards: list[str]) -> bool:
+    """BridgePod.deliver one call after the other (the tests' pods inject their failures into the single calls): False
+    when a guard file exists (started before: nothing is written), else the files are written and script started."""
+    for g in guards:
+        if pod.read_tail(g, 1) is not None:
+            return False
+    for remote, content in files:
+        if isinstance(content, Path):
+            pod.put_file(content, remote)
+        else:
+            pod.put_text(remote, content)
+    pod.start_detached(script, cwd)
+    return True
+
+
+def unpack_archive(archive: dict, local: Path) -> bool:
+    """Extract a folder packed by BridgePod.snapshot ({"data": tar.gz bytes, "listing": {path: [size, sha256]}}) into
+    local; whether every file of its listing came out as listed (else the caller downloads it with get_dir)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "dir.tgz"
+        p.write_bytes(archive["data"])
+        _extract(p, Path(local))
+    return not _mismatches(archive["listing"], Path(local))
 
 
 def _group_alive(pgid: int, proc: str = "/proc") -> bool:
@@ -124,6 +171,14 @@ def _stop_group(pid_file: str, grace: float) -> None:
                 time.sleep(0.05)
             return
         time.sleep(0.1)
+
+
+
+# The source of the two functions that BridgePod sends to the pod's kernel, read once at import: inspect.getsource reads
+# the file on disk by the line numbers of the loaded code, so a gateway that read it at each call shipped whatever an
+# edit of pod.py had put at those lines since it started (a NameError on the pod)
+_GROUP_ALIVE_SRC = inspect.getsource(_group_alive)
+_STOP_GROUP_SRC = inspect.getsource(_stop_group)
 
 
 def _sha256(path: Path) -> str:
@@ -220,14 +275,25 @@ class LocalPod:
             return False
         return _group_alive(pgid)
 
-    def get_dir(self, remote_dir: str, local: Path) -> None:
+    def get_dir(self, remote_dir: str, local: Path, only: list[str] | None = None) -> None:
+        """only: the names of the folder's files to copy (those that exist), else the whole folder."""
         src = self._p(remote_dir)
         if not src.is_dir():
             raise RemoteMissing(f"remote directory missing: {remote_dir}")
-        shutil.copytree(src, local, dirs_exist_ok=True)
+        if only is None:
+            shutil.copytree(src, local, dirs_exist_ok=True)
+            return
+        Path(local).mkdir(parents=True, exist_ok=True)
+        for name in only:
+            if (src / name).is_file():
+                shutil.copyfile(src / name, Path(local) / name)
 
     def alive(self) -> bool:
         return self.home.is_dir()
+
+    def snapshot(self, cwd: str, status: str, usage: str | None = None, usage_bytes: int = 0,
+                 listing: str | None = None, archive: str | None = None) -> dict:
+        return _snapshot_of(self, cwd, status, usage, usage_bytes, listing, archive)
 
     def remove_job_dir(self, job_id: str) -> None:
         """Remove abiss-live/jobs/<job_id> (ValueError for anything that is not a job id); gone already is fine."""
@@ -312,6 +378,14 @@ class BridgePod:
                 self._call(lambda: self.bridge.upload_file(local, remote, 1, True, self._conn()),
                            f"upload {remote}")
             return
+        # the extension's "write" (PUT /api/contents) takes about 0.1 s, a kernel call about 4 s: the parent folder is
+        # made through the kernel only when the write finds it missing
+        try:
+            self._checked({"action": "write", "path": remote, "format": "text", "content": text},
+                          300, f"write {remote}")
+            return
+        except BridgeError:
+            pass
         self._mkparent(remote)
         self._checked({"action": "write", "path": remote, "format": "text", "content": text},
                       300, f"write {remote}")
@@ -397,7 +471,7 @@ class BridgePod:
     def stop(self, cwd: str) -> None:
         grace = STOP_GRACE_S
         code = (
-            inspect.getsource(_group_alive) + "\n" + inspect.getsource(_stop_group) + "\n"
+            _GROUP_ALIVE_SRC + "\n" + _STOP_GROUP_SRC + "\n"
             "import os\n"
             f"_stop_group(os.path.join(os.path.expanduser('~'), {cwd!r}, {PID_FILE!r}), {float(grace)!r})\n"
         )
@@ -405,7 +479,7 @@ class BridgePod:
 
     def running(self, cwd: str) -> bool:
         code = (
-            inspect.getsource(_group_alive) + "\n"
+            _GROUP_ALIVE_SRC + "\n"
             "import os\n"
             f"pid_file = os.path.join(os.path.expanduser('~'), {cwd!r}, {PID_FILE!r})\n"
             "try:\n"
@@ -421,22 +495,203 @@ class BridgePod:
             raise BridgeError(f"bridge running {cwd}: unexpected response {out[:40]!r}")
         return out == "1"
 
-    def get_dir(self, remote_dir: str, local: Path) -> None:
-        """Download a folder, then check each file's size and sha256 against the listing of the
+    def snapshot(self, cwd: str, status: str, usage: str | None = None, usage_bytes: int = 0,
+                 listing: str | None = None, archive: str | None = None) -> dict:
+        """What a poll reads (_snapshot_of), in one kernel call instead of up to four (each costs about 4 s).
+
+        archive: a folder to pack in the same call once its run ended (status phase "finished" with exit code 0, and the
+        group of <cwd>/run/pid gone): the result's "archive" is then {"data": tar.gz bytes, "listing": {path: [size,
+        sha256]}} as get_dir's (unpack_archive), or None (the run goes on, or the folder is above ARCHIVE_INLINE_MAX:
+        get_dir downloads it). Saves get_dir's three kernel calls and its transfer at the end of a run."""
+        code = (
+            _GROUP_ALIVE_SRC + "\n"
+            "import base64, hashlib, io, json, os, tarfile\n"
+            "home = os.path.expanduser('~')\n"
+            "def text(rel):\n"
+            "    p = os.path.join(home, rel)\n"
+            "    if not os.path.isfile(p) or os.path.getsize(p) > %d:\n"
+            "        return None\n"
+            "    with open(p, 'rb') as f:\n"
+            "        return base64.b64encode(f.read()).decode('ascii')\n"
+            "def tail(rel, n):\n"
+            "    p = os.path.join(home, rel)\n"
+            "    if not os.path.isfile(p):\n"
+            "        return None\n"
+            "    with open(p, 'rb') as f:\n"
+            "        f.seek(max(0, os.path.getsize(p) - n))\n"
+            "        return base64.b64encode(f.read()).decode('ascii')\n"
+            "def listing(rel):\n"
+            "    p = os.path.join(home, rel)\n"
+            "    return sorted(os.listdir(p)) if os.path.isdir(p) else None\n"
+            "def alive(rel):\n"
+            "    try:\n"
+            "        with open(os.path.join(home, rel, %r)) as f:\n"
+            "            return _group_alive(int(f.read().strip()))\n"
+            "    except (OSError, ValueError):\n"
+            "        return False\n"
+            "def packed(rel, status, alive):\n"
+            "    try:\n"
+            "        s = json.loads(base64.b64decode(status)) if status else None\n"
+            "    except ValueError:\n"
+            "        return None\n"
+            "    src = os.path.join(home, rel)\n"
+            "    if alive or not isinstance(s, dict) or s.get('phase') != 'finished' or s.get('exit_code') != 0 \\\n"
+            "            or not os.path.isdir(src):\n"
+            "        return None\n"
+            "    buf, files, total = io.BytesIO(), {}, 0\n"
+            "    with tarfile.open(fileobj=buf, mode='w:gz') as t:\n"
+            "        for d, dirs, names in os.walk(src):\n"
+            "            dirs.sort()\n"
+            "            rel_d = os.path.relpath(d, src).replace(os.sep, '/')\n"
+            "            if rel_d != '.':\n"
+            "                t.add(d, arcname=rel_d, recursive=False)\n"
+            "            for n in sorted(names):\n"
+            "                p = os.path.join(d, n)\n"
+            "                if os.path.islink(p) or not os.path.isfile(p):\n"
+            "                    continue\n"
+            "                with open(p, 'rb') as f:\n"
+            "                    data = f.read()\n"
+            "                total += len(data)\n"
+            "                if total > %d:\n"
+            "                    return None\n"
+            "                r = os.path.relpath(p, src).replace(os.sep, '/')\n"
+            "                info = t.gettarinfo(p, arcname=r)\n"
+            "                info.size = len(data)\n"
+            "                t.addfile(info, io.BytesIO(data))\n"
+            "                files[r] = [len(data), hashlib.sha256(data).hexdigest()]\n"
+            "    data = buf.getvalue()\n"
+            "    if len(data) > %d:\n"
+            "        return None\n"
+            "    return {'data': base64.b64encode(data).decode('ascii'), 'listing': files}\n"
+            "out = {'status': text(%r), 'usage': tail(%r, %d) if %r else None, "
+            "'listing': listing(%r) if %r else None, 'alive': alive(%r)}\n"
+            "if %r:\n"
+            "    out['archive'] = packed(%r, out['status'], out['alive'])\n"
+            "print(json.dumps(out), end='')\n"
+        ) % (READ_TEXT_MAX_BYTES, PID_FILE, ARCHIVE_RAW_MAX, ARCHIVE_INLINE_MAX, status, usage or "", int(usage_bytes),
+             bool(usage), listing or "", bool(listing), cwd, bool(archive), archive or "")
+        out = self._execute(code, "snapshot", 60).strip()
+        try:
+            raw = json.loads(out)
+            dec = lambda v: None if v is None else base64.b64decode(v).decode("utf-8", errors="replace")  # noqa: E731
+            names = raw["listing"]
+            if names is not None and not (isinstance(names, list) and all(isinstance(n, str) for n in names)):
+                raise ValueError("listing")
+            if not isinstance(raw["alive"], bool):
+                raise ValueError("alive")
+            snap = {"status": dec(raw["status"]), "usage": dec(raw["usage"]), "listing": names, "alive": raw["alive"]}
+            if archive:
+                packed = raw["archive"]
+                if packed is not None:
+                    files = packed["listing"]
+                    if not isinstance(files, dict):
+                        raise ValueError("archive")
+                    packed = {"data": base64.b64decode(packed["data"], validate=True), "listing": files}
+                snap["archive"] = packed
+            return snap
+        except (ValueError, KeyError, TypeError) as exc:
+            raise BridgeError(f"bridge snapshot {cwd}: unexpected response") from exc
+
+    def deliver(self, files: list[tuple[str, "Path | str"]], cwd: str, script: str, guards: list[str]) -> bool:
+        """Send a job's files and start its script, in one kernel call (each costs about 4 s) where the single calls take
+        one or two per file and three for the start. files: (path from the pod home, a local file or a text); guards:
+        files whose presence means the script was started before (a lost response, a restart): then nothing is written
+        and nothing started, and the result is False. Otherwise each file that differs from the pod's copy is replaced
+        (a temp file and a rename: a script that reads one sees the old or the new one), the script is started as by
+        start_detached (detached, run/pid, run/logs/runner.out), and the result is True.
+
+        The files travel as one tar.gz: in the code of the call up to DELIVER_INLINE_MAX, else uploaded first."""
+        import hashlib
+        import io
+        import time
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w:gz") as t:
+            for remote, content in files:
+                data = Path(content).read_bytes() if isinstance(content, Path) else content.encode("utf-8")
+                info = tarfile.TarInfo(remote)
+                info.size, info.mtime, info.mode = len(data), int(time.time()), 0o644
+                t.addfile(info, io.BytesIO(data))
+        data = buf.getvalue()
+        inline, remote_tar = None, None
+        if len(data) <= DELIVER_INLINE_MAX:
+            inline = base64.b64encode(data).decode("ascii")
+        else:
+            remote_tar = f"{TRANSFER_DIR}/{uuid.uuid4().hex}.tgz"
+            with tempfile.TemporaryDirectory() as tmp:
+                local = Path(tmp) / "deliver.tgz"
+                local.write_bytes(data)
+                # upload_start makes the folder; fresh: never the resume of an older partial upload
+                self._call(lambda: self.bridge.upload_file(local, remote_tar, 1, True, self._conn()),
+                           f"upload {remote_tar}")
+        code = (
+            "import base64, hashlib, io, os, subprocess, tarfile\n"
+            "home = os.path.expanduser('~')\n"
+            "def deliver(inline, src, digest, cwd, script, guards):\n"
+            "    if src is None:\n"
+            "        data = base64.b64decode(inline)\n"
+            "    else:\n"
+            "        p = os.path.join(home, src)\n"
+            "        with open(p, 'rb') as f:\n"
+            "            data = f.read()\n"
+            "        os.remove(p)\n"
+            "    if hashlib.sha256(data).hexdigest() != digest:\n"
+            "        return 'BAD'\n"
+            "    if any(os.path.exists(os.path.join(home, g)) for g in guards):\n"
+            "        return 'LAUNCHED'\n"
+            "    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as t:\n"
+            "        for m in t.getmembers():\n"
+            "            parts = m.name.split('/')\n"
+            "            if not m.isfile() or m.name.startswith('/') or '..' in parts or parts[0] != 'abiss-live':\n"
+            "                return 'BAD'\n"
+            "            content = t.extractfile(m).read()\n"
+            "            dst = os.path.join(home, m.name)\n"
+            "            try:\n"
+            "                with open(dst, 'rb') as f:\n"
+            "                    if f.read() == content:\n"
+            "                        continue\n"
+            "            except OSError:\n"
+            "                pass\n"
+            "            os.makedirs(os.path.dirname(dst), exist_ok=True)\n"
+            "            tmp = os.path.join(os.path.dirname(dst), '.%%s.%%d.deliver' %% (os.path.basename(dst), os.getpid()))\n"
+            "            with open(tmp, 'wb') as f:\n"
+            "                f.write(content)\n"
+            "            os.replace(tmp, dst)\n"
+            "    wd = os.path.join(home, cwd)\n"
+            "    logs = os.path.join(wd, 'run', 'logs')\n"
+            "    os.makedirs(logs, exist_ok=True)\n"
+            "    with open(os.path.join(logs, 'runner.out'), 'ab') as out:\n"
+            "        p = subprocess.Popen(['bash', script], cwd=wd, start_new_session=True,\n"
+            "            stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)\n"
+            "    with open(os.path.join(wd, %r), 'w') as f:\n"
+            "        f.write('%%d\\n' %% p.pid)\n"
+            "    return 'STARTED'\n"
+            "print(deliver(%r, %r, %r, %r, %r, %r), end='')\n"
+        ) % (PID_FILE, inline, remote_tar, hashlib.sha256(data).hexdigest(), cwd, script, list(guards))
+        out = self._execute(code, "deliver", 120).strip()
+        if out == "STARTED":
+            return True
+        if out == "LAUNCHED":
+            return False
+        raise BridgeError(f"bridge deliver {cwd}: unexpected response {out[:40]!r}")
+
+    def get_dir(self, remote_dir: str, local: Path, only: list[str] | None = None) -> None:
+        """only: the names of the folder's files to download (those that exist), else the whole folder.
+
+        Download a folder, then check each file's size and sha256 against the listing of the
         archive itself, computed on the pod from the very bytes it put in the archive (a file that a
         late writer still appends to cannot differ from its listing). On a difference, build a new
         archive with a new listing and download once more, then give up (DownloadMismatch). RemoteMissing when
         there is no such folder on the pod."""
         bad: list[str] = []
         for _attempt in range(2):
-            listing = self._download_dir(remote_dir, Path(local))
+            listing = self._download_dir(remote_dir, Path(local), only)
             bad = _mismatches(listing, Path(local))
             if not bad:
                 return
         shown = ", ".join(bad[:5]) + (f" and {len(bad) - 5} more" if len(bad) > 5 else "")
         raise DownloadMismatch(f"The run folder downloaded from the pod differs from the pod's copy twice: {shown}")
 
-    def _download_dir(self, remote_dir: str, local: Path) -> dict[str, list]:
+    def _download_dir(self, remote_dir: str, local: Path, only: list[str] | None = None) -> dict[str, list]:
         """Archive remote_dir on the pod, download and extract it; return the archive's listing
         {relative path: [size, sha256]} of its regular files (symbolic links are left out)."""
         remote_tar = f"{TRANSFER_DIR}/{uuid.uuid4().hex}.tgz"
@@ -447,8 +702,12 @@ class BridgePod:
             f"dst = os.path.join(home, {remote_tar!r})\n"
             "os.makedirs(os.path.dirname(dst), exist_ok=True)\n"
             "listing = {}\n"
+            f"only = {sorted(only) if only is not None else None!r}\n"
             "with tarfile.open(dst, 'w:gz') as t:\n"
             "    for d, dirs, files in os.walk(src):\n"
+            "        if only is not None:\n"
+            "            dirs[:] = []\n"
+            "            files = [n for n in files if n in only]\n"
             "        dirs.sort()\n"
             "        rel_d = os.path.relpath(d, src).replace(os.sep, '/')\n"
             "        if rel_d != '.':\n"
