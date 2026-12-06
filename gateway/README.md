@@ -8,62 +8,59 @@ State lives in `state/` (`jobs.json`, `jobs/<id>/{db,run,bench<n>}`, `exports/`)
 Before the doors open (laptop, in `~/abiss-live/gateway`; the JupyterLab tab of the pod open in Chrome, the bridge
 extension connected):
 
-1. Start the gateway. The two configurations (A and B as in the paper's Scenario 1; the presenter chooses):
+1. Start the gateway. The booth runs the light council with its models preloaded (see "The booth's council" below):
 
-   Configuration A, the live mode: one model alone behind the resident server (gpt-oss-120b, Qwen3.5 or Nemotron, the
-   visitor's choice). Measured on 21 Nov with gpt-oss-120b: about 64 s of generation per mini run, 2 min 46 s from
-   upload to a selectable database, plus a one-time server start of about 5.5 min (Qwen3.5 131 s and Nemotron 40 s of
-   generation, starts of about 6 min; table below). One model writes and judges, so this is not the paper's council.
+       uv run python -m abiss_gateway.worker_ctl start --council light-gptoss-q     # then `status` until "ready"
+       uv run python -m abiss_gateway --port 8765 --operator --resident --council light-gptoss-q
 
-       uv run python -m abiss_gateway --port 8765 --operator --council-server
+   The other configurations:
 
-   Configuration B, the paper's three-model council in process, with vLLM sleep level 1 (v4, since 2 Dec 2026: the
-   pod's container has 512 GiB, and the three sleeping models hold about 440 GiB): each model loads once, then sleeps
-   and wakes in seconds. The DataHealth_DBs mini run (2 databases, 36 candidates) took 30 min instead of 2 h 11 min
-   (`notes/runs/20261202-sleep1-datahealth/TIMING.md`). After the import of its questions the job benchmarks the three
-   systems on them (phase `benchmarking`, below), so the uploaded database also opens on Benchmarking and Four Modes.
+   - **Live mode** (`--council-server`): one model alone behind a resident `vllm serve` (gpt-oss-120b, Qwen3.5 or
+     Nemotron, the visitor's choice), which writes and judges; this is not the paper's council. See "Resident council
+     server" below.
 
-       uv run python -m abiss_gateway --port 8765 --operator
+         uv run python -m abiss_gateway --port 8765 --operator --council-server
 
-   `--no-benchmark` ends each job at the import of its questions, as v3 did.
+   - **The paper's three-model council in process** (the default, `--council paper`), with vLLM sleep level 1: each
+     model loads once, then sleeps and wakes in seconds (the three sleeping models hold about 440 GiB of host memory).
+     After the import of its questions the job benchmarks the three systems on them (phase `benchmarking`, below), so
+     the uploaded database also opens on Benchmarking and Four Modes. `--no-benchmark` ends each job at the import of
+     its questions.
 
-   Configuration B with the models preloaded (`--resident`, the booth's setting): the jobs' ABISS calls run in the
-   resident worker of the pod (`abiss-live/worker`, `abiss_gateway/worker.py`), one process that loads the three models
-   once and keeps them asleep between jobs, so that a job never loads a model. Start it before the doors open (it loads
-   the three models in about 18 min, then reports `ready`); a job starts it otherwise, and waits for it:
+         uv run python -m abiss_gateway --port 8765 --operator
 
-       uv run python -m abiss_gateway.worker_ctl start     # then `status` until "ready"
-       uv run python -m abiss_gateway --port 8765 --operator --resident
+   - **With the models preloaded** (`--resident`, with any council): the jobs' ABISS calls run in the resident worker on
+     the pod (`abiss-live/worker`, `abiss_gateway/worker.py`), one process that loads the council's models once and
+     keeps them between jobs, so that a job never loads a model. Start it before the doors open (the paper's three
+     models take about 18 min to load, then it reports `ready`); otherwise a job starts it and waits for it:
 
-   Measured on 2 Dec 2026 with the models preloaded, upload to every screen (Benchmarking and Four Modes included):
-   DataHealth_DBs 21 min 26 s (generation and validation 12.2 min, benchmark 5.6 min, the rest the gateway's sending,
-   polls, downloads and imports); `notes/runs/20261202-resident/TIMING.md`. The worker holds the GPUs (about 12 GiB on
-   each while all three sleep) and about 440 GiB of pinned host memory for as long as it lives: stop it with
-   `worker_ctl stop` (the end-of-day cleanup stops it too); it ends by itself after 8 h without a job. A cancelled job
-   ends the worker (a call into ABISS cannot be interrupted safely): the next job starts it again and waits for the
-   18 min of the models' load. So does a job that fails with a model still awake (the worker checks ABISS's engines
-   after every job, so that a second engine never starts beside one in use). A job without `--resident`, and the
-   council server, stop a running worker first (it holds the GPUs and the pinned memory).
+         uv run python -m abiss_gateway.worker_ctl start     # then `status` until "ready"
+         uv run python -m abiss_gateway --port 8765 --operator --resident
 
-   The gateway's own share of a resident job (4 Dec 2026; about 2 min of a 16-min two-database job before, each call
-   through the bridge costing about 4 s): the job's files (databases, protocol, machine file, run.sh, the worker's files
-   when this gateway has not sent them yet) go in one tar.gz with the start of run.sh in one kernel call
-   (`BridgePod.deliver`; 31 s to the worker's start before). run.sh goes on with the benchmark by itself as soon as the
-   generation ends well (exit code 0, the end event "finished", at least one accepted question): the gateway sends
-   `bench1/bench.sh` with the job, and run.sh becomes it (`exec`, so `run/pid` stays the handle on the job's group), while
-   the gateway imports the questions and then adopts the running attempt (51 s between the two ABISS calls before). The
-   poll that sees the benchmark end brings back its folder (`snapshot(archive=...)`, up to 1 MiB packed) and needs no
-   stop of a group that is gone (35 s to Ready before). A cancel, or an import that fails, stops the chained benchmark
-   with the job's group; a retry runs `bench2`.
+     The worker holds the GPUs and, with the paper's council, about 440 GiB of pinned host memory for as long as it
+     lives: stop it with `worker_ctl stop` (the end-of-day cleanup stops it too); it ends by itself after 8 h without a
+     job. A cancelled job ends the worker (a call into ABISS cannot be interrupted safely): the next job starts it again
+     and waits for the models' load. So does a job that fails with a model still awake (the worker checks ABISS's
+     engines after every job, so that a second engine never starts beside one in use). A job without `--resident`, and
+     the council server, stop a running worker first (it holds the GPUs and the pinned memory).
 
-   A smaller system under test, the visitor's choice (`--extra-system`, at the booth only, not in the paper): the upload
-   dialog then offers Qwen2.5-7B-Instruct (one of the nine systems of the ABISS paper, `~/abiss-live/models/
-   Qwen2.5-7B-Instruct`) besides the three models. A job that ticks it benchmarks four systems instead of three; the
-   council and the simulated user stay the three models, and the 7B never writes or judges. The resident worker warms
-   it too when its folder is on the pod (about 15 GiB more of pinned host memory, one more sleeping engine), so that
-   the choice loads nothing; its dialogues open on Benchmarking and Four Modes beside the three others.
+     How a resident job reaches the pod: the job's files (databases, protocol, machine file, run.sh, the worker's files
+     when this gateway has not sent them yet) go in one tar.gz with the start of run.sh in one kernel call
+     (`BridgePod.deliver`). run.sh goes on with the benchmark by itself as soon as the generation ends well (exit code
+     0, the end event "finished", at least one accepted question): the gateway sends `bench1/bench.sh` with the job,
+     and run.sh becomes it (`exec`, so `run/pid` stays the handle on the job's group), while the gateway imports the
+     questions and then adopts the running attempt. The poll that sees the benchmark end brings back its folder
+     (`snapshot(archive=...)`, up to 1 MiB packed). A cancel, or an import that fails, stops the chained benchmark with
+     the job's group; a retry runs `bench2`.
 
-       uv run python -m abiss_gateway --port 8765 --operator --resident --extra-system
+   - **A smaller system under test**, the visitor's choice (`--extra-system`, paper's council only; not in the paper):
+     the upload dialog then offers Qwen2.5-7B-Instruct (one of the systems of the ABISS paper,
+     `~/abiss-live/models/Qwen2.5-7B-Instruct`) besides the three models. A job that ticks it benchmarks four systems
+     instead of three; the council and the simulated user stay the three models, and the 7B never writes or judges.
+     The resident worker warms it too when its folder is on the pod (about 15 GiB more of pinned host memory, one more
+     sleeping engine), so that the choice loads nothing.
+
+         uv run python -m abiss_gateway --port 8765 --operator --resident --extra-system
 
    Leave out `--operator` if nobody will edit `run.sh` or remove a finished database.
 2. **Operator token.** With `--operator` the gateway prints one line at start: `Operator token (...): <token>`. Open
@@ -80,7 +77,7 @@ extension connected):
    them: no `vllm` process, or the resident server alone in configuration A (`bash ~/abiss-live/server/serve.sh
    status`).
 
-5. **Keep the pod awake.** JupyterLab stops an idle server, and a v4 job takes about an hour (generation and benchmark).
+5. **Keep the pod awake.** JupyterLab stops an idle server, and a job of the paper's council takes about an hour (generation and benchmark).
    On the pod: `cd ~/abiss-live && rm -f STOP_KEEPAWAKE && setsid nohup /opt/conda/bin/python3 keepawake.py >
    logs/keepawake.out 2>&1 < /dev/null &` (the conda python: the venv has no `websocket`). It keeps a kernel busy for at
    most 10 h; `touch ~/abiss-live/STOP_KEEPAWAKE` ends it within 30 s (remove the file before the next start).
@@ -104,7 +101,7 @@ the pod folder of a job whose group lives on (its `run/pid` is the handle) and r
 import whose run folder is gone from the pod fails with "The run's files are no longer on the pod" (Retry then runs
 again), and an import can be cancelled; Retry of an import cancelled that way imports the same run again.
 
-**The benchmark of a job (v4).** After the import of its questions, a job of the three-model council in process
+**The benchmark of a job.** After the import of its questions, a job of the three-model council in process
 (not the live mode: the simulated user of the benchmark is the council of three) with at least one accepted question
 runs `bench<n>/bench.sh` in its pod folder: ABISS `do_interaction.py` with the paper's protocol
 (`configs/paper/benchmark_*.toml`: the three-model simulated user, the four category modes, three clarification turns,
@@ -173,7 +170,7 @@ option. `--council light` gives the uploads a lighter, faster council: `gemma-4-
 
 ### The booth's council (`--council light-gptoss-q`)
 
-The booth's runs (5-6 Dec 2026) use the profile `light-gptoss-q`: `gemma-4-26B-A4B-it`, `Qwen3.6-35B-A3B-FP8` and
+The booth's runs use the profile `light-gptoss-q`: `gemma-4-26B-A4B-it`, `Qwen3.6-35B-A3B-FP8` and
 `gpt-oss-20b` (Gemma 4, Qwen3.6, GPT-OSS-20B on screen), all three awake at tensor parallel 1: Qwen3.6 alone on GPU 0
 with its MTP speculative decoding (share 0.85), Gemma 4 and gpt-oss-20b together on GPU 1 (0.48 and 0.40). It needs the
 same `.venv-light` and `sampling_light.json` as `light`, and ABISS at the demo's commit (the `abiss/` folder of the
@@ -184,10 +181,8 @@ public repository, `abiss/DEMO_CHANGES.md`). The default stays `--council paper`
 
 With every engine awake, the worker asks the three models at once (`ABISS_PARALLEL_MODELS=1`, set by the worker). For
 times like the booth's, also export `ABISS_PARALLEL_STAGES=1` (validation stages 3 to 10 at once) and
-`ABISS_PARALLEL_BENCH=1` (the benchmark's phases overlapped) in `env.sh` on the GPU server. Measured on two H200 GPUs with the worker
-warm, for the example upload `toy_db/exports/nexora.zip` (DataHealth_DBs, two databases): first candidates within a
-minute of the upload, dialogues on every screen after 2.6 to 3.9 min; with three uploads at once, the third had its
-dialogues within 9 min. The other profiles (`light`, `light-fast`, `light-nemotron`, `light-gptoss`, `light-fast-q`,
+`ABISS_PARALLEL_BENCH=1` (the benchmark's phases overlapped) in `env.sh` on the GPU server; the main README gives the
+times measured this way. The other profiles (`light`, `light-fast`, `light-nemotron`, `light-gptoss`, `light-fast-q`,
 `light-mirror`) are the variants measured on the way there; the profiles live in `jobs.COUNCILS`.
 
 ## Upload formats
@@ -310,8 +305,7 @@ questions and is the only judge. It runs behind a resident `vllm serve` on the p
 its models in its own vLLM engine. The three models cannot be resident together, because their weights (61 + 119 +
 120 GiB) do not fit in 2 × 141 GB.
 
-Measured on the pod (21 Nov, bikeshare_toy, mini settings, `notes/runs/exp-resident-0550`, `-qwen35`, `-nemotron`;
-server starts with warm caches):
+Measured on the GPU server (bikeshare_toy, mini settings; server starts with warm caches):
 
 | | gpt-oss-120b | Qwen3.5-122B-A10B-FP8 | Nemotron-3-Super-120B-A12B-FP8 |
 |---|---|---|---|
@@ -339,10 +333,9 @@ A cold first start (empty caches) can add a one-off FlashInfer JIT of about 25 m
   (`ABISS_SERVER_PORT`). It writes `server/run/pid`, `model`, `port`, `started` and `logs/server.log`. It is idempotent:
   a server that is up with the same model is reused, and one that is up with another model is stopped first. For
   gpt-oss-120b it uses the flags of the measured recipe (`exp.sh`). For Qwen3.5 and Nemotron it holds ABISS's
-  `MODEL_ENGINE_SETTINGS` translated to `vllm serve` flags, run unchanged on the pod (`notes/runs/exp-resident-qwen35`,
-  `-nemotron`). All three are in `MEASURED_MODELS`; a model outside it would need `ABISS_SERVER_UNMEASURED_MODELS=1`.
+  `MODEL_ENGINE_SETTINGS` translated to `vllm serve` flags, run unchanged on the pod. All three are in `MEASURED_MODELS`; a model outside it would need `ABISS_SERVER_UNMEASURED_MODELS=1`.
 - **Idle shutdown on the pod**, needing neither the Mac nor the bridge: a watchdog started by serve.sh stops the server
-  when `last_used` is older than 15 min (`ABISS_SERVER_IDLE_S`, so the GPUs go back to the colleagues). It also stops
+  when `last_used` is older than 15 min (`ABISS_SERVER_IDLE_S`, so that the GPUs are free for other work). It also stops
   the server after 10 h in any case (`ABISS_SERVER_MAX_S`). It ends when the server's group is gone.
 - **Exclusion.** The run.sh of the in-process mode stops a resident server before it loads its own models. It stops
   the server first; it does not fail.

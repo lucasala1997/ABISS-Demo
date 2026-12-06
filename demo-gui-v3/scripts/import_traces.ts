@@ -19,7 +19,7 @@
  * - screen 2: the recorded branches of Ask the agent (scenario2_branches). The collective one is the Ground Truth
  *   dialogue of screen 3; the distributive one comes from ask_the_agent_*_distributive.json, in the folder or in a
  *   subfolder. Until it arrives, the distributive branch stays empty and its button disabled.
- * - timings: the run measures whole batches, so a vote, a question or a turn has no time of its own (Giovanni, 5 nov) and
+ * - timings: the run measures whole batches, so a vote, a question or a turn has no time of its own (the ABISS authors, 5 Nov) and
  *   meta.timings_are_estimates stays true. Only a call made on its own, as the distributive turn, keeps its measured time.
  * - models.agents[].in_council follows models.council.
  * Illustrative traces are dropped. Dry run by default; --write saves the JSON, only if it validates.

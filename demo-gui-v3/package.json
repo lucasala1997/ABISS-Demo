@@ -19,7 +19,8 @@
     "cut:bench": "NODE_OPTIONS=--max-old-space-size=8192 tsx scripts/cut_bench_fixture.ts",
     "fixture:dialogues": "tsx scripts/build_dialogues_fixture.ts",
     "import:run": "NODE_OPTIONS=--max-old-space-size=8192 tsx scripts/import_run.ts",
-    "set:overview": "tsx scripts/set_overview.ts"
+    "set:overview": "tsx scripts/set_overview.ts",
+    "apply:clock-rule": "tsx scripts/apply_clock_rule.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

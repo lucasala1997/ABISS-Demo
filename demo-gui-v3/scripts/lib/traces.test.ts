@@ -110,7 +110,7 @@ describe('rejectedTrace', () => {
   })
 })
 
-describe('stage7Candidate (the example of the run of 29 oct)', () => {
+describe('stage7Candidate (the example of the run of 29 Oct)', () => {
   const file = (): Stage7File => read('abiss_edbt_stage7_example/stage7_rejected_smoke_2026-10-29.json')
   const SAT = 'q_03d33faff1eee76d_0'
   const LOW_INCOME = 'q_3b8098dc0562fcd9_0'
@@ -278,7 +278,7 @@ describe('keptTrace on the annotated question 481', () => {
   })
 })
 
-describe('normalizeDialogues (export of 1 nov: question at the top, contest next to the council)', () => {
+describe('normalizeDialogues (export of 1 Nov: question at the top, contest next to the council)', () => {
   const n = normalizeDialogues(q1861)
 
   it('puts the question of the file in every conversation', () => {
@@ -299,12 +299,12 @@ describe('normalizeDialogues (export of 1 nov: question at the top, contest next
     expect(n.conversations[0].interactions[1].council).toBeNull()
   })
 
-  it('leaves the export of 28 oct as it is', () => {
+  it('leaves the export of 28 Oct as it is', () => {
     expect(normalizeDialogues(screen3)).toEqual(screen3)
   })
 })
 
-describe('modeComparison on the export of 1 nov', () => {
+describe('modeComparison on the export of 1 Nov', () => {
   it('refuses a contest whose winner is not one of the two candidates', () => {
     // the first export of 1861 read the winner (0 = candidate_a, 1 = candidate_b) as a position in the candidates list
     const broken = structuredClone(q1861)

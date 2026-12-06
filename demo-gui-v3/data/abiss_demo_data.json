@@ -26,7 +26,7 @@
       ]
     },
     "traces_imported": {
-      "folder": "risposte giovanni",
+      "folder": "traces of the final run",
       "files": [
         "screen1_generation_traces_april.json",
         "screen1_vote_meanings_april.json",
@@ -349,17 +349,17 @@
       "run_counts": {
         "BIRD": {
           "checked_records": 6241,
-          "removed_records": 1660,
-          "partner_records": 498,
-          "left_records": 5596,
-          "removed_questions": 1171
+          "removed_records": 1662,
+          "partner_records": 500,
+          "left_records": 5592,
+          "removed_questions": 1173
         },
         "Spider": {
           "checked_records": 6208,
-          "removed_records": 1972,
-          "partner_records": 509,
-          "left_records": 5232,
-          "removed_questions": 1350
+          "removed_records": 1984,
+          "partner_records": 517,
+          "left_records": 5212,
+          "removed_questions": 1360
         }
       }
     },
@@ -382,17 +382,17 @@
       },
       "run_counts": {
         "BIRD": {
-          "checked_records": 5596,
+          "checked_records": 5592,
           "removed_records": 414,
           "partner_records": 0,
-          "left_records": 5182,
+          "left_records": 5178,
           "removed_questions": 307
         },
         "Spider": {
-          "checked_records": 5232,
+          "checked_records": 5212,
           "removed_records": 389,
           "partner_records": 0,
-          "left_records": 4843,
+          "left_records": 4823,
           "removed_questions": 280
         }
       }
@@ -415,17 +415,17 @@
       },
       "run_counts": {
         "BIRD": {
-          "checked_records": 3845,
+          "checked_records": 3841,
           "removed_records": 507,
           "partner_records": 280,
-          "left_records": 4395,
+          "left_records": 4391,
           "removed_questions": 432
         },
         "Spider": {
-          "checked_records": 3482,
+          "checked_records": 3462,
           "removed_records": 429,
           "partner_records": 243,
-          "left_records": 4171,
+          "left_records": 4151,
           "removed_questions": 375
         }
       }
@@ -453,14 +453,14 @@
           "checked_records": 235,
           "removed_records": 108,
           "partner_records": 0,
-          "left_records": 4287,
+          "left_records": 4283,
           "removed_questions": 108
         },
         "Spider": {
           "checked_records": 199,
           "removed_records": 97,
           "partner_records": 0,
-          "left_records": 4074,
+          "left_records": 4054,
           "removed_questions": 97
         }
       }
@@ -483,17 +483,17 @@
       },
       "run_counts": {
         "BIRD": {
-          "checked_records": 2950,
+          "checked_records": 2946,
           "removed_records": 751,
           "partner_records": 337,
-          "left_records": 3199,
+          "left_records": 3195,
           "removed_questions": 596
         },
         "Spider": {
-          "checked_records": 2713,
+          "checked_records": 2693,
           "removed_records": 554,
           "partner_records": 258,
-          "left_records": 3262,
+          "left_records": 3242,
           "removed_questions": 441
         }
       }
@@ -518,14 +518,14 @@
           "checked_records": 1337,
           "removed_records": 151,
           "partner_records": 0,
-          "left_records": 3048,
+          "left_records": 3044,
           "removed_questions": 151
         },
         "Spider": {
           "checked_records": 1361,
           "removed_records": 102,
           "partner_records": 0,
-          "left_records": 3160,
+          "left_records": 3140,
           "removed_questions": 102
         }
       }
@@ -550,14 +550,14 @@
           "checked_records": 1186,
           "removed_records": 47,
           "partner_records": 0,
-          "left_records": 3001,
+          "left_records": 2997,
           "removed_questions": 47
         },
         "Spider": {
           "checked_records": 1259,
           "removed_records": 42,
           "partner_records": 0,
-          "left_records": 3118,
+          "left_records": 3098,
           "removed_questions": 42
         }
       }
@@ -580,17 +580,17 @@
       },
       "run_counts": {
         "BIRD": {
-          "checked_records": 2727,
+          "checked_records": 2723,
           "removed_records": 68,
           "partner_records": 0,
-          "left_records": 2933,
+          "left_records": 2929,
           "removed_questions": 65
         },
         "Spider": {
-          "checked_records": 2841,
+          "checked_records": 2821,
           "removed_records": 66,
           "partner_records": 0,
-          "left_records": 3052,
+          "left_records": 3032,
           "removed_questions": 59
         }
       }
@@ -614,17 +614,17 @@
       },
       "run_counts": {
         "BIRD": {
-          "checked_records": 2933,
+          "checked_records": 2929,
           "removed_records": 58,
           "partner_records": 0,
-          "left_records": 2875,
+          "left_records": 2871,
           "removed_questions": 42
         },
         "Spider": {
-          "checked_records": 3052,
+          "checked_records": 3032,
           "removed_records": 48,
           "partner_records": 0,
-          "left_records": 3004,
+          "left_records": 2984,
           "removed_questions": 34
         }
       }
@@ -24195,70 +24195,70 @@
     ]
   },
   "paper_results": {
-    "source": "EX and FB: table 'Impact of subcategory knowledge'. AIR: appendix tables 'Dialogue statistics for ambiguous questions' on ABISS-BIRD and ABISS-Spider (values sent by Giovanni on 29 Oct, equal to the paper). All averaged across the 8 evaluated models",
+    "source": "EX, FB and AIR: table 'Impact of subcategory knowledge' of the camera-ready paper (Findings of EACL 2027, arXiv:2607.23340v2), means over its ten systems under test. Dataset sizes: NLQ objects of ABISS-BIRD and ABISS-Spider. Simulator audit: its manual audit of 220 simulated-user turns (relevancy label, answer grounding, absence of leakage, natural style).",
     "ablation": {
       "bird": {
         "ground_truth": {
-          "ex_ans": 44.9,
-          "ex_amb": 32.3,
-          "fb": 87.6,
-          "air": 79.5
+          "ex_ans": 69.7,
+          "ex_amb": 64.6,
+          "fb": 89.7,
+          "air": 92.7
         },
         "predicted": {
-          "ex_ans": 45,
-          "ex_amb": 17.6,
-          "fb": 67.5,
-          "air": 78.6
+          "ex_ans": 69.6,
+          "ex_amb": 53.7,
+          "fb": 82.4,
+          "air": 92.2
         },
         "taxonomy_only": {
-          "ex_ans": 43.8,
-          "ex_amb": 21,
-          "fb": 61.6,
-          "air": 88.2
+          "ex_ans": 68.4,
+          "ex_amb": 55.6,
+          "fb": 77.2,
+          "air": 92.4
         },
         "taxonomy_free": {
-          "ex_ans": 44.6,
-          "ex_amb": 21.1,
-          "fb": 63.1,
-          "air": 86.2
+          "ex_ans": 69.0,
+          "ex_amb": 54.4,
+          "fb": 76.1,
+          "air": 92.8
         }
       },
       "spider": {
         "ground_truth": {
-          "ex_ans": 49.9,
-          "ex_amb": 39.8,
-          "fb": 90.7,
-          "air": 82.5
+          "ex_ans": 77.1,
+          "ex_amb": 78.9,
+          "fb": 91.0,
+          "air": 93.9
         },
         "predicted": {
-          "ex_ans": 49.6,
-          "ex_amb": 22.6,
-          "fb": 72.5,
-          "air": 81.1
+          "ex_ans": 77.9,
+          "ex_amb": 68.0,
+          "fb": 84.1,
+          "air": 95.1
         },
         "taxonomy_only": {
-          "ex_ans": 48.4,
-          "ex_amb": 25.3,
-          "fb": 67,
-          "air": 88.6
+          "ex_ans": 76.6,
+          "ex_amb": 68.9,
+          "fb": 79.7,
+          "air": 93.4
         },
         "taxonomy_free": {
-          "ex_ans": 48.8,
-          "ex_amb": 26.7,
-          "fb": 64.1,
-          "air": 90.1
+          "ex_ans": 77.7,
+          "ex_amb": 67.0,
+          "fb": 78.0,
+          "air": 94.1
         }
       }
     },
     "dataset_sizes": {
-      "abiss_bird": 3486,
-      "abiss_spider": 3659
+      "abiss_bird": 2871,
+      "abiss_spider": 2984
     },
     "simulator_audit": {
-      "relevancy_label": 87.8,
-      "answer_grounding": 95.9,
-      "no_leakage": 97.7,
-      "style_realism": 70.6
+      "relevancy_label": 94.6,
+      "answer_grounding": 97.9,
+      "no_leakage": 100.0,
+      "style_realism": 99.8
     }
   },
   "scenario2_branches": {
@@ -159924,7 +159924,8 @@
       "requested_difficulty": "moderate",
       "generator_model": "Qwen3.5-122B-A10B-FP8",
       "nlq": "Hey! I'm trying to update our contact list for the club directory. Could you help me find the names of everyone who attended any meetings that happened in the past? Just want to make sure I grab the right folks for the newsletter.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -164227,7 +164228,8 @@
       "requested_difficulty": "simple",
       "generator_model": "GPT-OSS-120B",
       "nlq": "I would like to know how many events are currently open.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -281942,7 +281944,8 @@
       "requested_difficulty": "complex",
       "generator_model": "Qwen3.5-122B-A10B-FP8",
       "nlq": "Could you tell me which buildings have the most popular companies based on their success metrics?",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -295839,7 +295842,8 @@
       "requested_difficulty": "highly_complex",
       "generator_model": "GPT-OSS-120B",
       "nlq": "Hey! Could you help me pull the addresses of customers who have open complaints about products that are no longer sold? I'd love to see the full list together with the dates those complaints were filed.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -297006,7 +297010,8 @@
       "requested_difficulty": "highly_complex",
       "generator_model": "GPT-OSS-120B",
       "nlq": "I would like to obtain, for every complaint that is currently open, the contact number, the complaint identifier, and the number of days the complaint has been open, ordered by the longest duration.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -300864,7 +300869,8 @@
       "requested_difficulty": "simple",
       "generator_model": "Qwen3.5-122B-A10B-FP8",
       "nlq": "Hey! Could you help me figure out which products are causing the most problems? I'd love to see a list so we know what to focus on.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -376968,7 +376974,8 @@
       "requested_difficulty": "complex",
       "generator_model": "Qwen3.5-122B-A10B-FP8",
       "nlq": "Could you please identify the staff members working in the same departments as me whose recorded assignment duration is greater than the average assignment duration of all staff within those specific departments?",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -378026,7 +378033,8 @@
       "requested_difficulty": "simple",
       "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "nlq": "Could you tell me what the performance of staff member 5 is?",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -409919,7 +409927,8 @@
       "requested_difficulty": "complex",
       "generator_model": "GPT-OSS-120B",
       "nlq": "Hey! Could you help me figure out the average salary of all departments, but only counting employees who have been with the company for at least five years? I'd love to see the numbers.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -416361,7 +416370,8 @@
       "requested_difficulty": "complex",
       "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "nlq": "Identify employees who have more than 10 years of service.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -416669,7 +416679,8 @@
       "requested_difficulty": "moderate",
       "generator_model": "GPT-OSS-120B",
       "nlq": "Hey! Could you help me list all the employees who are eligible for a bonus? I’d love to see their first and last names, the department they work in, and their current salary.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -416696,7 +416707,8 @@
       "requested_difficulty": "moderate",
       "generator_model": "NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
       "nlq": "Hey! Could you help me get the names and departments of all senior employees? I'd love to see who they are.",
-      "outcome": "accepted",
+      "outcome": "rejected",
+      "rejected_at_stage": 2,
       "meanings": 2
     },
     {
@@ -445544,11 +445556,11 @@
         ".xlsx",
         ".zip"
       ],
-      "source": "Confirmed by Luca Sala, 10 Nov 2026"
+      "source": "Confirmed by the authors, 10 Nov 2026"
     },
     "taxonomy_origin": {
       "text": "The taxonomy combines categories from prior work with problems we expect next, such as conflicting business rules.",
-      "source": "Draft from the meeting of 9 Nov 2026, to be reviewed with Giovanni"
+      "source": "Authors' draft, 9 Nov 2026"
     }
   }
 }

@@ -45,7 +45,7 @@ async function waitFor(url: string, ms = 20_000) {
   throw new Error(`preview server not reachable at ${url}`)
 }
 
-/** The screenshots show what the app shows: decided by the same flag as the build (.env.local, decision of Luca, 5 nov). */
+/** The screenshots show what the app shows: decided by the same flag as the build (.env.local, decided on 5 Nov). */
 
 const launch = () => chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
 

@@ -33,18 +33,18 @@ for export in sorted(p for p in (TOY / "exports").iterdir() if p.name.startswith
         report = convert_upload(export, Path(tmp), DB)
         names, data, fks = snapshot(report.db_path)
         checks = {
-            "tabelle": names == expected[0],
-            "righe": data == expected[1],
-            "chiavi esterne": fks == expected[2],
-            "descrizioni": (report.db_path.parent / "database_description").is_dir() if export.name == f"{DB}.zip" else True,
+            "tables": names == expected[0],
+            "rows": data == expected[1],
+            "foreign_keys": fks == expected[2],
+            "descriptions": (report.db_path.parent / "database_description").is_dir() if export.name == f"{DB}.zip" else True,
         }
         inferred = sum(k.kind == "foreign" for k in report.inferred_keys)
-        print(f"{export.name:28} formato={report.source_format:6} " + " ".join(f"{k}={'OK' if v else 'NO'}" for k, v in checks.items()) + f" fk_dedotte={inferred} avvisi={len(report.warnings)}")
+        print(f"{export.name:28} format={report.source_format:6} " + " ".join(f"{k}={'OK' if v else 'NO'}" for k, v in checks.items()) + f" inferred_fks={inferred} warnings={len(report.warnings)}")
         if not all(checks.values()):
             ok = False
             for t in expected[0]:
                 if fks.get(t) != expected[2].get(t):
-                    print("   fk", t, "attese", expected[2].get(t), "ottenute", fks.get(t))
+                    print("   fk", t, "expected", expected[2].get(t), "got", fks.get(t))
                 if data.get(t) != expected[1].get(t):
-                    print("   dati diversi in", t)
+                    print("   rows differ in", t)
 sys.exit(0 if ok else 1)

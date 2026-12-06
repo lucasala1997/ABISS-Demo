@@ -286,7 +286,7 @@ export const stage7StageTexts = {
 const TIE_REJECTS = 'kept if its counted Yes votes outnumber its counted No votes; a tie rejects it. The model that wrote the question does not count.'
 const NO_USABLE_RESULT = 'no usable result'
 
-/** The rules of the code of the final run (Giovanni, stage_votes_camera_ready_code.txt, 6 nov), which replace those of the April export. */
+/** The rules of the code of the final run (the ABISS authors, stage_votes_camera_ready_code.txt, 6 Nov), which replace those of the April export. */
 export function runStageMeta(): Record<number, StageMetaOut> {
   const keeps = (id: number, vote_meaning: string): StageMetaOut => ({ decision_rule: 'majority_keeps', vote_meaning, decision: TIE_REJECTS, vote_labels: VOTE_LABELS[id] })
   return {
@@ -491,7 +491,7 @@ interface LoggedDialoguesNov {
   }[]
 }
 
-/** The export of 1 nov puts the question at the top and the answer contest next to the council: back to the shape of 28 oct. */
+/** The export of 1 Nov puts the question at the top and the answer contest next to the council: back to the shape of 28 Oct. */
 export function normalizeDialogues(logged: LoggedDialogues | LoggedDialoguesNov): LoggedDialogues {
   const isNov = (l: LoggedDialogues | LoggedDialoguesNov): l is LoggedDialoguesNov => l.conversations.some((c) => !('question' in c))
   if (!isNov(logged)) return logged
